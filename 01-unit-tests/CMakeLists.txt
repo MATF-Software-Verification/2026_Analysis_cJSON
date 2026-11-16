@@ -24,6 +24,7 @@ find_package(GTest REQUIRED)
 # Od fajlova sa testovima napravljen program unit_tests
 add_executable(unit_tests
     test_smoke.cpp
+    test_generate_merge_patch_cs.cpp
 )
 target_link_libraries(unit_tests PRIVATE cjson_pod_testom GTest::gtest_main)
 

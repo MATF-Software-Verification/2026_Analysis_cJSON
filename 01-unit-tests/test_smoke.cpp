@@ -1,4 +1,4 @@
-// Ovo je samo probni test koji proverava da su GoogleTest i cJSON ispravno povezani.
+// Ovo je samo probni test koji proverava da su GoogleTest i cJSON ispravno povezani
 #include <gtest/gtest.h>
 #include "cJSON.h"
 
