@@ -1,0 +1,77 @@
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 12 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from Smoke
+[ RUN      ] Smoke.ParsiraJednostavanObjekat
+[       OK ] Smoke.ParsiraJednostavanObjekat (0 ms)
+[----------] 1 test from Smoke (0 ms total)
+
+[----------] 5 tests from GenerateMergePatchCS
+[ RUN      ] GenerateMergePatchCS.MenjaIDodajeVrednost
+[       OK ] GenerateMergePatchCS.MenjaIDodajeVrednost (0 ms)
+[ RUN      ] GenerateMergePatchCS.UklonjenKljucDobijaNull
+[       OK ] GenerateMergePatchCS.UklonjenKljucDobijaNull (0 ms)
+[ RUN      ] GenerateMergePatchCS.IstiObjektiVracajuNull
+[       OK ] GenerateMergePatchCS.IstiObjektiVracajuNull (0 ms)
+[ RUN      ] GenerateMergePatchCS.RazlikujeVelikaIMalaSlova
+[       OK ] GenerateMergePatchCS.RazlikujeVelikaIMalaSlova (0 ms)
+[ RUN      ] GenerateMergePatchCS.PrimenaPatchaDajeCilj
+[       OK ] GenerateMergePatchCS.PrimenaPatchaDajeCilj (0 ms)
+[----------] 5 tests from GenerateMergePatchCS (0 ms total)
+
+[----------] 6 tests from JsonPointerEscape
+[ RUN      ] JsonPointerEscape.AddObicanKljuc
+[       OK ] JsonPointerEscape.AddObicanKljuc (0 ms)
+[ RUN      ] JsonPointerEscape.GetPointerSaTilda1
+[       OK ] JsonPointerEscape.GetPointerSaTilda1 (0 ms)
+[ RUN      ] JsonPointerEscape.AddKljucSaKosomCrtom
+/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp:59: Failure
+Value of: IstiJson(dok, ocekivano)
+  Actual: false
+Expected: true
+Dobijeno: {"a~/":1}
+
+[  FAILED  ] JsonPointerEscape.AddKljucSaKosomCrtom (0 ms)
+[ RUN      ] JsonPointerEscape.AddKljucSaTildom
+/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp:73: Failure
+Value of: IstiJson(dok, ocekivano)
+  Actual: false
+Expected: true
+Dobijeno: {"a~0":1}
+
+[  FAILED  ] JsonPointerEscape.AddKljucSaTildom (0 ms)
+[ RUN      ] JsonPointerEscape.RemoveKljucSaKosomCrtom
+/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp:83: Failure
+Expected equality of these values:
+  PrimeniPatch(dok, "[{\"op\": \"remove\", \"path\": \"/a~1b\"}]")
+    Which is: 13
+  0
+
+/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp:86: Failure
+Value of: IstiJson(dok, ocekivano)
+  Actual: false
+Expected: true
+Dobijeno: {"a/b":1}
+
+[  FAILED  ] JsonPointerEscape.RemoveKljucSaKosomCrtom (0 ms)
+[ RUN      ] JsonPointerEscape.GenerisanPatchSePrimenjujeNaCilj
+/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp:103: Failure
+Value of: IstiJson(from, to)
+  Actual: false
+Expected: true
+Patch: [{"op":"add","path":"/a~1b","value":1}]
+Dobijeno: {"a~/":1}
+
+[  FAILED  ] JsonPointerEscape.GenerisanPatchSePrimenjujeNaCilj (0 ms)
+[----------] 6 tests from JsonPointerEscape (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 12 tests from 3 test suites ran. (15 ms total)
+[  PASSED  ] 8 tests.
+[  FAILED  ] 4 tests, listed below:
+[  FAILED  ] JsonPointerEscape.AddKljucSaKosomCrtom
+[  FAILED  ] JsonPointerEscape.AddKljucSaTildom
+[  FAILED  ] JsonPointerEscape.RemoveKljucSaKosomCrtom
+[  FAILED  ] JsonPointerEscape.GenerisanPatchSePrimenjujeNaCilj
+
+ 4 FAILED TESTS
