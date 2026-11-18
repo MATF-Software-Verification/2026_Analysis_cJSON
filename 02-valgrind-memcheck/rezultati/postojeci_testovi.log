@@ -69,11 +69,11 @@ test 2
 2: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_examples"
 2: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
 2: Test timeout computed to be: 10000000
-2: ==21862== Memcheck, a memory error detector
-2: ==21862== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-2: ==21862== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-2: ==21862== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_examples
-2: ==21862== 
+2: ==29292== Memcheck, a memory error detector
+2: ==29292== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+2: ==29292== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+2: ==29292== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_examples
+2: ==29292== 
 2: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_examples.c:283:file_test1_should_be_parsed_and_printed:PASS
 2: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_examples.c:284:file_test2_should_be_parsed_and_printed:PASS
 2: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_examples.c:285:file_test3_should_be_parsed_and_printed:PASS
@@ -93,27 +93,27 @@ test 2
 2: -----------------------
 2: 15 Tests 0 Failures 0 Ignored 
 2: OK
-2: ==21862== 
-2: ==21862== HEAP SUMMARY:
-2: ==21862==     in use at exit: 0 bytes in 0 blocks
-2: ==21862==   total heap usage: 837 allocs, 837 frees, 158,618 bytes allocated
-2: ==21862== 
-2: ==21862== All heap blocks were freed -- no leaks are possible
-2: ==21862== 
-2: ==21862== For lists of detected and suppressed errors, rerun with: -s
-2: ==21862== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
- 2/22 Test  #2: parse_examples ...................   Passed    0.63 sec
+2: ==29292== 
+2: ==29292== HEAP SUMMARY:
+2: ==29292==     in use at exit: 0 bytes in 0 blocks
+2: ==29292==   total heap usage: 837 allocs, 837 frees, 158,618 bytes allocated
+2: ==29292== 
+2: ==29292== All heap blocks were freed -- no leaks are possible
+2: ==29292== 
+2: ==29292== For lists of detected and suppressed errors, rerun with: -s
+2: ==29292== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+ 2/22 Test  #2: parse_examples ...................   Passed    0.62 sec
 test 3
       Start  3: parse_number
 
 3: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_number"
 3: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
 3: Test timeout computed to be: 10000000
-3: ==21863== Memcheck, a memory error detector
-3: ==21863== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-3: ==21863== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-3: ==21863== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_number
-3: ==21863== 
+3: ==29293== Memcheck, a memory error detector
+3: ==29293== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+3: ==29293== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+3: ==29293== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_number
+3: ==29293== 
 3: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_number.c:123:parse_number_should_parse_zero:PASS
 3: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_number.c:124:parse_number_should_parse_negative_integers:PASS
 3: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_number.c:125:parse_number_should_parse_positive_integers:PASS
@@ -124,54 +124,54 @@ test 3
 3: -----------------------
 3: 6 Tests 0 Failures 0 Ignored 
 3: OK
-3: ==21863== 
-3: ==21863== HEAP SUMMARY:
-3: ==21863==     in use at exit: 0 bytes in 0 blocks
-3: ==21863==   total heap usage: 25 allocs, 25 frees, 4,439 bytes allocated
-3: ==21863== 
-3: ==21863== All heap blocks were freed -- no leaks are possible
-3: ==21863== 
-3: ==21863== For lists of detected and suppressed errors, rerun with: -s
-3: ==21863== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
- 3/22 Test  #3: parse_number .....................   Passed    0.59 sec
+3: ==29293== 
+3: ==29293== HEAP SUMMARY:
+3: ==29293==     in use at exit: 0 bytes in 0 blocks
+3: ==29293==   total heap usage: 25 allocs, 25 frees, 4,439 bytes allocated
+3: ==29293== 
+3: ==29293== All heap blocks were freed -- no leaks are possible
+3: ==29293== 
+3: ==29293== For lists of detected and suppressed errors, rerun with: -s
+3: ==29293== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+ 3/22 Test  #3: parse_number .....................   Passed    0.54 sec
 test 4
       Start  4: parse_hex4
 
 4: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_hex4"
 4: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
 4: Test timeout computed to be: 10000000
-4: ==21864== Memcheck, a memory error detector
-4: ==21864== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-4: ==21864== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-4: ==21864== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_hex4
-4: ==21864== 
+4: ==29294== Memcheck, a memory error detector
+4: ==29294== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+4: ==29294== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+4: ==29294== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_hex4
+4: ==29294== 
 4: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_hex4.c:70:parse_hex4_should_parse_all_combinations:PASS
 4: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_hex4.c:71:parse_hex4_should_parse_mixed_case:PASS
 4: 
 4: -----------------------
 4: 2 Tests 0 Failures 0 Ignored 
 4: OK
-4: ==21864== 
-4: ==21864== HEAP SUMMARY:
-4: ==21864==     in use at exit: 0 bytes in 0 blocks
-4: ==21864==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
-4: ==21864== 
-4: ==21864== All heap blocks were freed -- no leaks are possible
-4: ==21864== 
-4: ==21864== For lists of detected and suppressed errors, rerun with: -s
-4: ==21864== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
- 4/22 Test  #4: parse_hex4 .......................   Passed    0.82 sec
+4: ==29294== 
+4: ==29294== HEAP SUMMARY:
+4: ==29294==     in use at exit: 0 bytes in 0 blocks
+4: ==29294==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+4: ==29294== 
+4: ==29294== All heap blocks were freed -- no leaks are possible
+4: ==29294== 
+4: ==29294== For lists of detected and suppressed errors, rerun with: -s
+4: ==29294== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+ 4/22 Test  #4: parse_hex4 .......................   Passed    0.83 sec
 test 5
       Start  5: parse_string
 
 5: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_string"
 5: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
 5: Test timeout computed to be: 10000000
-5: ==21865== Memcheck, a memory error detector
-5: ==21865== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-5: ==21865== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-5: ==21865== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_string
-5: ==21865== 
+5: ==29295== Memcheck, a memory error detector
+5: ==29295== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+5: ==29295== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+5: ==29295== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_string
+5: ==29295== 
 5: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_string.c:128:parse_string_should_parse_strings:PASS
 5: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_string.c:129:parse_string_should_parse_utf16_surrogate_pairs:PASS
 5: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_string.c:130:parse_string_should_not_parse_non_strings:PASS
@@ -182,27 +182,27 @@ test 5
 5: -----------------------
 5: 6 Tests 0 Failures 0 Ignored 
 5: OK
-5: ==21865== 
-5: ==21865== HEAP SUMMARY:
-5: ==21865==     in use at exit: 0 bytes in 0 blocks
-5: ==21865==   total heap usage: 7 allocs, 7 frees, 4,283 bytes allocated
-5: ==21865== 
-5: ==21865== All heap blocks were freed -- no leaks are possible
-5: ==21865== 
-5: ==21865== For lists of detected and suppressed errors, rerun with: -s
-5: ==21865== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
- 5/22 Test  #5: parse_string .....................   Passed    0.50 sec
+5: ==29295== 
+5: ==29295== HEAP SUMMARY:
+5: ==29295==     in use at exit: 0 bytes in 0 blocks
+5: ==29295==   total heap usage: 7 allocs, 7 frees, 4,283 bytes allocated
+5: ==29295== 
+5: ==29295== All heap blocks were freed -- no leaks are possible
+5: ==29295== 
+5: ==29295== For lists of detected and suppressed errors, rerun with: -s
+5: ==29295== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+ 5/22 Test  #5: parse_string .....................   Passed    0.52 sec
 test 6
       Start  6: parse_array
 
 6: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_array"
 6: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
 6: Test timeout computed to be: 10000000
-6: ==21866== Memcheck, a memory error detector
-6: ==21866== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-6: ==21866== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-6: ==21866== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_array
-6: ==21866== 
+6: ==29296== Memcheck, a memory error detector
+6: ==29296== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+6: ==29296== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+6: ==29296== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_array
+6: ==29296== 
 6: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_array.c:162:parse_array_should_parse_empty_arrays:PASS
 6: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_array.c:163:parse_array_should_parse_arrays_with_one_element:PASS
 6: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_array.c:164:parse_array_should_parse_arrays_with_multiple_elements:PASS
@@ -211,15 +211,15 @@ test 6
 6: -----------------------
 6: 4 Tests 0 Failures 0 Ignored 
 6: OK
-6: ==21866== 
-6: ==21866== HEAP SUMMARY:
-6: ==21866==     in use at exit: 0 bytes in 0 blocks
-6: ==21866==   total heap usage: 23 allocs, 23 frees, 5,081 bytes allocated
-6: ==21866== 
-6: ==21866== All heap blocks were freed -- no leaks are possible
-6: ==21866== 
-6: ==21866== For lists of detected and suppressed errors, rerun with: -s
-6: ==21866== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+6: ==29296== 
+6: ==29296== HEAP SUMMARY:
+6: ==29296==     in use at exit: 0 bytes in 0 blocks
+6: ==29296==   total heap usage: 23 allocs, 23 frees, 5,081 bytes allocated
+6: ==29296== 
+6: ==29296== All heap blocks were freed -- no leaks are possible
+6: ==29296== 
+6: ==29296== For lists of detected and suppressed errors, rerun with: -s
+6: ==29296== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
  6/22 Test  #6: parse_array ......................   Passed    0.52 sec
 test 7
       Start  7: parse_object
@@ -227,11 +227,11 @@ test 7
 7: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_object"
 7: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
 7: Test timeout computed to be: 10000000
-7: ==21867== Memcheck, a memory error detector
-7: ==21867== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-7: ==21867== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-7: ==21867== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_object
-7: ==21867== 
+7: ==29297== Memcheck, a memory error detector
+7: ==29297== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+7: ==29297== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+7: ==29297== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_object
+7: ==29297== 
 7: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_object.c:171:parse_object_should_parse_empty_objects:PASS
 7: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_object.c:172:parse_object_should_not_parse_non_objects:PASS
 7: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_object.c:173:parse_object_should_parse_objects_with_multiple_elements:PASS
@@ -240,15 +240,15 @@ test 7
 7: -----------------------
 7: 4 Tests 0 Failures 0 Ignored 
 7: OK
-7: ==21867== 
-7: ==21867== HEAP SUMMARY:
-7: ==21867==     in use at exit: 0 bytes in 0 blocks
-7: ==21867==   total heap usage: 37 allocs, 37 frees, 5,169 bytes allocated
-7: ==21867== 
-7: ==21867== All heap blocks were freed -- no leaks are possible
-7: ==21867== 
-7: ==21867== For lists of detected and suppressed errors, rerun with: -s
-7: ==21867== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+7: ==29297== 
+7: ==29297== HEAP SUMMARY:
+7: ==29297==     in use at exit: 0 bytes in 0 blocks
+7: ==29297==   total heap usage: 37 allocs, 37 frees, 5,169 bytes allocated
+7: ==29297== 
+7: ==29297== All heap blocks were freed -- no leaks are possible
+7: ==29297== 
+7: ==29297== For lists of detected and suppressed errors, rerun with: -s
+7: ==29297== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
  7/22 Test  #7: parse_object .....................   Passed    0.52 sec
 test 8
       Start  8: parse_value
@@ -256,11 +256,11 @@ test 8
 8: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_value"
 8: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
 8: Test timeout computed to be: 10000000
-8: ==21868== Memcheck, a memory error detector
-8: ==21868== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-8: ==21868== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-8: ==21868== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_value
-8: ==21868== 
+8: ==29298== Memcheck, a memory error detector
+8: ==29298== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+8: ==29298== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+8: ==29298== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_value
+8: ==29298== 
 8: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_value.c:104:parse_value_should_parse_null:PASS
 8: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_value.c:105:parse_value_should_parse_true:PASS
 8: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_value.c:106:parse_value_should_parse_false:PASS
@@ -272,27 +272,27 @@ test 8
 8: -----------------------
 8: 7 Tests 0 Failures 0 Ignored 
 8: OK
-8: ==21868== 
-8: ==21868== HEAP SUMMARY:
-8: ==21868==     in use at exit: 0 bytes in 0 blocks
-8: ==21868==   total heap usage: 4 allocs, 4 frees, 4,109 bytes allocated
-8: ==21868== 
-8: ==21868== All heap blocks were freed -- no leaks are possible
-8: ==21868== 
-8: ==21868== For lists of detected and suppressed errors, rerun with: -s
-8: ==21868== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
- 8/22 Test  #8: parse_value ......................   Passed    0.51 sec
+8: ==29298== 
+8: ==29298== HEAP SUMMARY:
+8: ==29298==     in use at exit: 0 bytes in 0 blocks
+8: ==29298==   total heap usage: 4 allocs, 4 frees, 4,109 bytes allocated
+8: ==29298== 
+8: ==29298== All heap blocks were freed -- no leaks are possible
+8: ==29298== 
+8: ==29298== For lists of detected and suppressed errors, rerun with: -s
+8: ==29298== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+ 8/22 Test  #8: parse_value ......................   Passed    0.49 sec
 test 9
       Start  9: print_string
 
 9: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/print_string"
 9: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
 9: Test timeout computed to be: 10000000
-9: ==21869== Memcheck, a memory error detector
-9: ==21869== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-9: ==21869== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-9: ==21869== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/print_string
-9: ==21869== 
+9: ==29299== Memcheck, a memory error detector
+9: ==29299== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+9: ==29299== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+9: ==29299== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/print_string
+9: ==29299== 
 9: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_string.c:73:print_string_should_print_empty_strings:PASS
 9: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_string.c:74:print_string_should_print_ascii:PASS
 9: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_string.c:75:print_string_should_print_utf8:PASS
@@ -300,27 +300,27 @@ test 9
 9: -----------------------
 9: 3 Tests 0 Failures 0 Ignored 
 9: OK
-9: ==21869== 
-9: ==21869== HEAP SUMMARY:
-9: ==21869==     in use at exit: 0 bytes in 0 blocks
-9: ==21869==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
-9: ==21869== 
-9: ==21869== All heap blocks were freed -- no leaks are possible
-9: ==21869== 
-9: ==21869== For lists of detected and suppressed errors, rerun with: -s
-9: ==21869== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
- 9/22 Test  #9: print_string .....................   Passed    0.51 sec
+9: ==29299== 
+9: ==29299== HEAP SUMMARY:
+9: ==29299==     in use at exit: 0 bytes in 0 blocks
+9: ==29299==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+9: ==29299== 
+9: ==29299== All heap blocks were freed -- no leaks are possible
+9: ==29299== 
+9: ==29299== For lists of detected and suppressed errors, rerun with: -s
+9: ==29299== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+ 9/22 Test  #9: print_string .....................   Passed    0.48 sec
 test 10
       Start 10: print_number
 
 10: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/print_number"
 10: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
 10: Test timeout computed to be: 10000000
-10: ==21870== Memcheck, a memory error detector
-10: ==21870== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-10: ==21870== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-10: ==21870== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/print_number
-10: ==21870== 
+10: ==29300== Memcheck, a memory error detector
+10: ==29300== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+10: ==29300== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+10: ==29300== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/print_number
+10: ==29300== 
 10: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_number.c:117:print_number_should_print_zero:PASS
 10: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_number.c:118:print_number_should_print_negative_integers:PASS
 10: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_number.c:119:print_number_should_print_positive_integers:PASS
@@ -331,27 +331,27 @@ test 10
 10: -----------------------
 10: 6 Tests 0 Failures 1 Ignored 
 10: OK
-10: ==21870== 
-10: ==21870== HEAP SUMMARY:
-10: ==21870==     in use at exit: 0 bytes in 0 blocks
-10: ==21870==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
-10: ==21870== 
-10: ==21870== All heap blocks were freed -- no leaks are possible
-10: ==21870== 
-10: ==21870== For lists of detected and suppressed errors, rerun with: -s
-10: ==21870== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-10/22 Test #10: print_number .....................   Passed    0.58 sec
+10: ==29300== 
+10: ==29300== HEAP SUMMARY:
+10: ==29300==     in use at exit: 0 bytes in 0 blocks
+10: ==29300==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+10: ==29300== 
+10: ==29300== All heap blocks were freed -- no leaks are possible
+10: ==29300== 
+10: ==29300== For lists of detected and suppressed errors, rerun with: -s
+10: ==29300== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+10/22 Test #10: print_number .....................   Passed    0.57 sec
 test 11
       Start 11: print_array
 
 11: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/print_array"
 11: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
 11: Test timeout computed to be: 10000000
-11: ==21871== Memcheck, a memory error detector
-11: ==21871== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-11: ==21871== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-11: ==21871== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/print_array
-11: ==21871== 
+11: ==29301== Memcheck, a memory error detector
+11: ==29301== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+11: ==29301== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+11: ==29301== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/print_array
+11: ==29301== 
 11: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_array.c:95:print_array_should_print_empty_arrays:PASS
 11: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_array.c:96:print_array_should_print_arrays_with_one_element:PASS
 11: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_array.c:97:print_array_should_print_arrays_with_multiple_elements:PASS
@@ -359,27 +359,27 @@ test 11
 11: -----------------------
 11: 3 Tests 0 Failures 0 Ignored 
 11: OK
-11: ==21871== 
-11: ==21871== HEAP SUMMARY:
-11: ==21871==     in use at exit: 0 bytes in 0 blocks
-11: ==21871==   total heap usage: 22 allocs, 22 frees, 5,017 bytes allocated
-11: ==21871== 
-11: ==21871== All heap blocks were freed -- no leaks are possible
-11: ==21871== 
-11: ==21871== For lists of detected and suppressed errors, rerun with: -s
-11: ==21871== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-11/22 Test #11: print_array ......................   Passed    0.51 sec
+11: ==29301== 
+11: ==29301== HEAP SUMMARY:
+11: ==29301==     in use at exit: 0 bytes in 0 blocks
+11: ==29301==   total heap usage: 22 allocs, 22 frees, 5,017 bytes allocated
+11: ==29301== 
+11: ==29301== All heap blocks were freed -- no leaks are possible
+11: ==29301== 
+11: ==29301== For lists of detected and suppressed errors, rerun with: -s
+11: ==29301== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+11/22 Test #11: print_array ......................   Passed    0.52 sec
 test 12
       Start 12: print_object
 
 12: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/print_object"
 12: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
 12: Test timeout computed to be: 10000000
-12: ==21872== Memcheck, a memory error detector
-12: ==21872== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-12: ==21872== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-12: ==21872== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/print_object
-12: ==21872== 
+12: ==29302== Memcheck, a memory error detector
+12: ==29302== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+12: ==29302== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+12: ==29302== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/print_object
+12: ==29302== 
 12: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_object.c:96:print_object_should_print_empty_objects:PASS
 12: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_object.c:97:print_object_should_print_objects_with_one_element:PASS
 12: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_object.c:98:print_object_should_print_objects_with_multiple_elements:PASS
@@ -387,27 +387,27 @@ test 12
 12: -----------------------
 12: 3 Tests 0 Failures 0 Ignored 
 12: OK
-12: ==21872== 
-12: ==21872== HEAP SUMMARY:
-12: ==21872==     in use at exit: 0 bytes in 0 blocks
-12: ==21872==   total heap usage: 36 allocs, 36 frees, 5,105 bytes allocated
-12: ==21872== 
-12: ==21872== All heap blocks were freed -- no leaks are possible
-12: ==21872== 
-12: ==21872== For lists of detected and suppressed errors, rerun with: -s
-12: ==21872== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-12/22 Test #12: print_object .....................   Passed    0.57 sec
+12: ==29302== 
+12: ==29302== HEAP SUMMARY:
+12: ==29302==     in use at exit: 0 bytes in 0 blocks
+12: ==29302==   total heap usage: 36 allocs, 36 frees, 5,105 bytes allocated
+12: ==29302== 
+12: ==29302== All heap blocks were freed -- no leaks are possible
+12: ==29302== 
+12: ==29302== For lists of detected and suppressed errors, rerun with: -s
+12: ==29302== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+12/22 Test #12: print_object .....................   Passed    0.50 sec
 test 13
       Start 13: print_value
 
 13: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/print_value"
 13: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
 13: Test timeout computed to be: 10000000
-13: ==21873== Memcheck, a memory error detector
-13: ==21873== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-13: ==21873== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-13: ==21873== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/print_value
-13: ==21873== 
+13: ==29303== Memcheck, a memory error detector
+13: ==29303== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+13: ==29303== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+13: ==29303== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/print_value
+13: ==29303== 
 13: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_value.c:98:print_value_should_print_null:PASS
 13: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_value.c:99:print_value_should_print_true:PASS
 13: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_value.c:100:print_value_should_print_false:PASS
@@ -419,27 +419,27 @@ test 13
 13: -----------------------
 13: 7 Tests 0 Failures 0 Ignored 
 13: OK
-13: ==21873== 
-13: ==21873== HEAP SUMMARY:
-13: ==21873==     in use at exit: 0 bytes in 0 blocks
-13: ==21873==   total heap usage: 4 allocs, 4 frees, 4,109 bytes allocated
-13: ==21873== 
-13: ==21873== All heap blocks were freed -- no leaks are possible
-13: ==21873== 
-13: ==21873== For lists of detected and suppressed errors, rerun with: -s
-13: ==21873== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-13/22 Test #13: print_value ......................   Passed    0.55 sec
+13: ==29303== 
+13: ==29303== HEAP SUMMARY:
+13: ==29303==     in use at exit: 0 bytes in 0 blocks
+13: ==29303==   total heap usage: 4 allocs, 4 frees, 4,109 bytes allocated
+13: ==29303== 
+13: ==29303== All heap blocks were freed -- no leaks are possible
+13: ==29303== 
+13: ==29303== For lists of detected and suppressed errors, rerun with: -s
+13: ==29303== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+13/22 Test #13: print_value ......................   Passed    0.53 sec
 test 14
       Start 14: misc_tests
 
 14: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/misc_tests"
 14: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
 14: Test timeout computed to be: 10000000
-14: ==21875== Memcheck, a memory error detector
-14: ==21875== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-14: ==21875== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-14: ==21875== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/misc_tests
-14: ==21875== 
+14: ==29304== Memcheck, a memory error detector
+14: ==29304== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+14: ==29304== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+14: ==29304== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/misc_tests
+14: ==29304== 
 14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:806:cjson_array_foreach_should_loop_over_arrays:PASS
 14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:807:cjson_array_foreach_should_not_dereference_null_pointer:PASS
 14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:808:cjson_get_object_item_should_get_object_items:PASS
@@ -474,27 +474,27 @@ test 14
 14: -----------------------
 14: 30 Tests 0 Failures 0 Ignored 
 14: OK
-14: ==21875== 
-14: ==21875== HEAP SUMMARY:
-14: ==21875==     in use at exit: 0 bytes in 0 blocks
-14: ==21875==   total heap usage: 11,140 allocs, 11,140 frees, 715,259 bytes allocated
-14: ==21875== 
-14: ==21875== All heap blocks were freed -- no leaks are possible
-14: ==21875== 
-14: ==21875== For lists of detected and suppressed errors, rerun with: -s
-14: ==21875== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-14/22 Test #14: misc_tests .......................   Passed    0.61 sec
+14: ==29304== 
+14: ==29304== HEAP SUMMARY:
+14: ==29304==     in use at exit: 0 bytes in 0 blocks
+14: ==29304==   total heap usage: 11,140 allocs, 11,140 frees, 715,259 bytes allocated
+14: ==29304== 
+14: ==29304== All heap blocks were freed -- no leaks are possible
+14: ==29304== 
+14: ==29304== For lists of detected and suppressed errors, rerun with: -s
+14: ==29304== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+14/22 Test #14: misc_tests .......................   Passed    0.62 sec
 test 15
       Start 15: parse_with_opts
 
 15: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_with_opts"
 15: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
 15: Test timeout computed to be: 10000000
-15: ==21876== Memcheck, a memory error detector
-15: ==21876== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-15: ==21876== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-15: ==21876== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_with_opts
-15: ==21876== 
+15: ==29305== Memcheck, a memory error detector
+15: ==29305== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+15: ==29305== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+15: ==29305== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_with_opts
+15: ==29305== 
 15: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_with_opts.c:104:parse_with_opts_should_handle_null:PASS
 15: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_with_opts.c:105:parse_with_opts_should_handle_empty_strings:PASS
 15: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_with_opts.c:106:parse_with_opts_should_handle_incomplete_json:PASS
@@ -505,27 +505,27 @@ test 15
 15: -----------------------
 15: 6 Tests 0 Failures 0 Ignored 
 15: OK
-15: ==21876== 
-15: ==21876== HEAP SUMMARY:
-15: ==21876==     in use at exit: 0 bytes in 0 blocks
-15: ==21876==   total heap usage: 15 allocs, 15 frees, 4,934 bytes allocated
-15: ==21876== 
-15: ==21876== All heap blocks were freed -- no leaks are possible
-15: ==21876== 
-15: ==21876== For lists of detected and suppressed errors, rerun with: -s
-15: ==21876== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-15/22 Test #15: parse_with_opts ..................   Passed    0.52 sec
+15: ==29305== 
+15: ==29305== HEAP SUMMARY:
+15: ==29305==     in use at exit: 0 bytes in 0 blocks
+15: ==29305==   total heap usage: 15 allocs, 15 frees, 4,934 bytes allocated
+15: ==29305== 
+15: ==29305== All heap blocks were freed -- no leaks are possible
+15: ==29305== 
+15: ==29305== For lists of detected and suppressed errors, rerun with: -s
+15: ==29305== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+15/22 Test #15: parse_with_opts ..................   Passed    0.48 sec
 test 16
       Start 16: compare_tests
 
 16: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/compare_tests"
 16: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
 16: Test timeout computed to be: 10000000
-16: ==21877== Memcheck, a memory error detector
-16: ==21877== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-16: ==21877== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-16: ==21877== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/compare_tests
-16: ==21877== 
+16: ==29306== Memcheck, a memory error detector
+16: ==29306== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+16: ==29306== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+16: ==29306== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/compare_tests
+16: ==29306== 
 16: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/compare_tests.c:196:cjson_compare_should_compare_null_pointer_as_not_equal:PASS
 16: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/compare_tests.c:197:cjson_compare_should_compare_invalid_as_not_equal:PASS
 16: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/compare_tests.c:198:cjson_compare_should_compare_numbers:PASS
@@ -540,27 +540,27 @@ test 16
 16: -----------------------
 16: 10 Tests 0 Failures 0 Ignored 
 16: OK
-16: ==21877== 
-16: ==21877== HEAP SUMMARY:
-16: ==21877==     in use at exit: 0 bytes in 0 blocks
-16: ==21877==   total heap usage: 385 allocs, 385 frees, 19,805 bytes allocated
-16: ==21877== 
-16: ==21877== All heap blocks were freed -- no leaks are possible
-16: ==21877== 
-16: ==21877== For lists of detected and suppressed errors, rerun with: -s
-16: ==21877== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-16/22 Test #16: compare_tests ....................   Passed    0.55 sec
+16: ==29306== 
+16: ==29306== HEAP SUMMARY:
+16: ==29306==     in use at exit: 0 bytes in 0 blocks
+16: ==29306==   total heap usage: 385 allocs, 385 frees, 19,805 bytes allocated
+16: ==29306== 
+16: ==29306== All heap blocks were freed -- no leaks are possible
+16: ==29306== 
+16: ==29306== For lists of detected and suppressed errors, rerun with: -s
+16: ==29306== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+16/22 Test #16: compare_tests ....................   Passed    0.53 sec
 test 17
       Start 17: cjson_add
 
 17: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/cjson_add"
 17: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
 17: Test timeout computed to be: 10000000
-17: ==21878== Memcheck, a memory error detector
-17: ==21878== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-17: ==21878== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-17: ==21878== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/cjson_add
-17: ==21878== 
+17: ==29307== Memcheck, a memory error detector
+17: ==29307== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+17: ==29307== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+17: ==29307== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/cjson_add
+17: ==29307== 
 17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:429:cjson_add_null_should_add_null:PASS
 17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:430:cjson_add_null_should_fail_with_null_pointers:PASS
 17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:431:cjson_add_null_should_fail_on_allocation_failure:PASS
@@ -596,27 +596,27 @@ test 17
 17: -----------------------
 17: 31 Tests 0 Failures 0 Ignored 
 17: OK
-17: ==21878== 
-17: ==21878== HEAP SUMMARY:
-17: ==21878==     in use at exit: 0 bytes in 0 blocks
-17: ==21878==   total heap usage: 72 allocs, 72 frees, 7,710 bytes allocated
-17: ==21878== 
-17: ==21878== All heap blocks were freed -- no leaks are possible
-17: ==21878== 
-17: ==21878== For lists of detected and suppressed errors, rerun with: -s
-17: ==21878== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-17/22 Test #17: cjson_add ........................   Passed    0.52 sec
+17: ==29307== 
+17: ==29307== HEAP SUMMARY:
+17: ==29307==     in use at exit: 0 bytes in 0 blocks
+17: ==29307==   total heap usage: 72 allocs, 72 frees, 7,710 bytes allocated
+17: ==29307== 
+17: ==29307== All heap blocks were freed -- no leaks are possible
+17: ==29307== 
+17: ==29307== For lists of detected and suppressed errors, rerun with: -s
+17: ==29307== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+17/22 Test #17: cjson_add ........................   Passed    0.50 sec
 test 18
       Start 18: readme_examples
 
 18: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/readme_examples"
 18: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
 18: Test timeout computed to be: 10000000
-18: ==21879== Memcheck, a memory error detector
-18: ==21879== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-18: ==21879== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-18: ==21879== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/readme_examples
-18: ==21879== 
+18: ==29308== Memcheck, a memory error detector
+18: ==29308== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+18: ==29308== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+18: ==29308== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/readme_examples
+18: ==29308== 
 18: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/readme_examples.c:253:create_monitor_should_create_a_monitor:PASS
 18: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/readme_examples.c:254:create_monitor_with_helpers_should_create_a_monitor:PASS
 18: Checking monitor "Awesome 4K"
@@ -626,15 +626,15 @@ test 18
 18: -----------------------
 18: 3 Tests 0 Failures 0 Ignored 
 18: OK
-18: ==21879== 
-18: ==21879== HEAP SUMMARY:
-18: ==21879==     in use at exit: 0 bytes in 0 blocks
-18: ==21879==   total heap usage: 87 allocs, 87 frees, 7,935 bytes allocated
-18: ==21879== 
-18: ==21879== All heap blocks were freed -- no leaks are possible
-18: ==21879== 
-18: ==21879== For lists of detected and suppressed errors, rerun with: -s
-18: ==21879== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+18: ==29308== 
+18: ==29308== HEAP SUMMARY:
+18: ==29308==     in use at exit: 0 bytes in 0 blocks
+18: ==29308==   total heap usage: 87 allocs, 87 frees, 7,935 bytes allocated
+18: ==29308== 
+18: ==29308== All heap blocks were freed -- no leaks are possible
+18: ==29308== 
+18: ==29308== For lists of detected and suppressed errors, rerun with: -s
+18: ==29308== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 18/22 Test #18: readme_examples ..................   Passed    0.51 sec
 test 19
       Start 19: minify_tests
@@ -642,11 +642,11 @@ test 19
 19: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/minify_tests"
 19: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
 19: Test timeout computed to be: 10000000
-19: ==21880== Memcheck, a memory error detector
-19: ==21880== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-19: ==21880== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-19: ==21880== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/minify_tests
-19: ==21880== 
+19: ==29309== Memcheck, a memory error detector
+19: ==29309== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+19: ==29309== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+19: ==29309== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/minify_tests
+19: ==29309== 
 19: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/minify_tests.c:165:cjson_minify_should_not_overflow_buffer:PASS
 19: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/minify_tests.c:166:cjson_minify_should_minify_json:PASS
 19: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/minify_tests.c:167:cjson_minify_should_remove_single_line_comments:PASS
@@ -658,27 +658,27 @@ test 19
 19: -----------------------
 19: 7 Tests 0 Failures 0 Ignored 
 19: OK
-19: ==21880== 
-19: ==21880== HEAP SUMMARY:
-19: ==21880==     in use at exit: 0 bytes in 0 blocks
-19: ==21880==   total heap usage: 6 allocs, 6 frees, 4,706 bytes allocated
-19: ==21880== 
-19: ==21880== All heap blocks were freed -- no leaks are possible
-19: ==21880== 
-19: ==21880== For lists of detected and suppressed errors, rerun with: -s
-19: ==21880== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-19/22 Test #19: minify_tests .....................   Passed    0.48 sec
+19: ==29309== 
+19: ==29309== HEAP SUMMARY:
+19: ==29309==     in use at exit: 0 bytes in 0 blocks
+19: ==29309==   total heap usage: 6 allocs, 6 frees, 4,706 bytes allocated
+19: ==29309== 
+19: ==29309== All heap blocks were freed -- no leaks are possible
+19: ==29309== 
+19: ==29309== For lists of detected and suppressed errors, rerun with: -s
+19: ==29309== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+19/22 Test #19: minify_tests .....................   Passed    0.50 sec
 test 20
       Start 20: json_patch_tests
 
 20: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/json_patch_tests"
 20: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
 20: Test timeout computed to be: 10000000
-20: ==21881== Memcheck, a memory error detector
-20: ==21881== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-20: ==21881== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-20: ==21881== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/json_patch_tests
-20: ==21881== 
+20: ==29310== Memcheck, a memory error detector
+20: ==29310== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+20: ==29310== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+20: ==29310== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/json_patch_tests
+20: ==29310== 
 20: Testing "empty list, empty docs"
 20: OK
 20: []
@@ -1448,15 +1448,15 @@ test 20
 20: -----------------------
 20: 3 Tests 0 Failures 0 Ignored 
 20: OK
-20: ==21881== 
-20: ==21881== HEAP SUMMARY:
-20: ==21881==     in use at exit: 0 bytes in 0 blocks
-20: ==21881==   total heap usage: 7,070 allocs, 7,070 frees, 283,445 bytes allocated
-20: ==21881== 
-20: ==21881== All heap blocks were freed -- no leaks are possible
-20: ==21881== 
-20: ==21881== For lists of detected and suppressed errors, rerun with: -s
-20: ==21881== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+20: ==29310== 
+20: ==29310== HEAP SUMMARY:
+20: ==29310==     in use at exit: 0 bytes in 0 blocks
+20: ==29310==   total heap usage: 7,070 allocs, 7,070 frees, 283,445 bytes allocated
+20: ==29310== 
+20: ==29310== All heap blocks were freed -- no leaks are possible
+20: ==29310== 
+20: ==29310== For lists of detected and suppressed errors, rerun with: -s
+20: ==29310== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 20/22 Test #20: json_patch_tests .................   Passed    0.61 sec
 test 21
       Start 21: old_utils_tests
@@ -1464,11 +1464,11 @@ test 21
 21: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/old_utils_tests"
 21: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
 21: Test timeout computed to be: 10000000
-21: ==21882== Memcheck, a memory error detector
-21: ==21882== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-21: ==21882== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-21: ==21882== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/old_utils_tests
-21: ==21882== 
+21: ==29311== Memcheck, a memory error detector
+21: ==29311== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+21: ==29311== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+21: ==29311== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/old_utils_tests
+21: ==29311== 
 21: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/old_utils_tests.c:251:json_pointer_tests:PASS
 21: JSON Pointer construct
 21: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/old_utils_tests.c:252:misc_tests:PASS
@@ -1481,43 +1481,43 @@ test 21
 21: -----------------------
 21: 6 Tests 0 Failures 0 Ignored 
 21: OK
-21: ==21882== 
-21: ==21882== HEAP SUMMARY:
-21: ==21882==     in use at exit: 0 bytes in 0 blocks
-21: ==21882==   total heap usage: 645 allocs, 645 frees, 34,801 bytes allocated
-21: ==21882== 
-21: ==21882== All heap blocks were freed -- no leaks are possible
-21: ==21882== 
-21: ==21882== For lists of detected and suppressed errors, rerun with: -s
-21: ==21882== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-21/22 Test #21: old_utils_tests ..................   Passed    0.55 sec
+21: ==29311== 
+21: ==29311== HEAP SUMMARY:
+21: ==29311==     in use at exit: 0 bytes in 0 blocks
+21: ==29311==   total heap usage: 645 allocs, 645 frees, 34,801 bytes allocated
+21: ==29311== 
+21: ==29311== All heap blocks were freed -- no leaks are possible
+21: ==29311== 
+21: ==29311== For lists of detected and suppressed errors, rerun with: -s
+21: ==29311== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+21/22 Test #21: old_utils_tests ..................   Passed    0.57 sec
 test 22
       Start 22: misc_utils_tests
 
 22: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/misc_utils_tests"
 22: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
 22: Test timeout computed to be: 10000000
-22: ==21883== Memcheck, a memory error detector
-22: ==21883== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-22: ==21883== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-22: ==21883== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/misc_utils_tests
-22: ==21883== 
+22: ==29312== Memcheck, a memory error detector
+22: ==29312== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+22: ==29312== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+22: ==29312== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/misc_utils_tests
+22: ==29312== 
 22: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_utils_tests.c:77:cjson_utils_functions_shouldnt_crash_with_null_pointers:PASS
 22: 
 22: -----------------------
 22: 1 Tests 0 Failures 0 Ignored 
 22: OK
-22: ==21883== 
-22: ==21883== HEAP SUMMARY:
-22: ==21883==     in use at exit: 0 bytes in 0 blocks
-22: ==21883==   total heap usage: 14 allocs, 14 frees, 4,512 bytes allocated
-22: ==21883== 
-22: ==21883== All heap blocks were freed -- no leaks are possible
-22: ==21883== 
-22: ==21883== For lists of detected and suppressed errors, rerun with: -s
-22: ==21883== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-22/22 Test #22: misc_utils_tests .................   Passed    0.51 sec
+22: ==29312== 
+22: ==29312== HEAP SUMMARY:
+22: ==29312==     in use at exit: 0 bytes in 0 blocks
+22: ==29312==   total heap usage: 14 allocs, 14 frees, 4,512 bytes allocated
+22: ==29312== 
+22: ==29312== All heap blocks were freed -- no leaks are possible
+22: ==29312== 
+22: ==29312== For lists of detected and suppressed errors, rerun with: -s
+22: ==29312== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+22/22 Test #22: misc_utils_tests .................   Passed    0.49 sec
 
 100% tests passed, 0 tests failed out of 22
 
-Total Test time (real) =  11.68 sec
+Total Test time (real) =  11.47 sec

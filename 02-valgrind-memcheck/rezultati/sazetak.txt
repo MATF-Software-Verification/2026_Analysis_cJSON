@@ -1,0 +1,29 @@
+Valgrind memcheck - sazetak (2026-11-18)
+
+--- postojeci_testovi ---
+procesa pod Valgrind-om:            21
+procesa sa memorijskim greskama:    0
+neispravnih upisa (Invalid write):  0
+padova (SIGSEGV):                   0
+curenja (definitely lost):          0
+
+--- moji_testovi ---
+procesa pod Valgrind-om:            1
+procesa sa memorijskim greskama:    0
+neispravnih upisa (Invalid write):  0
+padova (SIGSEGV):                   0
+curenja (definitely lost):          0
+
+--- malloc_otkaz ---
+procesa pod Valgrind-om:            66
+procesa sa memorijskim greskama:    19
+neispravnih upisa (Invalid write):  6
+padova (SIGSEGV):                   6
+curenja (definitely lost):          13
+
+--- Mesta neispravnih upisa u kodu cJSON-a (malloc_otkaz) ---
+      1   cJSONUtils_FindPointerFromObjectTo (cJSON_Utils.c:234)
+      1   cJSONUtils_FindPointerFromObjectTo (cJSON_Utils.c:243)
+      2   compose_patch (cJSON_Utils.c:1122)
+      1   create_patches (cJSON_Utils.c:1188)
+      1   create_patches (cJSON_Utils.c:1248)

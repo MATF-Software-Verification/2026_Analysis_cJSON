@@ -1,1142 +1,1142 @@
-==23724== Memcheck, a memory error detector
-==23724== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-==23724== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-==23724== Command: ./build-tests-valgrind/unit_tests --gtest_filter=MallocOtkaz.*
-==23724== 
+==29336== Memcheck, a memory error detector
+==29336== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==29336== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==29336== Command: ./build-tests-valgrind/unit_tests --gtest_filter=MallocOtkaz.*
+==29336== 
 Running main() from ./googletest/src/gtest_main.cc
 Note: Google Test filter = MallocOtkaz.*
 [==========] Running 6 tests from 1 test suite.
 [----------] Global test environment set-up.
 [----------] 6 tests from MallocOtkaz
 [ RUN      ] MallocOtkaz.Parse
-==23725== 
-==23725== HEAP SUMMARY:
-==23725==     in use at exit: 264 bytes in 2 blocks
-==23725==   total heap usage: 601 allocs, 599 frees, 138,877 bytes allocated
-==23725== 
-==23725== LEAK SUMMARY:
-==23725==    definitely lost: 0 bytes in 0 blocks
-==23725==    indirectly lost: 0 bytes in 0 blocks
-==23725==      possibly lost: 0 bytes in 0 blocks
-==23725==    still reachable: 264 bytes in 2 blocks
-==23725==         suppressed: 0 bytes in 0 blocks
-==23725== Reachable blocks (those to which a pointer was found) are not shown.
-==23725== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23725== 
-==23725== For lists of detected and suppressed errors, rerun with: -s
-==23725== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23726== 
-==23726== HEAP SUMMARY:
-==23726==     in use at exit: 264 bytes in 2 blocks
-==23726==   total heap usage: 602 allocs, 600 frees, 138,941 bytes allocated
-==23726== 
-==23726== LEAK SUMMARY:
-==23726==    definitely lost: 0 bytes in 0 blocks
-==23726==    indirectly lost: 0 bytes in 0 blocks
-==23726==      possibly lost: 0 bytes in 0 blocks
-==23726==    still reachable: 264 bytes in 2 blocks
-==23726==         suppressed: 0 bytes in 0 blocks
-==23726== Reachable blocks (those to which a pointer was found) are not shown.
-==23726== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23726== 
-==23726== For lists of detected and suppressed errors, rerun with: -s
-==23726== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23727== 
-==23727== HEAP SUMMARY:
-==23727==     in use at exit: 264 bytes in 2 blocks
-==23727==   total heap usage: 603 allocs, 601 frees, 139,005 bytes allocated
-==23727== 
-==23727== LEAK SUMMARY:
-==23727==    definitely lost: 0 bytes in 0 blocks
-==23727==    indirectly lost: 0 bytes in 0 blocks
-==23727==      possibly lost: 0 bytes in 0 blocks
-==23727==    still reachable: 264 bytes in 2 blocks
-==23727==         suppressed: 0 bytes in 0 blocks
-==23727== Reachable blocks (those to which a pointer was found) are not shown.
-==23727== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23727== 
-==23727== For lists of detected and suppressed errors, rerun with: -s
-==23727== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23728== 
-==23728== HEAP SUMMARY:
-==23728==     in use at exit: 264 bytes in 2 blocks
-==23728==   total heap usage: 604 allocs, 602 frees, 139,008 bytes allocated
-==23728== 
-==23728== LEAK SUMMARY:
-==23728==    definitely lost: 0 bytes in 0 blocks
-==23728==    indirectly lost: 0 bytes in 0 blocks
-==23728==      possibly lost: 0 bytes in 0 blocks
-==23728==    still reachable: 264 bytes in 2 blocks
-==23728==         suppressed: 0 bytes in 0 blocks
-==23728== Reachable blocks (those to which a pointer was found) are not shown.
-==23728== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23728== 
-==23728== For lists of detected and suppressed errors, rerun with: -s
-==23728== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23729== 
-==23729== HEAP SUMMARY:
-==23729==     in use at exit: 264 bytes in 2 blocks
-==23729==   total heap usage: 605 allocs, 603 frees, 139,072 bytes allocated
-==23729== 
-==23729== LEAK SUMMARY:
-==23729==    definitely lost: 0 bytes in 0 blocks
-==23729==    indirectly lost: 0 bytes in 0 blocks
-==23729==      possibly lost: 0 bytes in 0 blocks
-==23729==    still reachable: 264 bytes in 2 blocks
-==23729==         suppressed: 0 bytes in 0 blocks
-==23729== Reachable blocks (those to which a pointer was found) are not shown.
-==23729== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23729== 
-==23729== For lists of detected and suppressed errors, rerun with: -s
-==23729== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23730== 
-==23730== HEAP SUMMARY:
-==23730==     in use at exit: 264 bytes in 2 blocks
-==23730==   total heap usage: 606 allocs, 604 frees, 139,074 bytes allocated
-==23730== 
-==23730== LEAK SUMMARY:
-==23730==    definitely lost: 0 bytes in 0 blocks
-==23730==    indirectly lost: 0 bytes in 0 blocks
-==23730==      possibly lost: 0 bytes in 0 blocks
-==23730==    still reachable: 264 bytes in 2 blocks
-==23730==         suppressed: 0 bytes in 0 blocks
-==23730== Reachable blocks (those to which a pointer was found) are not shown.
-==23730== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23730== 
-==23730== For lists of detected and suppressed errors, rerun with: -s
-==23730== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23731== 
-==23731== HEAP SUMMARY:
-==23731==     in use at exit: 264 bytes in 2 blocks
-==23731==   total heap usage: 607 allocs, 605 frees, 139,138 bytes allocated
-==23731== 
-==23731== LEAK SUMMARY:
-==23731==    definitely lost: 0 bytes in 0 blocks
-==23731==    indirectly lost: 0 bytes in 0 blocks
-==23731==      possibly lost: 0 bytes in 0 blocks
-==23731==    still reachable: 264 bytes in 2 blocks
-==23731==         suppressed: 0 bytes in 0 blocks
-==23731== Reachable blocks (those to which a pointer was found) are not shown.
-==23731== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23731== 
-==23731== For lists of detected and suppressed errors, rerun with: -s
-==23731== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23732== 
-==23732== HEAP SUMMARY:
-==23732==     in use at exit: 264 bytes in 2 blocks
-==23732==   total heap usage: 608 allocs, 606 frees, 139,140 bytes allocated
-==23732== 
-==23732== LEAK SUMMARY:
-==23732==    definitely lost: 0 bytes in 0 blocks
-==23732==    indirectly lost: 0 bytes in 0 blocks
-==23732==      possibly lost: 0 bytes in 0 blocks
-==23732==    still reachable: 264 bytes in 2 blocks
-==23732==         suppressed: 0 bytes in 0 blocks
-==23732== Reachable blocks (those to which a pointer was found) are not shown.
-==23732== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23732== 
-==23732== For lists of detected and suppressed errors, rerun with: -s
-==23732== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23733== 
-==23733== HEAP SUMMARY:
-==23733==     in use at exit: 264 bytes in 2 blocks
-==23733==   total heap usage: 609 allocs, 607 frees, 139,204 bytes allocated
-==23733== 
-==23733== LEAK SUMMARY:
-==23733==    definitely lost: 0 bytes in 0 blocks
-==23733==    indirectly lost: 0 bytes in 0 blocks
-==23733==      possibly lost: 0 bytes in 0 blocks
-==23733==    still reachable: 264 bytes in 2 blocks
-==23733==         suppressed: 0 bytes in 0 blocks
-==23733== Reachable blocks (those to which a pointer was found) are not shown.
-==23733== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23733== 
-==23733== For lists of detected and suppressed errors, rerun with: -s
-==23733== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23734== 
-==23734== HEAP SUMMARY:
-==23734==     in use at exit: 264 bytes in 2 blocks
-==23734==   total heap usage: 610 allocs, 608 frees, 139,268 bytes allocated
-==23734== 
-==23734== LEAK SUMMARY:
-==23734==    definitely lost: 0 bytes in 0 blocks
-==23734==    indirectly lost: 0 bytes in 0 blocks
-==23734==      possibly lost: 0 bytes in 0 blocks
-==23734==    still reachable: 264 bytes in 2 blocks
-==23734==         suppressed: 0 bytes in 0 blocks
-==23734== Reachable blocks (those to which a pointer was found) are not shown.
-==23734== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23734== 
-==23734== For lists of detected and suppressed errors, rerun with: -s
-==23734== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23735== 
-==23735== HEAP SUMMARY:
-==23735==     in use at exit: 264 bytes in 2 blocks
-==23735==   total heap usage: 611 allocs, 609 frees, 139,271 bytes allocated
-==23735== 
-==23735== LEAK SUMMARY:
-==23735==    definitely lost: 0 bytes in 0 blocks
-==23735==    indirectly lost: 0 bytes in 0 blocks
-==23735==      possibly lost: 0 bytes in 0 blocks
-==23735==    still reachable: 264 bytes in 2 blocks
-==23735==         suppressed: 0 bytes in 0 blocks
-==23735== Reachable blocks (those to which a pointer was found) are not shown.
-==23735== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23735== 
-==23735== For lists of detected and suppressed errors, rerun with: -s
-==23735== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23736== 
-==23736== HEAP SUMMARY:
-==23736==     in use at exit: 264 bytes in 2 blocks
-==23736==   total heap usage: 612 allocs, 610 frees, 139,274 bytes allocated
-==23736== 
-==23736== LEAK SUMMARY:
-==23736==    definitely lost: 0 bytes in 0 blocks
-==23736==    indirectly lost: 0 bytes in 0 blocks
-==23736==      possibly lost: 0 bytes in 0 blocks
-==23736==    still reachable: 264 bytes in 2 blocks
-==23736==         suppressed: 0 bytes in 0 blocks
-==23736== Reachable blocks (those to which a pointer was found) are not shown.
-==23736== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23736== 
-==23736== For lists of detected and suppressed errors, rerun with: -s
-==23736== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23738== 
-==23738== HEAP SUMMARY:
-==23738==     in use at exit: 264 bytes in 2 blocks
-==23738==   total heap usage: 613 allocs, 611 frees, 139,338 bytes allocated
-==23738== 
-==23738== LEAK SUMMARY:
-==23738==    definitely lost: 0 bytes in 0 blocks
-==23738==    indirectly lost: 0 bytes in 0 blocks
-==23738==      possibly lost: 0 bytes in 0 blocks
-==23738==    still reachable: 264 bytes in 2 blocks
-==23738==         suppressed: 0 bytes in 0 blocks
-==23738== Reachable blocks (those to which a pointer was found) are not shown.
-==23738== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23738== 
-==23738== For lists of detected and suppressed errors, rerun with: -s
-==23738== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-[       OK ] MallocOtkaz.Parse (755 ms)
+==29337== 
+==29337== HEAP SUMMARY:
+==29337==     in use at exit: 264 bytes in 2 blocks
+==29337==   total heap usage: 601 allocs, 599 frees, 138,877 bytes allocated
+==29337== 
+==29337== LEAK SUMMARY:
+==29337==    definitely lost: 0 bytes in 0 blocks
+==29337==    indirectly lost: 0 bytes in 0 blocks
+==29337==      possibly lost: 0 bytes in 0 blocks
+==29337==    still reachable: 264 bytes in 2 blocks
+==29337==         suppressed: 0 bytes in 0 blocks
+==29337== Reachable blocks (those to which a pointer was found) are not shown.
+==29337== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29337== 
+==29337== For lists of detected and suppressed errors, rerun with: -s
+==29337== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29338== 
+==29338== HEAP SUMMARY:
+==29338==     in use at exit: 264 bytes in 2 blocks
+==29338==   total heap usage: 602 allocs, 600 frees, 138,941 bytes allocated
+==29338== 
+==29338== LEAK SUMMARY:
+==29338==    definitely lost: 0 bytes in 0 blocks
+==29338==    indirectly lost: 0 bytes in 0 blocks
+==29338==      possibly lost: 0 bytes in 0 blocks
+==29338==    still reachable: 264 bytes in 2 blocks
+==29338==         suppressed: 0 bytes in 0 blocks
+==29338== Reachable blocks (those to which a pointer was found) are not shown.
+==29338== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29338== 
+==29338== For lists of detected and suppressed errors, rerun with: -s
+==29338== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29339== 
+==29339== HEAP SUMMARY:
+==29339==     in use at exit: 264 bytes in 2 blocks
+==29339==   total heap usage: 603 allocs, 601 frees, 139,005 bytes allocated
+==29339== 
+==29339== LEAK SUMMARY:
+==29339==    definitely lost: 0 bytes in 0 blocks
+==29339==    indirectly lost: 0 bytes in 0 blocks
+==29339==      possibly lost: 0 bytes in 0 blocks
+==29339==    still reachable: 264 bytes in 2 blocks
+==29339==         suppressed: 0 bytes in 0 blocks
+==29339== Reachable blocks (those to which a pointer was found) are not shown.
+==29339== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29339== 
+==29339== For lists of detected and suppressed errors, rerun with: -s
+==29339== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29340== 
+==29340== HEAP SUMMARY:
+==29340==     in use at exit: 264 bytes in 2 blocks
+==29340==   total heap usage: 604 allocs, 602 frees, 139,008 bytes allocated
+==29340== 
+==29340== LEAK SUMMARY:
+==29340==    definitely lost: 0 bytes in 0 blocks
+==29340==    indirectly lost: 0 bytes in 0 blocks
+==29340==      possibly lost: 0 bytes in 0 blocks
+==29340==    still reachable: 264 bytes in 2 blocks
+==29340==         suppressed: 0 bytes in 0 blocks
+==29340== Reachable blocks (those to which a pointer was found) are not shown.
+==29340== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29340== 
+==29340== For lists of detected and suppressed errors, rerun with: -s
+==29340== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29341== 
+==29341== HEAP SUMMARY:
+==29341==     in use at exit: 264 bytes in 2 blocks
+==29341==   total heap usage: 605 allocs, 603 frees, 139,072 bytes allocated
+==29341== 
+==29341== LEAK SUMMARY:
+==29341==    definitely lost: 0 bytes in 0 blocks
+==29341==    indirectly lost: 0 bytes in 0 blocks
+==29341==      possibly lost: 0 bytes in 0 blocks
+==29341==    still reachable: 264 bytes in 2 blocks
+==29341==         suppressed: 0 bytes in 0 blocks
+==29341== Reachable blocks (those to which a pointer was found) are not shown.
+==29341== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29341== 
+==29341== For lists of detected and suppressed errors, rerun with: -s
+==29341== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29342== 
+==29342== HEAP SUMMARY:
+==29342==     in use at exit: 264 bytes in 2 blocks
+==29342==   total heap usage: 606 allocs, 604 frees, 139,074 bytes allocated
+==29342== 
+==29342== LEAK SUMMARY:
+==29342==    definitely lost: 0 bytes in 0 blocks
+==29342==    indirectly lost: 0 bytes in 0 blocks
+==29342==      possibly lost: 0 bytes in 0 blocks
+==29342==    still reachable: 264 bytes in 2 blocks
+==29342==         suppressed: 0 bytes in 0 blocks
+==29342== Reachable blocks (those to which a pointer was found) are not shown.
+==29342== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29342== 
+==29342== For lists of detected and suppressed errors, rerun with: -s
+==29342== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29343== 
+==29343== HEAP SUMMARY:
+==29343==     in use at exit: 264 bytes in 2 blocks
+==29343==   total heap usage: 607 allocs, 605 frees, 139,138 bytes allocated
+==29343== 
+==29343== LEAK SUMMARY:
+==29343==    definitely lost: 0 bytes in 0 blocks
+==29343==    indirectly lost: 0 bytes in 0 blocks
+==29343==      possibly lost: 0 bytes in 0 blocks
+==29343==    still reachable: 264 bytes in 2 blocks
+==29343==         suppressed: 0 bytes in 0 blocks
+==29343== Reachable blocks (those to which a pointer was found) are not shown.
+==29343== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29343== 
+==29343== For lists of detected and suppressed errors, rerun with: -s
+==29343== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29344== 
+==29344== HEAP SUMMARY:
+==29344==     in use at exit: 264 bytes in 2 blocks
+==29344==   total heap usage: 608 allocs, 606 frees, 139,140 bytes allocated
+==29344== 
+==29344== LEAK SUMMARY:
+==29344==    definitely lost: 0 bytes in 0 blocks
+==29344==    indirectly lost: 0 bytes in 0 blocks
+==29344==      possibly lost: 0 bytes in 0 blocks
+==29344==    still reachable: 264 bytes in 2 blocks
+==29344==         suppressed: 0 bytes in 0 blocks
+==29344== Reachable blocks (those to which a pointer was found) are not shown.
+==29344== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29344== 
+==29344== For lists of detected and suppressed errors, rerun with: -s
+==29344== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29345== 
+==29345== HEAP SUMMARY:
+==29345==     in use at exit: 264 bytes in 2 blocks
+==29345==   total heap usage: 609 allocs, 607 frees, 139,204 bytes allocated
+==29345== 
+==29345== LEAK SUMMARY:
+==29345==    definitely lost: 0 bytes in 0 blocks
+==29345==    indirectly lost: 0 bytes in 0 blocks
+==29345==      possibly lost: 0 bytes in 0 blocks
+==29345==    still reachable: 264 bytes in 2 blocks
+==29345==         suppressed: 0 bytes in 0 blocks
+==29345== Reachable blocks (those to which a pointer was found) are not shown.
+==29345== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29345== 
+==29345== For lists of detected and suppressed errors, rerun with: -s
+==29345== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29346== 
+==29346== HEAP SUMMARY:
+==29346==     in use at exit: 264 bytes in 2 blocks
+==29346==   total heap usage: 610 allocs, 608 frees, 139,268 bytes allocated
+==29346== 
+==29346== LEAK SUMMARY:
+==29346==    definitely lost: 0 bytes in 0 blocks
+==29346==    indirectly lost: 0 bytes in 0 blocks
+==29346==      possibly lost: 0 bytes in 0 blocks
+==29346==    still reachable: 264 bytes in 2 blocks
+==29346==         suppressed: 0 bytes in 0 blocks
+==29346== Reachable blocks (those to which a pointer was found) are not shown.
+==29346== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29346== 
+==29346== For lists of detected and suppressed errors, rerun with: -s
+==29346== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29347== 
+==29347== HEAP SUMMARY:
+==29347==     in use at exit: 264 bytes in 2 blocks
+==29347==   total heap usage: 611 allocs, 609 frees, 139,271 bytes allocated
+==29347== 
+==29347== LEAK SUMMARY:
+==29347==    definitely lost: 0 bytes in 0 blocks
+==29347==    indirectly lost: 0 bytes in 0 blocks
+==29347==      possibly lost: 0 bytes in 0 blocks
+==29347==    still reachable: 264 bytes in 2 blocks
+==29347==         suppressed: 0 bytes in 0 blocks
+==29347== Reachable blocks (those to which a pointer was found) are not shown.
+==29347== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29347== 
+==29347== For lists of detected and suppressed errors, rerun with: -s
+==29347== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29348== 
+==29348== HEAP SUMMARY:
+==29348==     in use at exit: 264 bytes in 2 blocks
+==29348==   total heap usage: 612 allocs, 610 frees, 139,274 bytes allocated
+==29348== 
+==29348== LEAK SUMMARY:
+==29348==    definitely lost: 0 bytes in 0 blocks
+==29348==    indirectly lost: 0 bytes in 0 blocks
+==29348==      possibly lost: 0 bytes in 0 blocks
+==29348==    still reachable: 264 bytes in 2 blocks
+==29348==         suppressed: 0 bytes in 0 blocks
+==29348== Reachable blocks (those to which a pointer was found) are not shown.
+==29348== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29348== 
+==29348== For lists of detected and suppressed errors, rerun with: -s
+==29348== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29349== 
+==29349== HEAP SUMMARY:
+==29349==     in use at exit: 264 bytes in 2 blocks
+==29349==   total heap usage: 613 allocs, 611 frees, 139,338 bytes allocated
+==29349== 
+==29349== LEAK SUMMARY:
+==29349==    definitely lost: 0 bytes in 0 blocks
+==29349==    indirectly lost: 0 bytes in 0 blocks
+==29349==      possibly lost: 0 bytes in 0 blocks
+==29349==    still reachable: 264 bytes in 2 blocks
+==29349==         suppressed: 0 bytes in 0 blocks
+==29349== Reachable blocks (those to which a pointer was found) are not shown.
+==29349== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29349== 
+==29349== For lists of detected and suppressed errors, rerun with: -s
+==29349== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[       OK ] MallocOtkaz.Parse (699 ms)
 [ RUN      ] MallocOtkaz.Print
-==23739== 
-==23739== HEAP SUMMARY:
-==23739==     in use at exit: 264 bytes in 2 blocks
-==23739==   total heap usage: 630 allocs, 628 frees, 140,630 bytes allocated
-==23739== 
-==23739== LEAK SUMMARY:
-==23739==    definitely lost: 0 bytes in 0 blocks
-==23739==    indirectly lost: 0 bytes in 0 blocks
-==23739==      possibly lost: 0 bytes in 0 blocks
-==23739==    still reachable: 264 bytes in 2 blocks
-==23739==         suppressed: 0 bytes in 0 blocks
-==23739== Reachable blocks (those to which a pointer was found) are not shown.
-==23739== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23739== 
-==23739== For lists of detected and suppressed errors, rerun with: -s
-==23739== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23740== 
-==23740== HEAP SUMMARY:
-==23740==     in use at exit: 264 bytes in 2 blocks
-==23740==   total heap usage: 631 allocs, 629 frees, 140,886 bytes allocated
-==23740== 
-==23740== LEAK SUMMARY:
-==23740==    definitely lost: 0 bytes in 0 blocks
-==23740==    indirectly lost: 0 bytes in 0 blocks
-==23740==      possibly lost: 0 bytes in 0 blocks
-==23740==    still reachable: 264 bytes in 2 blocks
-==23740==         suppressed: 0 bytes in 0 blocks
-==23740== Reachable blocks (those to which a pointer was found) are not shown.
-==23740== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23740== 
-==23740== For lists of detected and suppressed errors, rerun with: -s
-==23740== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-[       OK ] MallocOtkaz.Print (143 ms)
+==29350== 
+==29350== HEAP SUMMARY:
+==29350==     in use at exit: 264 bytes in 2 blocks
+==29350==   total heap usage: 630 allocs, 628 frees, 140,630 bytes allocated
+==29350== 
+==29350== LEAK SUMMARY:
+==29350==    definitely lost: 0 bytes in 0 blocks
+==29350==    indirectly lost: 0 bytes in 0 blocks
+==29350==      possibly lost: 0 bytes in 0 blocks
+==29350==    still reachable: 264 bytes in 2 blocks
+==29350==         suppressed: 0 bytes in 0 blocks
+==29350== Reachable blocks (those to which a pointer was found) are not shown.
+==29350== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29350== 
+==29350== For lists of detected and suppressed errors, rerun with: -s
+==29350== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29351== 
+==29351== HEAP SUMMARY:
+==29351==     in use at exit: 264 bytes in 2 blocks
+==29351==   total heap usage: 631 allocs, 629 frees, 140,886 bytes allocated
+==29351== 
+==29351== LEAK SUMMARY:
+==29351==    definitely lost: 0 bytes in 0 blocks
+==29351==    indirectly lost: 0 bytes in 0 blocks
+==29351==      possibly lost: 0 bytes in 0 blocks
+==29351==    still reachable: 264 bytes in 2 blocks
+==29351==         suppressed: 0 bytes in 0 blocks
+==29351== Reachable blocks (those to which a pointer was found) are not shown.
+==29351== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29351== 
+==29351== For lists of detected and suppressed errors, rerun with: -s
+==29351== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[       OK ] MallocOtkaz.Print (168 ms)
 [ RUN      ] MallocOtkaz.FindPointerFromObjectTo
-==23741== 
-==23741== HEAP SUMMARY:
-==23741==     in use at exit: 264 bytes in 2 blocks
-==23741==   total heap usage: 634 allocs, 632 frees, 141,305 bytes allocated
-==23741== 
-==23741== LEAK SUMMARY:
-==23741==    definitely lost: 0 bytes in 0 blocks
-==23741==    indirectly lost: 0 bytes in 0 blocks
-==23741==      possibly lost: 0 bytes in 0 blocks
-==23741==    still reachable: 264 bytes in 2 blocks
-==23741==         suppressed: 0 bytes in 0 blocks
-==23741== Reachable blocks (those to which a pointer was found) are not shown.
-==23741== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23741== 
-==23741== For lists of detected and suppressed errors, rerun with: -s
-==23741== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23742== Invalid write of size 1
-==23742==    at 0x4852EE3: memmove (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
-==23742==    by 0x4C67D87: memcpy (string_fortified.h:29)
-==23742==    by 0x4C67D87: __printf_buffer_write (Xprintf_buffer_write.c:39)
-==23742==    by 0x4C7010B: __printf_buffer (vfprintf-internal.c:653)
-==23742==    by 0x4C8FAC6: __vsprintf_internal (iovsprintf.c:62)
-==23742==    by 0x4C6D4C6: sprintf (sprintf.c:30)
-==23742==    by 0x12DBE4: cJSONUtils_FindPointerFromObjectTo (cJSON_Utils.c:234)
-==23742==    by 0x12DB89: cJSONUtils_FindPointerFromObjectTo (cJSON_Utils.c:217)
-==23742==    by 0x124A43: MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:147)
-==23742==    by 0x126201: void std::__invoke_impl<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
-==23742==    by 0x125B28: std::enable_if<is_invocable_r_v<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
-==23742==    by 0x12541B: std::_Function_handler<void (int), MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
-==23742==    by 0x127741: std::function<void (int)>::operator()(int) const (std_function.h:591)
-==23742==  Address 0x0 is not stack'd, malloc'd or (recently) free'd
-==23742== 
-==23742== 
-==23742== Process terminating with default action of signal 11 (SIGSEGV)
-==23742==  Access not within mapped region at address 0x0
-==23742==    at 0x4852EE3: memmove (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
-==23742==    by 0x4C67D87: memcpy (string_fortified.h:29)
-==23742==    by 0x4C67D87: __printf_buffer_write (Xprintf_buffer_write.c:39)
-==23742==    by 0x4C7010B: __printf_buffer (vfprintf-internal.c:653)
-==23742==    by 0x4C8FAC6: __vsprintf_internal (iovsprintf.c:62)
-==23742==    by 0x4C6D4C6: sprintf (sprintf.c:30)
-==23742==    by 0x12DBE4: cJSONUtils_FindPointerFromObjectTo (cJSON_Utils.c:234)
-==23742==    by 0x12DB89: cJSONUtils_FindPointerFromObjectTo (cJSON_Utils.c:217)
-==23742==    by 0x124A43: MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:147)
-==23742==    by 0x126201: void std::__invoke_impl<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
-==23742==    by 0x125B28: std::enable_if<is_invocable_r_v<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
-==23742==    by 0x12541B: std::_Function_handler<void (int), MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
-==23742==    by 0x127741: std::function<void (int)>::operator()(int) const (std_function.h:591)
-==23742==  If you believe this happened as a result of a stack
-==23742==  overflow in your program's main thread (unlikely but
-==23742==  possible), you can try to increase the size of the
-==23742==  main thread stack using the --main-stacksize= flag.
-==23742==  The main thread stack size used in this run was 8388608.
-==23742== 
-==23742== HEAP SUMMARY:
-==23742==     in use at exit: 90,163 bytes in 144 blocks
-==23742==   total heap usage: 635 allocs, 491 frees, 141,306 bytes allocated
-==23742== 
-==23742== LEAK SUMMARY:
-==23742==    definitely lost: 0 bytes in 0 blocks
-==23742==    indirectly lost: 0 bytes in 0 blocks
-==23742==      possibly lost: 0 bytes in 0 blocks
-==23742==    still reachable: 90,163 bytes in 144 blocks
-==23742==         suppressed: 0 bytes in 0 blocks
-==23742== Reachable blocks (those to which a pointer was found) are not shown.
-==23742== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23742== 
-==23742== For lists of detected and suppressed errors, rerun with: -s
-==23742== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
-==23806== Invalid write of size 1
-==23806==    at 0x12DC40: cJSONUtils_FindPointerFromObjectTo (cJSON_Utils.c:243)
-==23806==    by 0x124A43: MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:147)
-==23806==    by 0x126201: void std::__invoke_impl<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
-==23806==    by 0x125B28: std::enable_if<is_invocable_r_v<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
-==23806==    by 0x12541B: std::_Function_handler<void (int), MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
-==23806==    by 0x127741: std::function<void (int)>::operator()(int) const (std_function.h:591)
-==23806==    by 0x123FF1: PokreniUZasebnomProcesu(std::function<void (int)> const&, int) (test_malloc_otkaz.cpp:72)
-==23806==    by 0x124255: ProveriSveTackeOtkaza(std::function<void (int)> const&) (test_malloc_otkaz.cpp:102)
-==23806==    by 0x124AA6: MallocOtkaz_FindPointerFromObjectTo_Test::TestBody() (test_malloc_otkaz.cpp:142)
-==23806==    by 0x166A0E: void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (in /home/milica/vs-seminarski/cjson-analiza/build-tests-valgrind/unit_tests)
-==23806==    by 0x14D665: testing::Test::Run() (in /home/milica/vs-seminarski/cjson-analiza/build-tests-valgrind/unit_tests)
-==23806==    by 0x14D824: testing::TestInfo::Run() (in /home/milica/vs-seminarski/cjson-analiza/build-tests-valgrind/unit_tests)
-==23806==  Address 0x0 is not stack'd, malloc'd or (recently) free'd
-==23806== 
-==23806== 
-==23806== Process terminating with default action of signal 11 (SIGSEGV)
-==23806==  Access not within mapped region at address 0x0
-==23806==    at 0x12DC40: cJSONUtils_FindPointerFromObjectTo (cJSON_Utils.c:243)
-==23806==    by 0x124A43: MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:147)
-==23806==    by 0x126201: void std::__invoke_impl<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
-==23806==    by 0x125B28: std::enable_if<is_invocable_r_v<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
-==23806==    by 0x12541B: std::_Function_handler<void (int), MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
-==23806==    by 0x127741: std::function<void (int)>::operator()(int) const (std_function.h:591)
-==23806==    by 0x123FF1: PokreniUZasebnomProcesu(std::function<void (int)> const&, int) (test_malloc_otkaz.cpp:72)
-==23806==    by 0x124255: ProveriSveTackeOtkaza(std::function<void (int)> const&) (test_malloc_otkaz.cpp:102)
-==23806==    by 0x124AA6: MallocOtkaz_FindPointerFromObjectTo_Test::TestBody() (test_malloc_otkaz.cpp:142)
-==23806==    by 0x166A0E: void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (in /home/milica/vs-seminarski/cjson-analiza/build-tests-valgrind/unit_tests)
-==23806==    by 0x14D665: testing::Test::Run() (in /home/milica/vs-seminarski/cjson-analiza/build-tests-valgrind/unit_tests)
-==23806==    by 0x14D824: testing::TestInfo::Run() (in /home/milica/vs-seminarski/cjson-analiza/build-tests-valgrind/unit_tests)
-==23806==  If you believe this happened as a result of a stack
-==23806==  overflow in your program's main thread (unlikely but
-==23806==  possible), you can try to increase the size of the
-==23806==  main thread stack using the --main-stacksize= flag.
-==23806==  The main thread stack size used in this run was 8388608.
-==23806== 
-==23806== HEAP SUMMARY:
-==23806==     in use at exit: 90,184 bytes in 144 blocks
-==23806==   total heap usage: 636 allocs, 492 frees, 141,328 bytes allocated
-==23806== 
-==23806== LEAK SUMMARY:
-==23806==    definitely lost: 0 bytes in 0 blocks
-==23806==    indirectly lost: 0 bytes in 0 blocks
-==23806==      possibly lost: 0 bytes in 0 blocks
-==23806==    still reachable: 90,184 bytes in 144 blocks
-==23806==         suppressed: 0 bytes in 0 blocks
-==23806== Reachable blocks (those to which a pointer was found) are not shown.
-==23806== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23806== 
-==23806== For lists of detected and suppressed errors, rerun with: -s
-==23806== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==29352== 
+==29352== HEAP SUMMARY:
+==29352==     in use at exit: 264 bytes in 2 blocks
+==29352==   total heap usage: 634 allocs, 632 frees, 141,305 bytes allocated
+==29352== 
+==29352== LEAK SUMMARY:
+==29352==    definitely lost: 0 bytes in 0 blocks
+==29352==    indirectly lost: 0 bytes in 0 blocks
+==29352==      possibly lost: 0 bytes in 0 blocks
+==29352==    still reachable: 264 bytes in 2 blocks
+==29352==         suppressed: 0 bytes in 0 blocks
+==29352== Reachable blocks (those to which a pointer was found) are not shown.
+==29352== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29352== 
+==29352== For lists of detected and suppressed errors, rerun with: -s
+==29352== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29353== Invalid write of size 1
+==29353==    at 0x4852EE3: memmove (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==29353==    by 0x4C67D87: memcpy (string_fortified.h:29)
+==29353==    by 0x4C67D87: __printf_buffer_write (Xprintf_buffer_write.c:39)
+==29353==    by 0x4C7010B: __printf_buffer (vfprintf-internal.c:653)
+==29353==    by 0x4C8FAC6: __vsprintf_internal (iovsprintf.c:62)
+==29353==    by 0x4C6D4C6: sprintf (sprintf.c:30)
+==29353==    by 0x12DBE4: cJSONUtils_FindPointerFromObjectTo (cJSON_Utils.c:234)
+==29353==    by 0x12DB89: cJSONUtils_FindPointerFromObjectTo (cJSON_Utils.c:217)
+==29353==    by 0x124A43: MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:147)
+==29353==    by 0x126201: void std::__invoke_impl<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
+==29353==    by 0x125B28: std::enable_if<is_invocable_r_v<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
+==29353==    by 0x12541B: std::_Function_handler<void (int), MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+==29353==    by 0x127741: std::function<void (int)>::operator()(int) const (std_function.h:591)
+==29353==  Address 0x0 is not stack'd, malloc'd or (recently) free'd
+==29353== 
+==29353== 
+==29353== Process terminating with default action of signal 11 (SIGSEGV)
+==29353==  Access not within mapped region at address 0x0
+==29353==    at 0x4852EE3: memmove (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==29353==    by 0x4C67D87: memcpy (string_fortified.h:29)
+==29353==    by 0x4C67D87: __printf_buffer_write (Xprintf_buffer_write.c:39)
+==29353==    by 0x4C7010B: __printf_buffer (vfprintf-internal.c:653)
+==29353==    by 0x4C8FAC6: __vsprintf_internal (iovsprintf.c:62)
+==29353==    by 0x4C6D4C6: sprintf (sprintf.c:30)
+==29353==    by 0x12DBE4: cJSONUtils_FindPointerFromObjectTo (cJSON_Utils.c:234)
+==29353==    by 0x12DB89: cJSONUtils_FindPointerFromObjectTo (cJSON_Utils.c:217)
+==29353==    by 0x124A43: MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:147)
+==29353==    by 0x126201: void std::__invoke_impl<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
+==29353==    by 0x125B28: std::enable_if<is_invocable_r_v<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
+==29353==    by 0x12541B: std::_Function_handler<void (int), MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+==29353==    by 0x127741: std::function<void (int)>::operator()(int) const (std_function.h:591)
+==29353==  If you believe this happened as a result of a stack
+==29353==  overflow in your program's main thread (unlikely but
+==29353==  possible), you can try to increase the size of the
+==29353==  main thread stack using the --main-stacksize= flag.
+==29353==  The main thread stack size used in this run was 8388608.
+==29353== 
+==29353== HEAP SUMMARY:
+==29353==     in use at exit: 90,163 bytes in 144 blocks
+==29353==   total heap usage: 635 allocs, 491 frees, 141,306 bytes allocated
+==29353== 
+==29353== LEAK SUMMARY:
+==29353==    definitely lost: 0 bytes in 0 blocks
+==29353==    indirectly lost: 0 bytes in 0 blocks
+==29353==      possibly lost: 0 bytes in 0 blocks
+==29353==    still reachable: 90,163 bytes in 144 blocks
+==29353==         suppressed: 0 bytes in 0 blocks
+==29353== Reachable blocks (those to which a pointer was found) are not shown.
+==29353== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29353== 
+==29353== For lists of detected and suppressed errors, rerun with: -s
+==29353== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==29362== Invalid write of size 1
+==29362==    at 0x12DC40: cJSONUtils_FindPointerFromObjectTo (cJSON_Utils.c:243)
+==29362==    by 0x124A43: MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:147)
+==29362==    by 0x126201: void std::__invoke_impl<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
+==29362==    by 0x125B28: std::enable_if<is_invocable_r_v<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
+==29362==    by 0x12541B: std::_Function_handler<void (int), MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+==29362==    by 0x127741: std::function<void (int)>::operator()(int) const (std_function.h:591)
+==29362==    by 0x123FF1: PokreniUZasebnomProcesu(std::function<void (int)> const&, int) (test_malloc_otkaz.cpp:72)
+==29362==    by 0x124255: ProveriSveTackeOtkaza(std::function<void (int)> const&) (test_malloc_otkaz.cpp:102)
+==29362==    by 0x124AA6: MallocOtkaz_FindPointerFromObjectTo_Test::TestBody() (test_malloc_otkaz.cpp:142)
+==29362==    by 0x166A0E: void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (in /home/milica/vs-seminarski/cjson-analiza/build-tests-valgrind/unit_tests)
+==29362==    by 0x14D665: testing::Test::Run() (in /home/milica/vs-seminarski/cjson-analiza/build-tests-valgrind/unit_tests)
+==29362==    by 0x14D824: testing::TestInfo::Run() (in /home/milica/vs-seminarski/cjson-analiza/build-tests-valgrind/unit_tests)
+==29362==  Address 0x0 is not stack'd, malloc'd or (recently) free'd
+==29362== 
+==29362== 
+==29362== Process terminating with default action of signal 11 (SIGSEGV)
+==29362==  Access not within mapped region at address 0x0
+==29362==    at 0x12DC40: cJSONUtils_FindPointerFromObjectTo (cJSON_Utils.c:243)
+==29362==    by 0x124A43: MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:147)
+==29362==    by 0x126201: void std::__invoke_impl<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
+==29362==    by 0x125B28: std::enable_if<is_invocable_r_v<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
+==29362==    by 0x12541B: std::_Function_handler<void (int), MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+==29362==    by 0x127741: std::function<void (int)>::operator()(int) const (std_function.h:591)
+==29362==    by 0x123FF1: PokreniUZasebnomProcesu(std::function<void (int)> const&, int) (test_malloc_otkaz.cpp:72)
+==29362==    by 0x124255: ProveriSveTackeOtkaza(std::function<void (int)> const&) (test_malloc_otkaz.cpp:102)
+==29362==    by 0x124AA6: MallocOtkaz_FindPointerFromObjectTo_Test::TestBody() (test_malloc_otkaz.cpp:142)
+==29362==    by 0x166A0E: void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (in /home/milica/vs-seminarski/cjson-analiza/build-tests-valgrind/unit_tests)
+==29362==    by 0x14D665: testing::Test::Run() (in /home/milica/vs-seminarski/cjson-analiza/build-tests-valgrind/unit_tests)
+==29362==    by 0x14D824: testing::TestInfo::Run() (in /home/milica/vs-seminarski/cjson-analiza/build-tests-valgrind/unit_tests)
+==29362==  If you believe this happened as a result of a stack
+==29362==  overflow in your program's main thread (unlikely but
+==29362==  possible), you can try to increase the size of the
+==29362==  main thread stack using the --main-stacksize= flag.
+==29362==  The main thread stack size used in this run was 8388608.
+==29362== 
+==29362== HEAP SUMMARY:
+==29362==     in use at exit: 90,184 bytes in 144 blocks
+==29362==   total heap usage: 636 allocs, 492 frees, 141,328 bytes allocated
+==29362== 
+==29362== LEAK SUMMARY:
+==29362==    definitely lost: 0 bytes in 0 blocks
+==29362==    indirectly lost: 0 bytes in 0 blocks
+==29362==      possibly lost: 0 bytes in 0 blocks
+==29362==    still reachable: 90,184 bytes in 144 blocks
+==29362==         suppressed: 0 bytes in 0 blocks
+==29362== Reachable blocks (those to which a pointer was found) are not shown.
+==29362== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29362== 
+==29362== For lists of detected and suppressed errors, rerun with: -s
+==29362== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
 /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:109: Failure
 Value of: padovi.empty()
   Actual: false
 Expected: true
 Program pada kad otkaze alokacija: #1 #2 (od ukupno 3)
 
-[  FAILED  ] MallocOtkaz.FindPointerFromObjectTo (7631 ms)
+[  FAILED  ] MallocOtkaz.FindPointerFromObjectTo (2494 ms)
 [ RUN      ] MallocOtkaz.GeneratePatches
-==23871== 
-==23871== HEAP SUMMARY:
-==23871==     in use at exit: 264 bytes in 2 blocks
-==23871==   total heap usage: 738 allocs, 736 frees, 150,625 bytes allocated
-==23871== 
-==23871== LEAK SUMMARY:
-==23871==    definitely lost: 0 bytes in 0 blocks
-==23871==    indirectly lost: 0 bytes in 0 blocks
-==23871==      possibly lost: 0 bytes in 0 blocks
-==23871==    still reachable: 264 bytes in 2 blocks
-==23871==         suppressed: 0 bytes in 0 blocks
-==23871== Reachable blocks (those to which a pointer was found) are not shown.
-==23871== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23871== 
-==23871== For lists of detected and suppressed errors, rerun with: -s
-==23871== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23872== 
-==23872== HEAP SUMMARY:
-==23872==     in use at exit: 264 bytes in 2 blocks
-==23872==   total heap usage: 759 allocs, 757 frees, 151,254 bytes allocated
-==23872== 
-==23872== LEAK SUMMARY:
-==23872==    definitely lost: 0 bytes in 0 blocks
-==23872==    indirectly lost: 0 bytes in 0 blocks
-==23872==      possibly lost: 0 bytes in 0 blocks
-==23872==    still reachable: 264 bytes in 2 blocks
-==23872==         suppressed: 0 bytes in 0 blocks
-==23872== Reachable blocks (those to which a pointer was found) are not shown.
-==23872== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23872== 
-==23872== For lists of detected and suppressed errors, rerun with: -s
-==23872== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23874== 
-==23874== HEAP SUMMARY:
-==23874==     in use at exit: 264 bytes in 2 blocks
-==23874==   total heap usage: 764 allocs, 762 frees, 151,393 bytes allocated
-==23874== 
-==23874== LEAK SUMMARY:
-==23874==    definitely lost: 0 bytes in 0 blocks
-==23874==    indirectly lost: 0 bytes in 0 blocks
-==23874==      possibly lost: 0 bytes in 0 blocks
-==23874==    still reachable: 264 bytes in 2 blocks
-==23874==         suppressed: 0 bytes in 0 blocks
-==23874== Reachable blocks (those to which a pointer was found) are not shown.
-==23874== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23874== 
-==23874== For lists of detected and suppressed errors, rerun with: -s
-==23874== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23875== 
-==23875== HEAP SUMMARY:
-==23875==     in use at exit: 264 bytes in 2 blocks
-==23875==   total heap usage: 765 allocs, 763 frees, 151,457 bytes allocated
-==23875== 
-==23875== LEAK SUMMARY:
-==23875==    definitely lost: 0 bytes in 0 blocks
-==23875==    indirectly lost: 0 bytes in 0 blocks
-==23875==      possibly lost: 0 bytes in 0 blocks
-==23875==    still reachable: 264 bytes in 2 blocks
-==23875==         suppressed: 0 bytes in 0 blocks
-==23875== Reachable blocks (those to which a pointer was found) are not shown.
-==23875== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23875== 
-==23875== For lists of detected and suppressed errors, rerun with: -s
-==23875== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23881== 
-==23881== HEAP SUMMARY:
-==23881==     in use at exit: 335 bytes in 4 blocks
-==23881==   total heap usage: 766 allocs, 762 frees, 151,464 bytes allocated
-==23881== 
-==23881== 71 (64 direct, 7 indirect) bytes in 1 blocks are definitely lost in loss record 3 of 4
-==23881==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
-==23881==    by 0x123ED0: LazniMalloc(unsigned long) (test_malloc_otkaz.cpp:32)
-==23881==    by 0x12862A: cJSON_New_Item (cJSON.c:243)
-==23881==    by 0x12C585: cJSON_CreateString (cJSON.c:2533)
-==23881==    by 0x12F1BE: compose_patch (cJSON_Utils.c:1110)
-==23881==    by 0x12F771: create_patches (cJSON_Utils.c:1261)
-==23881==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
-==23881==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
-==23881==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
-==23881==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
-==23881==    by 0x12552A: std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
-==23881==    by 0x127741: std::function<void (int)>::operator()(int) const (std_function.h:591)
-==23881== 
-==23881== LEAK SUMMARY:
-==23881==    definitely lost: 64 bytes in 1 blocks
-==23881==    indirectly lost: 7 bytes in 1 blocks
-==23881==      possibly lost: 0 bytes in 0 blocks
-==23881==    still reachable: 264 bytes in 2 blocks
-==23881==         suppressed: 0 bytes in 0 blocks
-==23881== Reachable blocks (those to which a pointer was found) are not shown.
-==23881== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23881== 
-==23881== For lists of detected and suppressed errors, rerun with: -s
-==23881== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
-==23882== Invalid write of size 1
-==23882==    at 0x4852EE3: memmove (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
-==23882==    by 0x4C67D87: memcpy (string_fortified.h:29)
-==23882==    by 0x4C67D87: __printf_buffer_write (Xprintf_buffer_write.c:39)
-==23882==    by 0x4C70483: __printf_buffer (vfprintf-internal.c:1028)
-==23882==    by 0x4C8FAC6: __vsprintf_internal (iovsprintf.c:62)
-==23882==    by 0x4C6D4C6: sprintf (sprintf.c:30)
-==23882==    by 0x12F262: compose_patch (cJSON_Utils.c:1122)
-==23882==    by 0x12F771: create_patches (cJSON_Utils.c:1261)
-==23882==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
-==23882==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
-==23882==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
-==23882==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
-==23882==    by 0x12552A: std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
-==23882==  Address 0x0 is not stack'd, malloc'd or (recently) free'd
-==23882== 
-==23882== 
-==23882== Process terminating with default action of signal 11 (SIGSEGV)
-==23882==  Access not within mapped region at address 0x0
-==23882==    at 0x4852EE3: memmove (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
-==23882==    by 0x4C67D87: memcpy (string_fortified.h:29)
-==23882==    by 0x4C67D87: __printf_buffer_write (Xprintf_buffer_write.c:39)
-==23882==    by 0x4C70483: __printf_buffer (vfprintf-internal.c:1028)
-==23882==    by 0x4C8FAC6: __vsprintf_internal (iovsprintf.c:62)
-==23882==    by 0x4C6D4C6: sprintf (sprintf.c:30)
-==23882==    by 0x12F262: compose_patch (cJSON_Utils.c:1122)
-==23882==    by 0x12F771: create_patches (cJSON_Utils.c:1261)
-==23882==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
-==23882==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
-==23882==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
-==23882==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
-==23882==    by 0x12552A: std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
-==23882==  If you believe this happened as a result of a stack
-==23882==  overflow in your program's main thread (unlikely but
-==23882==  possible), you can try to increase the size of the
-==23882==  main thread stack using the --main-stacksize= flag.
-==23882==  The main thread stack size used in this run was 8388608.
-==23882== 
-==23882== HEAP SUMMARY:
-==23882==     in use at exit: 91,282 bytes in 164 blocks
-==23882==   total heap usage: 741 allocs, 577 frees, 150,800 bytes allocated
-==23882== 
-==23882== LEAK SUMMARY:
-==23882==    definitely lost: 0 bytes in 0 blocks
-==23882==    indirectly lost: 0 bytes in 0 blocks
-==23882==      possibly lost: 0 bytes in 0 blocks
-==23882==    still reachable: 91,282 bytes in 164 blocks
-==23882==         suppressed: 0 bytes in 0 blocks
-==23882== Reachable blocks (those to which a pointer was found) are not shown.
-==23882== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23882== 
-==23882== For lists of detected and suppressed errors, rerun with: -s
-==23882== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
-==23897== 
-==23897== HEAP SUMMARY:
-==23897==     in use at exit: 264 bytes in 2 blocks
-==23897==   total heap usage: 764 allocs, 762 frees, 151,395 bytes allocated
-==23897== 
-==23897== LEAK SUMMARY:
-==23897==    definitely lost: 0 bytes in 0 blocks
-==23897==    indirectly lost: 0 bytes in 0 blocks
-==23897==      possibly lost: 0 bytes in 0 blocks
-==23897==    still reachable: 264 bytes in 2 blocks
-==23897==         suppressed: 0 bytes in 0 blocks
-==23897== Reachable blocks (those to which a pointer was found) are not shown.
-==23897== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23897== 
-==23897== For lists of detected and suppressed errors, rerun with: -s
-==23897== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23898== 
-==23898== HEAP SUMMARY:
-==23898==     in use at exit: 264 bytes in 2 blocks
-==23898==   total heap usage: 765 allocs, 763 frees, 151,459 bytes allocated
-==23898== 
-==23898== LEAK SUMMARY:
-==23898==    definitely lost: 0 bytes in 0 blocks
-==23898==    indirectly lost: 0 bytes in 0 blocks
-==23898==      possibly lost: 0 bytes in 0 blocks
-==23898==    still reachable: 264 bytes in 2 blocks
-==23898==         suppressed: 0 bytes in 0 blocks
-==23898== Reachable blocks (those to which a pointer was found) are not shown.
-==23898== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23898== 
-==23898== For lists of detected and suppressed errors, rerun with: -s
-==23898== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23899== 
-==23899== HEAP SUMMARY:
-==23899==     in use at exit: 331 bytes in 4 blocks
-==23899==   total heap usage: 766 allocs, 762 frees, 151,462 bytes allocated
-==23899== 
-==23899== 67 (64 direct, 3 indirect) bytes in 1 blocks are definitely lost in loss record 3 of 4
-==23899==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
-==23899==    by 0x123ED0: LazniMalloc(unsigned long) (test_malloc_otkaz.cpp:32)
-==23899==    by 0x12862A: cJSON_New_Item (cJSON.c:243)
-==23899==    by 0x12C585: cJSON_CreateString (cJSON.c:2533)
-==23899==    by 0x12F28C: compose_patch (cJSON_Utils.c:1125)
-==23899==    by 0x12F771: create_patches (cJSON_Utils.c:1261)
-==23899==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
-==23899==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
-==23899==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
-==23899==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
-==23899==    by 0x12552A: std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
-==23899==    by 0x127741: std::function<void (int)>::operator()(int) const (std_function.h:591)
-==23899== 
-==23899== LEAK SUMMARY:
-==23899==    definitely lost: 64 bytes in 1 blocks
-==23899==    indirectly lost: 3 bytes in 1 blocks
-==23899==      possibly lost: 0 bytes in 0 blocks
-==23899==    still reachable: 264 bytes in 2 blocks
-==23899==         suppressed: 0 bytes in 0 blocks
-==23899== Reachable blocks (those to which a pointer was found) are not shown.
-==23899== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23899== 
-==23899== For lists of detected and suppressed errors, rerun with: -s
-==23899== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
-==23900== 
-==23900== HEAP SUMMARY:
-==23900==     in use at exit: 264 bytes in 2 blocks
-==23900==   total heap usage: 756 allocs, 754 frees, 151,185 bytes allocated
-==23900== 
-==23900== LEAK SUMMARY:
-==23900==    definitely lost: 0 bytes in 0 blocks
-==23900==    indirectly lost: 0 bytes in 0 blocks
-==23900==      possibly lost: 0 bytes in 0 blocks
-==23900==    still reachable: 264 bytes in 2 blocks
-==23900==         suppressed: 0 bytes in 0 blocks
-==23900== Reachable blocks (those to which a pointer was found) are not shown.
-==23900== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23900== 
-==23900== For lists of detected and suppressed errors, rerun with: -s
-==23900== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23901== 
-==23901== HEAP SUMMARY:
-==23901==     in use at exit: 264 bytes in 2 blocks
-==23901==   total heap usage: 764 allocs, 762 frees, 151,396 bytes allocated
-==23901== 
-==23901== LEAK SUMMARY:
-==23901==    definitely lost: 0 bytes in 0 blocks
-==23901==    indirectly lost: 0 bytes in 0 blocks
-==23901==      possibly lost: 0 bytes in 0 blocks
-==23901==    still reachable: 264 bytes in 2 blocks
-==23901==         suppressed: 0 bytes in 0 blocks
-==23901== Reachable blocks (those to which a pointer was found) are not shown.
-==23901== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23901== 
-==23901== For lists of detected and suppressed errors, rerun with: -s
-==23901== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23902== 
-==23902== HEAP SUMMARY:
-==23902==     in use at exit: 264 bytes in 2 blocks
-==23902==   total heap usage: 765 allocs, 763 frees, 151,460 bytes allocated
-==23902== 
-==23902== LEAK SUMMARY:
-==23902==    definitely lost: 0 bytes in 0 blocks
-==23902==    indirectly lost: 0 bytes in 0 blocks
-==23902==      possibly lost: 0 bytes in 0 blocks
-==23902==    still reachable: 264 bytes in 2 blocks
-==23902==         suppressed: 0 bytes in 0 blocks
-==23902== Reachable blocks (those to which a pointer was found) are not shown.
-==23902== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23902== 
-==23902== For lists of detected and suppressed errors, rerun with: -s
-==23902== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23903== 
-==23903== HEAP SUMMARY:
-==23903==     in use at exit: 332 bytes in 4 blocks
-==23903==   total heap usage: 766 allocs, 762 frees, 151,464 bytes allocated
-==23903== 
-==23903== 68 (64 direct, 4 indirect) bytes in 1 blocks are definitely lost in loss record 3 of 4
-==23903==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
-==23903==    by 0x123ED0: LazniMalloc(unsigned long) (test_malloc_otkaz.cpp:32)
-==23903==    by 0x12862A: cJSON_New_Item (cJSON.c:243)
-==23903==    by 0x12C585: cJSON_CreateString (cJSON.c:2533)
-==23903==    by 0x12F1BE: compose_patch (cJSON_Utils.c:1110)
-==23903==    by 0x12F7A4: create_patches (cJSON_Utils.c:1268)
-==23903==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
-==23903==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
-==23903==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
-==23903==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
-==23903==    by 0x12552A: std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
-==23903==    by 0x127741: std::function<void (int)>::operator()(int) const (std_function.h:591)
-==23903== 
-==23903== LEAK SUMMARY:
-==23903==    definitely lost: 64 bytes in 1 blocks
-==23903==    indirectly lost: 4 bytes in 1 blocks
-==23903==      possibly lost: 0 bytes in 0 blocks
-==23903==    still reachable: 264 bytes in 2 blocks
-==23903==         suppressed: 0 bytes in 0 blocks
-==23903== Reachable blocks (those to which a pointer was found) are not shown.
-==23903== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23903== 
-==23903== For lists of detected and suppressed errors, rerun with: -s
-==23903== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
-==23904== Invalid write of size 1
-==23904==    at 0x4852EE3: memmove (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
-==23904==    by 0x4C67D87: memcpy (string_fortified.h:29)
-==23904==    by 0x4C67D87: __printf_buffer_write (Xprintf_buffer_write.c:39)
-==23904==    by 0x4C70483: __printf_buffer (vfprintf-internal.c:1028)
-==23904==    by 0x4C8FAC6: __vsprintf_internal (iovsprintf.c:62)
-==23904==    by 0x4C6D4C6: sprintf (sprintf.c:30)
-==23904==    by 0x12F262: compose_patch (cJSON_Utils.c:1122)
-==23904==    by 0x12F7A4: create_patches (cJSON_Utils.c:1268)
-==23904==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
-==23904==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
-==23904==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
-==23904==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
-==23904==    by 0x12552A: std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
-==23904==  Address 0x0 is not stack'd, malloc'd or (recently) free'd
-==23904== 
-==23904== 
-==23904== Process terminating with default action of signal 11 (SIGSEGV)
-==23904==  Access not within mapped region at address 0x0
-==23904==    at 0x4852EE3: memmove (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
-==23904==    by 0x4C67D87: memcpy (string_fortified.h:29)
-==23904==    by 0x4C67D87: __printf_buffer_write (Xprintf_buffer_write.c:39)
-==23904==    by 0x4C70483: __printf_buffer (vfprintf-internal.c:1028)
-==23904==    by 0x4C8FAC6: __vsprintf_internal (iovsprintf.c:62)
-==23904==    by 0x4C6D4C6: sprintf (sprintf.c:30)
-==23904==    by 0x12F262: compose_patch (cJSON_Utils.c:1122)
-==23904==    by 0x12F7A4: create_patches (cJSON_Utils.c:1268)
-==23904==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
-==23904==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
-==23904==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
-==23904==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
-==23904==    by 0x12552A: std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
-==23904==  If you believe this happened as a result of a stack
-==23904==  overflow in your program's main thread (unlikely but
-==23904==  possible), you can try to increase the size of the
-==23904==  main thread stack using the --main-stacksize= flag.
-==23904==  The main thread stack size used in this run was 8388608.
-==23904== 
-==23904== HEAP SUMMARY:
-==23904==     in use at exit: 91,489 bytes in 171 blocks
-==23904==   total heap usage: 749 allocs, 578 frees, 151,010 bytes allocated
-==23904== 
-==23904== LEAK SUMMARY:
-==23904==    definitely lost: 0 bytes in 0 blocks
-==23904==    indirectly lost: 0 bytes in 0 blocks
-==23904==      possibly lost: 0 bytes in 0 blocks
-==23904==    still reachable: 91,489 bytes in 171 blocks
-==23904==         suppressed: 0 bytes in 0 blocks
-==23904== Reachable blocks (those to which a pointer was found) are not shown.
-==23904== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23904== 
-==23904== For lists of detected and suppressed errors, rerun with: -s
-==23904== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
-==23912== 
-==23912== HEAP SUMMARY:
-==23912==     in use at exit: 264 bytes in 2 blocks
-==23912==   total heap usage: 764 allocs, 762 frees, 151,395 bytes allocated
-==23912== 
-==23912== LEAK SUMMARY:
-==23912==    definitely lost: 0 bytes in 0 blocks
-==23912==    indirectly lost: 0 bytes in 0 blocks
-==23912==      possibly lost: 0 bytes in 0 blocks
-==23912==    still reachable: 264 bytes in 2 blocks
-==23912==         suppressed: 0 bytes in 0 blocks
-==23912== Reachable blocks (those to which a pointer was found) are not shown.
-==23912== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23912== 
-==23912== For lists of detected and suppressed errors, rerun with: -s
-==23912== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23913== 
-==23913== HEAP SUMMARY:
-==23913==     in use at exit: 264 bytes in 2 blocks
-==23913==   total heap usage: 765 allocs, 763 frees, 151,459 bytes allocated
-==23913== 
-==23913== LEAK SUMMARY:
-==23913==    definitely lost: 0 bytes in 0 blocks
-==23913==    indirectly lost: 0 bytes in 0 blocks
-==23913==      possibly lost: 0 bytes in 0 blocks
-==23913==    still reachable: 264 bytes in 2 blocks
-==23913==         suppressed: 0 bytes in 0 blocks
-==23913== Reachable blocks (those to which a pointer was found) are not shown.
-==23913== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23913== 
-==23913== For lists of detected and suppressed errors, rerun with: -s
-==23913== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23914== 
-==23914== HEAP SUMMARY:
-==23914==     in use at exit: 331 bytes in 4 blocks
-==23914==   total heap usage: 766 allocs, 762 frees, 151,462 bytes allocated
-==23914== 
-==23914== 67 (64 direct, 3 indirect) bytes in 1 blocks are definitely lost in loss record 3 of 4
-==23914==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
-==23914==    by 0x123ED0: LazniMalloc(unsigned long) (test_malloc_otkaz.cpp:32)
-==23914==    by 0x12862A: cJSON_New_Item (cJSON.c:243)
-==23914==    by 0x12C585: cJSON_CreateString (cJSON.c:2533)
-==23914==    by 0x12F28C: compose_patch (cJSON_Utils.c:1125)
-==23914==    by 0x12F7A4: create_patches (cJSON_Utils.c:1268)
-==23914==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
-==23914==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
-==23914==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
-==23914==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
-==23914==    by 0x12552A: std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
-==23914==    by 0x127741: std::function<void (int)>::operator()(int) const (std_function.h:591)
-==23914== 
-==23914== LEAK SUMMARY:
-==23914==    definitely lost: 64 bytes in 1 blocks
-==23914==    indirectly lost: 3 bytes in 1 blocks
-==23914==      possibly lost: 0 bytes in 0 blocks
-==23914==    still reachable: 264 bytes in 2 blocks
-==23914==         suppressed: 0 bytes in 0 blocks
-==23914== Reachable blocks (those to which a pointer was found) are not shown.
-==23914== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23914== 
-==23914== For lists of detected and suppressed errors, rerun with: -s
-==23914== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
-==23915== 
-==23915== HEAP SUMMARY:
-==23915==     in use at exit: 264 bytes in 2 blocks
-==23915==   total heap usage: 764 allocs, 762 frees, 151,395 bytes allocated
-==23915== 
-==23915== LEAK SUMMARY:
-==23915==    definitely lost: 0 bytes in 0 blocks
-==23915==    indirectly lost: 0 bytes in 0 blocks
-==23915==      possibly lost: 0 bytes in 0 blocks
-==23915==    still reachable: 264 bytes in 2 blocks
-==23915==         suppressed: 0 bytes in 0 blocks
-==23915== Reachable blocks (those to which a pointer was found) are not shown.
-==23915== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23915== 
-==23915== For lists of detected and suppressed errors, rerun with: -s
-==23915== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23916== 
-==23916== HEAP SUMMARY:
-==23916==     in use at exit: 264 bytes in 2 blocks
-==23916==   total heap usage: 765 allocs, 763 frees, 151,459 bytes allocated
-==23916== 
-==23916== LEAK SUMMARY:
-==23916==    definitely lost: 0 bytes in 0 blocks
-==23916==    indirectly lost: 0 bytes in 0 blocks
-==23916==      possibly lost: 0 bytes in 0 blocks
-==23916==    still reachable: 264 bytes in 2 blocks
-==23916==         suppressed: 0 bytes in 0 blocks
-==23916== Reachable blocks (those to which a pointer was found) are not shown.
-==23916== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23916== 
-==23916== For lists of detected and suppressed errors, rerun with: -s
-==23916== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23917== 
-==23917== HEAP SUMMARY:
-==23917==     in use at exit: 330 bytes in 4 blocks
-==23917==   total heap usage: 766 allocs, 762 frees, 151,461 bytes allocated
-==23917== 
-==23917== 66 (64 direct, 2 indirect) bytes in 1 blocks are definitely lost in loss record 3 of 4
-==23917==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
-==23917==    by 0x123ED0: LazniMalloc(unsigned long) (test_malloc_otkaz.cpp:32)
-==23917==    by 0x12862A: cJSON_New_Item (cJSON.c:243)
-==23917==    by 0x12CC88: cJSON_Duplicate_rec (cJSON.c:2802)
-==23917==    by 0x12CC35: cJSON_Duplicate (cJSON.c:2786)
-==23917==    by 0x12F2C9: compose_patch (cJSON_Utils.c:1131)
-==23917==    by 0x12F7A4: create_patches (cJSON_Utils.c:1268)
-==23917==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
-==23917==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
-==23917==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
-==23917==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
-==23917==    by 0x12552A: std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
-==23917== 
-==23917== LEAK SUMMARY:
-==23917==    definitely lost: 64 bytes in 1 blocks
-==23917==    indirectly lost: 2 bytes in 1 blocks
-==23917==      possibly lost: 0 bytes in 0 blocks
-==23917==    still reachable: 264 bytes in 2 blocks
-==23917==         suppressed: 0 bytes in 0 blocks
-==23917== Reachable blocks (those to which a pointer was found) are not shown.
-==23917== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23917== 
-==23917== For lists of detected and suppressed errors, rerun with: -s
-==23917== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
-==23918== Invalid write of size 1
-==23918==    at 0x4852EE3: memmove (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
-==23918==    by 0x4C67D87: memcpy (string_fortified.h:29)
-==23918==    by 0x4C67D87: __printf_buffer_write (Xprintf_buffer_write.c:39)
-==23918==    by 0x4C70483: __printf_buffer (vfprintf-internal.c:1028)
-==23918==    by 0x4C8FAC6: __vsprintf_internal (iovsprintf.c:62)
-==23918==    by 0x4C6D4C6: sprintf (sprintf.c:30)
-==23918==    by 0x12F6E2: create_patches (cJSON_Utils.c:1248)
-==23918==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
-==23918==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
-==23918==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
-==23918==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
-==23918==    by 0x12552A: std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
-==23918==    by 0x127741: std::function<void (int)>::operator()(int) const (std_function.h:591)
-==23918==  Address 0x0 is not stack'd, malloc'd or (recently) free'd
-==23918== 
-==23918== 
-==23918== Process terminating with default action of signal 11 (SIGSEGV)
-==23918==  Access not within mapped region at address 0x0
-==23918==    at 0x4852EE3: memmove (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
-==23918==    by 0x4C67D87: memcpy (string_fortified.h:29)
-==23918==    by 0x4C67D87: __printf_buffer_write (Xprintf_buffer_write.c:39)
-==23918==    by 0x4C70483: __printf_buffer (vfprintf-internal.c:1028)
-==23918==    by 0x4C8FAC6: __vsprintf_internal (iovsprintf.c:62)
-==23918==    by 0x4C6D4C6: sprintf (sprintf.c:30)
-==23918==    by 0x12F6E2: create_patches (cJSON_Utils.c:1248)
-==23918==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
-==23918==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
-==23918==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
-==23918==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
-==23918==    by 0x12552A: std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
-==23918==    by 0x127741: std::function<void (int)>::operator()(int) const (std_function.h:591)
-==23918==  If you believe this happened as a result of a stack
-==23918==  overflow in your program's main thread (unlikely but
-==23918==  possible), you can try to increase the size of the
-==23918==  main thread stack using the --main-stacksize= flag.
-==23918==  The main thread stack size used in this run was 8388608.
-==23918== 
-==23918== HEAP SUMMARY:
-==23918==     in use at exit: 91,662 bytes in 177 blocks
-==23918==   total heap usage: 757 allocs, 580 frees, 151,188 bytes allocated
-==23918== 
-==23918== LEAK SUMMARY:
-==23918==    definitely lost: 0 bytes in 0 blocks
-==23918==    indirectly lost: 0 bytes in 0 blocks
-==23918==      possibly lost: 0 bytes in 0 blocks
-==23918==    still reachable: 91,662 bytes in 177 blocks
-==23918==         suppressed: 0 bytes in 0 blocks
-==23918== Reachable blocks (those to which a pointer was found) are not shown.
-==23918== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23918== 
-==23918== For lists of detected and suppressed errors, rerun with: -s
-==23918== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
-==23926== Invalid write of size 2
-==23926==    at 0x4852EB3: memmove (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
-==23926==    by 0x4C67D87: memcpy (string_fortified.h:29)
-==23926==    by 0x4C67D87: __printf_buffer_write (Xprintf_buffer_write.c:39)
-==23926==    by 0x4C7051B: __printf_buffer (vfprintf-process-arg.c:501)
-==23926==    by 0x4C8FAC6: __vsprintf_internal (iovsprintf.c:62)
-==23926==    by 0x4C6D4C6: sprintf (sprintf.c:30)
-==23926==    by 0x12F500: create_patches (cJSON_Utils.c:1188)
-==23926==    by 0x12F722: create_patches (cJSON_Utils.c:1252)
-==23926==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
-==23926==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
-==23926==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
-==23926==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
-==23926==    by 0x12552A: std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
-==23926==  Address 0x0 is not stack'd, malloc'd or (recently) free'd
-==23926== 
-==23926== 
-==23926== Process terminating with default action of signal 11 (SIGSEGV)
-==23926==  Access not within mapped region at address 0x0
-==23926==    at 0x4852EB3: memmove (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
-==23926==    by 0x4C67D87: memcpy (string_fortified.h:29)
-==23926==    by 0x4C67D87: __printf_buffer_write (Xprintf_buffer_write.c:39)
-==23926==    by 0x4C7051B: __printf_buffer (vfprintf-process-arg.c:501)
-==23926==    by 0x4C8FAC6: __vsprintf_internal (iovsprintf.c:62)
-==23926==    by 0x4C6D4C6: sprintf (sprintf.c:30)
-==23926==    by 0x12F500: create_patches (cJSON_Utils.c:1188)
-==23926==    by 0x12F722: create_patches (cJSON_Utils.c:1252)
-==23926==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
-==23926==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
-==23926==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
-==23926==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
-==23926==    by 0x12552A: std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
-==23926==  If you believe this happened as a result of a stack
-==23926==  overflow in your program's main thread (unlikely but
-==23926==  possible), you can try to increase the size of the
-==23926==  main thread stack using the --main-stacksize= flag.
-==23926==  The main thread stack size used in this run was 8388608.
-==23926== 
-==23926== HEAP SUMMARY:
-==23926==     in use at exit: 91,665 bytes in 178 blocks
-==23926==   total heap usage: 758 allocs, 580 frees, 151,191 bytes allocated
-==23926== 
-==23926== LEAK SUMMARY:
-==23926==    definitely lost: 0 bytes in 0 blocks
-==23926==    indirectly lost: 0 bytes in 0 blocks
-==23926==      possibly lost: 0 bytes in 0 blocks
-==23926==    still reachable: 91,665 bytes in 178 blocks
-==23926==         suppressed: 0 bytes in 0 blocks
-==23926== Reachable blocks (those to which a pointer was found) are not shown.
-==23926== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23926== 
-==23926== For lists of detected and suppressed errors, rerun with: -s
-==23926== ERROR SUMMARY: 2 errors from 1 contexts (suppressed: 0 from 0)
-==23934== 
-==23934== HEAP SUMMARY:
-==23934==     in use at exit: 295 bytes in 3 blocks
-==23934==   total heap usage: 759 allocs, 756 frees, 151,215 bytes allocated
-==23934== 
-==23934== LEAK SUMMARY:
-==23934==    definitely lost: 0 bytes in 0 blocks
-==23934==    indirectly lost: 0 bytes in 0 blocks
-==23934==      possibly lost: 0 bytes in 0 blocks
-==23934==    still reachable: 295 bytes in 3 blocks
-==23934==         suppressed: 0 bytes in 0 blocks
-==23934== Reachable blocks (those to which a pointer was found) are not shown.
-==23934== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23934== 
-==23934== For lists of detected and suppressed errors, rerun with: -s
-==23934== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23935== 
-==23935== HEAP SUMMARY:
-==23935==     in use at exit: 295 bytes in 3 blocks
-==23935==   total heap usage: 765 allocs, 762 frees, 151,423 bytes allocated
-==23935== 
-==23935== LEAK SUMMARY:
-==23935==    definitely lost: 0 bytes in 0 blocks
-==23935==    indirectly lost: 0 bytes in 0 blocks
-==23935==      possibly lost: 0 bytes in 0 blocks
-==23935==    still reachable: 295 bytes in 3 blocks
-==23935==         suppressed: 0 bytes in 0 blocks
-==23935== Reachable blocks (those to which a pointer was found) are not shown.
-==23935== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23935== 
-==23935== For lists of detected and suppressed errors, rerun with: -s
-==23935== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23936== 
-==23936== HEAP SUMMARY:
-==23936==     in use at exit: 295 bytes in 3 blocks
-==23936==   total heap usage: 766 allocs, 763 frees, 151,487 bytes allocated
-==23936== 
-==23936== LEAK SUMMARY:
-==23936==    definitely lost: 0 bytes in 0 blocks
-==23936==    indirectly lost: 0 bytes in 0 blocks
-==23936==      possibly lost: 0 bytes in 0 blocks
-==23936==    still reachable: 295 bytes in 3 blocks
-==23936==         suppressed: 0 bytes in 0 blocks
-==23936== Reachable blocks (those to which a pointer was found) are not shown.
-==23936== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23936== 
-==23936== For lists of detected and suppressed errors, rerun with: -s
-==23936== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23937== 
-==23937== HEAP SUMMARY:
-==23937==     in use at exit: 367 bytes in 5 blocks
-==23937==   total heap usage: 767 allocs, 762 frees, 151,495 bytes allocated
-==23937== 
-==23937== 72 (64 direct, 8 indirect) bytes in 1 blocks are definitely lost in loss record 4 of 5
-==23937==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
-==23937==    by 0x123ED0: LazniMalloc(unsigned long) (test_malloc_otkaz.cpp:32)
-==23937==    by 0x12862A: cJSON_New_Item (cJSON.c:243)
-==23937==    by 0x12C585: cJSON_CreateString (cJSON.c:2533)
-==23937==    by 0x12F1BE: compose_patch (cJSON_Utils.c:1110)
-==23937==    by 0x12F44A: create_patches (cJSON_Utils.c:1159)
-==23937==    by 0x12F51E: create_patches (cJSON_Utils.c:1189)
-==23937==    by 0x12F722: create_patches (cJSON_Utils.c:1252)
-==23937==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
-==23937==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
-==23937==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
-==23937==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
-==23937== 
-==23937== LEAK SUMMARY:
-==23937==    definitely lost: 64 bytes in 1 blocks
-==23937==    indirectly lost: 8 bytes in 1 blocks
-==23937==      possibly lost: 0 bytes in 0 blocks
-==23937==    still reachable: 295 bytes in 3 blocks
-==23937==         suppressed: 0 bytes in 0 blocks
-==23937== Reachable blocks (those to which a pointer was found) are not shown.
-==23937== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23937== 
-==23937== For lists of detected and suppressed errors, rerun with: -s
-==23937== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
-==23938== 
-==23938== HEAP SUMMARY:
-==23938==     in use at exit: 295 bytes in 3 blocks
-==23938==   total heap usage: 765 allocs, 762 frees, 151,424 bytes allocated
-==23938== 
-==23938== LEAK SUMMARY:
-==23938==    definitely lost: 0 bytes in 0 blocks
-==23938==    indirectly lost: 0 bytes in 0 blocks
-==23938==      possibly lost: 0 bytes in 0 blocks
-==23938==    still reachable: 295 bytes in 3 blocks
-==23938==         suppressed: 0 bytes in 0 blocks
-==23938== Reachable blocks (those to which a pointer was found) are not shown.
-==23938== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23938== 
-==23938== For lists of detected and suppressed errors, rerun with: -s
-==23938== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23939== 
-==23939== HEAP SUMMARY:
-==23939==     in use at exit: 295 bytes in 3 blocks
-==23939==   total heap usage: 766 allocs, 763 frees, 151,488 bytes allocated
-==23939== 
-==23939== LEAK SUMMARY:
-==23939==    definitely lost: 0 bytes in 0 blocks
-==23939==    indirectly lost: 0 bytes in 0 blocks
-==23939==      possibly lost: 0 bytes in 0 blocks
-==23939==    still reachable: 295 bytes in 3 blocks
-==23939==         suppressed: 0 bytes in 0 blocks
-==23939== Reachable blocks (those to which a pointer was found) are not shown.
-==23939== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23939== 
-==23939== For lists of detected and suppressed errors, rerun with: -s
-==23939== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23940== 
-==23940== HEAP SUMMARY:
-==23940==     in use at exit: 364 bytes in 5 blocks
-==23940==   total heap usage: 767 allocs, 762 frees, 151,493 bytes allocated
-==23940== 
-==23940== 69 (64 direct, 5 indirect) bytes in 1 blocks are definitely lost in loss record 4 of 5
-==23940==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
-==23940==    by 0x123ED0: LazniMalloc(unsigned long) (test_malloc_otkaz.cpp:32)
-==23940==    by 0x12862A: cJSON_New_Item (cJSON.c:243)
-==23940==    by 0x12C585: cJSON_CreateString (cJSON.c:2533)
-==23940==    by 0x12F1EA: compose_patch (cJSON_Utils.c:1114)
-==23940==    by 0x12F44A: create_patches (cJSON_Utils.c:1159)
-==23940==    by 0x12F51E: create_patches (cJSON_Utils.c:1189)
-==23940==    by 0x12F722: create_patches (cJSON_Utils.c:1252)
-==23940==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
-==23940==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
-==23940==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
-==23940==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
-==23940== 
-==23940== LEAK SUMMARY:
-==23940==    definitely lost: 64 bytes in 1 blocks
-==23940==    indirectly lost: 5 bytes in 1 blocks
-==23940==      possibly lost: 0 bytes in 0 blocks
-==23940==    still reachable: 295 bytes in 3 blocks
-==23940==         suppressed: 0 bytes in 0 blocks
-==23940== Reachable blocks (those to which a pointer was found) are not shown.
-==23940== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23940== 
-==23940== For lists of detected and suppressed errors, rerun with: -s
-==23940== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
-==23941== 
-==23941== HEAP SUMMARY:
-==23941==     in use at exit: 295 bytes in 3 blocks
-==23941==   total heap usage: 766 allocs, 763 frees, 151,428 bytes allocated
-==23941== 
-==23941== LEAK SUMMARY:
-==23941==    definitely lost: 0 bytes in 0 blocks
-==23941==    indirectly lost: 0 bytes in 0 blocks
-==23941==      possibly lost: 0 bytes in 0 blocks
-==23941==    still reachable: 295 bytes in 3 blocks
-==23941==         suppressed: 0 bytes in 0 blocks
-==23941== Reachable blocks (those to which a pointer was found) are not shown.
-==23941== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23941== 
-==23941== For lists of detected and suppressed errors, rerun with: -s
-==23941== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23943== 
-==23943== HEAP SUMMARY:
-==23943==     in use at exit: 359 bytes in 4 blocks
-==23943==   total heap usage: 767 allocs, 763 frees, 151,492 bytes allocated
-==23943== 
-==23943== 64 bytes in 1 blocks are definitely lost in loss record 3 of 4
-==23943==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
-==23943==    by 0x123ED0: LazniMalloc(unsigned long) (test_malloc_otkaz.cpp:32)
-==23943==    by 0x12862A: cJSON_New_Item (cJSON.c:243)
-==23943==    by 0x12CC88: cJSON_Duplicate_rec (cJSON.c:2802)
-==23943==    by 0x12CC35: cJSON_Duplicate (cJSON.c:2786)
-==23943==    by 0x12F2C9: compose_patch (cJSON_Utils.c:1131)
-==23943==    by 0x12F44A: create_patches (cJSON_Utils.c:1159)
-==23943==    by 0x12F51E: create_patches (cJSON_Utils.c:1189)
-==23943==    by 0x12F722: create_patches (cJSON_Utils.c:1252)
-==23943==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
-==23943==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
-==23943==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
-==23943== 
-==23943== LEAK SUMMARY:
-==23943==    definitely lost: 64 bytes in 1 blocks
-==23943==    indirectly lost: 0 bytes in 0 blocks
-==23943==      possibly lost: 0 bytes in 0 blocks
-==23943==    still reachable: 295 bytes in 3 blocks
-==23943==         suppressed: 0 bytes in 0 blocks
-==23943== Reachable blocks (those to which a pointer was found) are not shown.
-==23943== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23943== 
-==23943== For lists of detected and suppressed errors, rerun with: -s
-==23943== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==29369== 
+==29369== HEAP SUMMARY:
+==29369==     in use at exit: 264 bytes in 2 blocks
+==29369==   total heap usage: 738 allocs, 736 frees, 150,625 bytes allocated
+==29369== 
+==29369== LEAK SUMMARY:
+==29369==    definitely lost: 0 bytes in 0 blocks
+==29369==    indirectly lost: 0 bytes in 0 blocks
+==29369==      possibly lost: 0 bytes in 0 blocks
+==29369==    still reachable: 264 bytes in 2 blocks
+==29369==         suppressed: 0 bytes in 0 blocks
+==29369== Reachable blocks (those to which a pointer was found) are not shown.
+==29369== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29369== 
+==29369== For lists of detected and suppressed errors, rerun with: -s
+==29369== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29370== 
+==29370== HEAP SUMMARY:
+==29370==     in use at exit: 264 bytes in 2 blocks
+==29370==   total heap usage: 759 allocs, 757 frees, 151,254 bytes allocated
+==29370== 
+==29370== LEAK SUMMARY:
+==29370==    definitely lost: 0 bytes in 0 blocks
+==29370==    indirectly lost: 0 bytes in 0 blocks
+==29370==      possibly lost: 0 bytes in 0 blocks
+==29370==    still reachable: 264 bytes in 2 blocks
+==29370==         suppressed: 0 bytes in 0 blocks
+==29370== Reachable blocks (those to which a pointer was found) are not shown.
+==29370== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29370== 
+==29370== For lists of detected and suppressed errors, rerun with: -s
+==29370== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29371== 
+==29371== HEAP SUMMARY:
+==29371==     in use at exit: 264 bytes in 2 blocks
+==29371==   total heap usage: 764 allocs, 762 frees, 151,393 bytes allocated
+==29371== 
+==29371== LEAK SUMMARY:
+==29371==    definitely lost: 0 bytes in 0 blocks
+==29371==    indirectly lost: 0 bytes in 0 blocks
+==29371==      possibly lost: 0 bytes in 0 blocks
+==29371==    still reachable: 264 bytes in 2 blocks
+==29371==         suppressed: 0 bytes in 0 blocks
+==29371== Reachable blocks (those to which a pointer was found) are not shown.
+==29371== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29371== 
+==29371== For lists of detected and suppressed errors, rerun with: -s
+==29371== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29372== 
+==29372== HEAP SUMMARY:
+==29372==     in use at exit: 264 bytes in 2 blocks
+==29372==   total heap usage: 765 allocs, 763 frees, 151,457 bytes allocated
+==29372== 
+==29372== LEAK SUMMARY:
+==29372==    definitely lost: 0 bytes in 0 blocks
+==29372==    indirectly lost: 0 bytes in 0 blocks
+==29372==      possibly lost: 0 bytes in 0 blocks
+==29372==    still reachable: 264 bytes in 2 blocks
+==29372==         suppressed: 0 bytes in 0 blocks
+==29372== Reachable blocks (those to which a pointer was found) are not shown.
+==29372== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29372== 
+==29372== For lists of detected and suppressed errors, rerun with: -s
+==29372== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29373== 
+==29373== HEAP SUMMARY:
+==29373==     in use at exit: 335 bytes in 4 blocks
+==29373==   total heap usage: 766 allocs, 762 frees, 151,464 bytes allocated
+==29373== 
+==29373== 71 (64 direct, 7 indirect) bytes in 1 blocks are definitely lost in loss record 3 of 4
+==29373==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==29373==    by 0x123ED0: LazniMalloc(unsigned long) (test_malloc_otkaz.cpp:32)
+==29373==    by 0x12862A: cJSON_New_Item (cJSON.c:243)
+==29373==    by 0x12C585: cJSON_CreateString (cJSON.c:2533)
+==29373==    by 0x12F1BE: compose_patch (cJSON_Utils.c:1110)
+==29373==    by 0x12F771: create_patches (cJSON_Utils.c:1261)
+==29373==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
+==29373==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
+==29373==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
+==29373==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
+==29373==    by 0x12552A: std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+==29373==    by 0x127741: std::function<void (int)>::operator()(int) const (std_function.h:591)
+==29373== 
+==29373== LEAK SUMMARY:
+==29373==    definitely lost: 64 bytes in 1 blocks
+==29373==    indirectly lost: 7 bytes in 1 blocks
+==29373==      possibly lost: 0 bytes in 0 blocks
+==29373==    still reachable: 264 bytes in 2 blocks
+==29373==         suppressed: 0 bytes in 0 blocks
+==29373== Reachable blocks (those to which a pointer was found) are not shown.
+==29373== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29373== 
+==29373== For lists of detected and suppressed errors, rerun with: -s
+==29373== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==29374== Invalid write of size 1
+==29374==    at 0x4852EE3: memmove (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==29374==    by 0x4C67D87: memcpy (string_fortified.h:29)
+==29374==    by 0x4C67D87: __printf_buffer_write (Xprintf_buffer_write.c:39)
+==29374==    by 0x4C70483: __printf_buffer (vfprintf-internal.c:1028)
+==29374==    by 0x4C8FAC6: __vsprintf_internal (iovsprintf.c:62)
+==29374==    by 0x4C6D4C6: sprintf (sprintf.c:30)
+==29374==    by 0x12F262: compose_patch (cJSON_Utils.c:1122)
+==29374==    by 0x12F771: create_patches (cJSON_Utils.c:1261)
+==29374==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
+==29374==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
+==29374==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
+==29374==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
+==29374==    by 0x12552A: std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+==29374==  Address 0x0 is not stack'd, malloc'd or (recently) free'd
+==29374== 
+==29374== 
+==29374== Process terminating with default action of signal 11 (SIGSEGV)
+==29374==  Access not within mapped region at address 0x0
+==29374==    at 0x4852EE3: memmove (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==29374==    by 0x4C67D87: memcpy (string_fortified.h:29)
+==29374==    by 0x4C67D87: __printf_buffer_write (Xprintf_buffer_write.c:39)
+==29374==    by 0x4C70483: __printf_buffer (vfprintf-internal.c:1028)
+==29374==    by 0x4C8FAC6: __vsprintf_internal (iovsprintf.c:62)
+==29374==    by 0x4C6D4C6: sprintf (sprintf.c:30)
+==29374==    by 0x12F262: compose_patch (cJSON_Utils.c:1122)
+==29374==    by 0x12F771: create_patches (cJSON_Utils.c:1261)
+==29374==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
+==29374==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
+==29374==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
+==29374==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
+==29374==    by 0x12552A: std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+==29374==  If you believe this happened as a result of a stack
+==29374==  overflow in your program's main thread (unlikely but
+==29374==  possible), you can try to increase the size of the
+==29374==  main thread stack using the --main-stacksize= flag.
+==29374==  The main thread stack size used in this run was 8388608.
+==29374== 
+==29374== HEAP SUMMARY:
+==29374==     in use at exit: 91,282 bytes in 164 blocks
+==29374==   total heap usage: 741 allocs, 577 frees, 150,800 bytes allocated
+==29374== 
+==29374== LEAK SUMMARY:
+==29374==    definitely lost: 0 bytes in 0 blocks
+==29374==    indirectly lost: 0 bytes in 0 blocks
+==29374==      possibly lost: 0 bytes in 0 blocks
+==29374==    still reachable: 91,282 bytes in 164 blocks
+==29374==         suppressed: 0 bytes in 0 blocks
+==29374== Reachable blocks (those to which a pointer was found) are not shown.
+==29374== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29374== 
+==29374== For lists of detected and suppressed errors, rerun with: -s
+==29374== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==29381== 
+==29381== HEAP SUMMARY:
+==29381==     in use at exit: 264 bytes in 2 blocks
+==29381==   total heap usage: 764 allocs, 762 frees, 151,395 bytes allocated
+==29381== 
+==29381== LEAK SUMMARY:
+==29381==    definitely lost: 0 bytes in 0 blocks
+==29381==    indirectly lost: 0 bytes in 0 blocks
+==29381==      possibly lost: 0 bytes in 0 blocks
+==29381==    still reachable: 264 bytes in 2 blocks
+==29381==         suppressed: 0 bytes in 0 blocks
+==29381== Reachable blocks (those to which a pointer was found) are not shown.
+==29381== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29381== 
+==29381== For lists of detected and suppressed errors, rerun with: -s
+==29381== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29382== 
+==29382== HEAP SUMMARY:
+==29382==     in use at exit: 264 bytes in 2 blocks
+==29382==   total heap usage: 765 allocs, 763 frees, 151,459 bytes allocated
+==29382== 
+==29382== LEAK SUMMARY:
+==29382==    definitely lost: 0 bytes in 0 blocks
+==29382==    indirectly lost: 0 bytes in 0 blocks
+==29382==      possibly lost: 0 bytes in 0 blocks
+==29382==    still reachable: 264 bytes in 2 blocks
+==29382==         suppressed: 0 bytes in 0 blocks
+==29382== Reachable blocks (those to which a pointer was found) are not shown.
+==29382== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29382== 
+==29382== For lists of detected and suppressed errors, rerun with: -s
+==29382== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29383== 
+==29383== HEAP SUMMARY:
+==29383==     in use at exit: 331 bytes in 4 blocks
+==29383==   total heap usage: 766 allocs, 762 frees, 151,462 bytes allocated
+==29383== 
+==29383== 67 (64 direct, 3 indirect) bytes in 1 blocks are definitely lost in loss record 3 of 4
+==29383==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==29383==    by 0x123ED0: LazniMalloc(unsigned long) (test_malloc_otkaz.cpp:32)
+==29383==    by 0x12862A: cJSON_New_Item (cJSON.c:243)
+==29383==    by 0x12C585: cJSON_CreateString (cJSON.c:2533)
+==29383==    by 0x12F28C: compose_patch (cJSON_Utils.c:1125)
+==29383==    by 0x12F771: create_patches (cJSON_Utils.c:1261)
+==29383==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
+==29383==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
+==29383==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
+==29383==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
+==29383==    by 0x12552A: std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+==29383==    by 0x127741: std::function<void (int)>::operator()(int) const (std_function.h:591)
+==29383== 
+==29383== LEAK SUMMARY:
+==29383==    definitely lost: 64 bytes in 1 blocks
+==29383==    indirectly lost: 3 bytes in 1 blocks
+==29383==      possibly lost: 0 bytes in 0 blocks
+==29383==    still reachable: 264 bytes in 2 blocks
+==29383==         suppressed: 0 bytes in 0 blocks
+==29383== Reachable blocks (those to which a pointer was found) are not shown.
+==29383== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29383== 
+==29383== For lists of detected and suppressed errors, rerun with: -s
+==29383== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==29384== 
+==29384== HEAP SUMMARY:
+==29384==     in use at exit: 264 bytes in 2 blocks
+==29384==   total heap usage: 756 allocs, 754 frees, 151,185 bytes allocated
+==29384== 
+==29384== LEAK SUMMARY:
+==29384==    definitely lost: 0 bytes in 0 blocks
+==29384==    indirectly lost: 0 bytes in 0 blocks
+==29384==      possibly lost: 0 bytes in 0 blocks
+==29384==    still reachable: 264 bytes in 2 blocks
+==29384==         suppressed: 0 bytes in 0 blocks
+==29384== Reachable blocks (those to which a pointer was found) are not shown.
+==29384== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29384== 
+==29384== For lists of detected and suppressed errors, rerun with: -s
+==29384== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29385== 
+==29385== HEAP SUMMARY:
+==29385==     in use at exit: 264 bytes in 2 blocks
+==29385==   total heap usage: 764 allocs, 762 frees, 151,396 bytes allocated
+==29385== 
+==29385== LEAK SUMMARY:
+==29385==    definitely lost: 0 bytes in 0 blocks
+==29385==    indirectly lost: 0 bytes in 0 blocks
+==29385==      possibly lost: 0 bytes in 0 blocks
+==29385==    still reachable: 264 bytes in 2 blocks
+==29385==         suppressed: 0 bytes in 0 blocks
+==29385== Reachable blocks (those to which a pointer was found) are not shown.
+==29385== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29385== 
+==29385== For lists of detected and suppressed errors, rerun with: -s
+==29385== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29386== 
+==29386== HEAP SUMMARY:
+==29386==     in use at exit: 264 bytes in 2 blocks
+==29386==   total heap usage: 765 allocs, 763 frees, 151,460 bytes allocated
+==29386== 
+==29386== LEAK SUMMARY:
+==29386==    definitely lost: 0 bytes in 0 blocks
+==29386==    indirectly lost: 0 bytes in 0 blocks
+==29386==      possibly lost: 0 bytes in 0 blocks
+==29386==    still reachable: 264 bytes in 2 blocks
+==29386==         suppressed: 0 bytes in 0 blocks
+==29386== Reachable blocks (those to which a pointer was found) are not shown.
+==29386== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29386== 
+==29386== For lists of detected and suppressed errors, rerun with: -s
+==29386== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29387== 
+==29387== HEAP SUMMARY:
+==29387==     in use at exit: 332 bytes in 4 blocks
+==29387==   total heap usage: 766 allocs, 762 frees, 151,464 bytes allocated
+==29387== 
+==29387== 68 (64 direct, 4 indirect) bytes in 1 blocks are definitely lost in loss record 3 of 4
+==29387==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==29387==    by 0x123ED0: LazniMalloc(unsigned long) (test_malloc_otkaz.cpp:32)
+==29387==    by 0x12862A: cJSON_New_Item (cJSON.c:243)
+==29387==    by 0x12C585: cJSON_CreateString (cJSON.c:2533)
+==29387==    by 0x12F1BE: compose_patch (cJSON_Utils.c:1110)
+==29387==    by 0x12F7A4: create_patches (cJSON_Utils.c:1268)
+==29387==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
+==29387==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
+==29387==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
+==29387==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
+==29387==    by 0x12552A: std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+==29387==    by 0x127741: std::function<void (int)>::operator()(int) const (std_function.h:591)
+==29387== 
+==29387== LEAK SUMMARY:
+==29387==    definitely lost: 64 bytes in 1 blocks
+==29387==    indirectly lost: 4 bytes in 1 blocks
+==29387==      possibly lost: 0 bytes in 0 blocks
+==29387==    still reachable: 264 bytes in 2 blocks
+==29387==         suppressed: 0 bytes in 0 blocks
+==29387== Reachable blocks (those to which a pointer was found) are not shown.
+==29387== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29387== 
+==29387== For lists of detected and suppressed errors, rerun with: -s
+==29387== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==29388== Invalid write of size 1
+==29388==    at 0x4852EE3: memmove (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==29388==    by 0x4C67D87: memcpy (string_fortified.h:29)
+==29388==    by 0x4C67D87: __printf_buffer_write (Xprintf_buffer_write.c:39)
+==29388==    by 0x4C70483: __printf_buffer (vfprintf-internal.c:1028)
+==29388==    by 0x4C8FAC6: __vsprintf_internal (iovsprintf.c:62)
+==29388==    by 0x4C6D4C6: sprintf (sprintf.c:30)
+==29388==    by 0x12F262: compose_patch (cJSON_Utils.c:1122)
+==29388==    by 0x12F7A4: create_patches (cJSON_Utils.c:1268)
+==29388==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
+==29388==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
+==29388==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
+==29388==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
+==29388==    by 0x12552A: std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+==29388==  Address 0x0 is not stack'd, malloc'd or (recently) free'd
+==29388== 
+==29388== 
+==29388== Process terminating with default action of signal 11 (SIGSEGV)
+==29388==  Access not within mapped region at address 0x0
+==29388==    at 0x4852EE3: memmove (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==29388==    by 0x4C67D87: memcpy (string_fortified.h:29)
+==29388==    by 0x4C67D87: __printf_buffer_write (Xprintf_buffer_write.c:39)
+==29388==    by 0x4C70483: __printf_buffer (vfprintf-internal.c:1028)
+==29388==    by 0x4C8FAC6: __vsprintf_internal (iovsprintf.c:62)
+==29388==    by 0x4C6D4C6: sprintf (sprintf.c:30)
+==29388==    by 0x12F262: compose_patch (cJSON_Utils.c:1122)
+==29388==    by 0x12F7A4: create_patches (cJSON_Utils.c:1268)
+==29388==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
+==29388==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
+==29388==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
+==29388==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
+==29388==    by 0x12552A: std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+==29388==  If you believe this happened as a result of a stack
+==29388==  overflow in your program's main thread (unlikely but
+==29388==  possible), you can try to increase the size of the
+==29388==  main thread stack using the --main-stacksize= flag.
+==29388==  The main thread stack size used in this run was 8388608.
+==29388== 
+==29388== HEAP SUMMARY:
+==29388==     in use at exit: 91,489 bytes in 171 blocks
+==29388==   total heap usage: 749 allocs, 578 frees, 151,010 bytes allocated
+==29388== 
+==29388== LEAK SUMMARY:
+==29388==    definitely lost: 0 bytes in 0 blocks
+==29388==    indirectly lost: 0 bytes in 0 blocks
+==29388==      possibly lost: 0 bytes in 0 blocks
+==29388==    still reachable: 91,489 bytes in 171 blocks
+==29388==         suppressed: 0 bytes in 0 blocks
+==29388== Reachable blocks (those to which a pointer was found) are not shown.
+==29388== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29388== 
+==29388== For lists of detected and suppressed errors, rerun with: -s
+==29388== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==29395== 
+==29395== HEAP SUMMARY:
+==29395==     in use at exit: 264 bytes in 2 blocks
+==29395==   total heap usage: 764 allocs, 762 frees, 151,395 bytes allocated
+==29395== 
+==29395== LEAK SUMMARY:
+==29395==    definitely lost: 0 bytes in 0 blocks
+==29395==    indirectly lost: 0 bytes in 0 blocks
+==29395==      possibly lost: 0 bytes in 0 blocks
+==29395==    still reachable: 264 bytes in 2 blocks
+==29395==         suppressed: 0 bytes in 0 blocks
+==29395== Reachable blocks (those to which a pointer was found) are not shown.
+==29395== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29395== 
+==29395== For lists of detected and suppressed errors, rerun with: -s
+==29395== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29396== 
+==29396== HEAP SUMMARY:
+==29396==     in use at exit: 264 bytes in 2 blocks
+==29396==   total heap usage: 765 allocs, 763 frees, 151,459 bytes allocated
+==29396== 
+==29396== LEAK SUMMARY:
+==29396==    definitely lost: 0 bytes in 0 blocks
+==29396==    indirectly lost: 0 bytes in 0 blocks
+==29396==      possibly lost: 0 bytes in 0 blocks
+==29396==    still reachable: 264 bytes in 2 blocks
+==29396==         suppressed: 0 bytes in 0 blocks
+==29396== Reachable blocks (those to which a pointer was found) are not shown.
+==29396== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29396== 
+==29396== For lists of detected and suppressed errors, rerun with: -s
+==29396== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29397== 
+==29397== HEAP SUMMARY:
+==29397==     in use at exit: 331 bytes in 4 blocks
+==29397==   total heap usage: 766 allocs, 762 frees, 151,462 bytes allocated
+==29397== 
+==29397== 67 (64 direct, 3 indirect) bytes in 1 blocks are definitely lost in loss record 3 of 4
+==29397==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==29397==    by 0x123ED0: LazniMalloc(unsigned long) (test_malloc_otkaz.cpp:32)
+==29397==    by 0x12862A: cJSON_New_Item (cJSON.c:243)
+==29397==    by 0x12C585: cJSON_CreateString (cJSON.c:2533)
+==29397==    by 0x12F28C: compose_patch (cJSON_Utils.c:1125)
+==29397==    by 0x12F7A4: create_patches (cJSON_Utils.c:1268)
+==29397==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
+==29397==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
+==29397==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
+==29397==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
+==29397==    by 0x12552A: std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+==29397==    by 0x127741: std::function<void (int)>::operator()(int) const (std_function.h:591)
+==29397== 
+==29397== LEAK SUMMARY:
+==29397==    definitely lost: 64 bytes in 1 blocks
+==29397==    indirectly lost: 3 bytes in 1 blocks
+==29397==      possibly lost: 0 bytes in 0 blocks
+==29397==    still reachable: 264 bytes in 2 blocks
+==29397==         suppressed: 0 bytes in 0 blocks
+==29397== Reachable blocks (those to which a pointer was found) are not shown.
+==29397== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29397== 
+==29397== For lists of detected and suppressed errors, rerun with: -s
+==29397== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==29398== 
+==29398== HEAP SUMMARY:
+==29398==     in use at exit: 264 bytes in 2 blocks
+==29398==   total heap usage: 764 allocs, 762 frees, 151,395 bytes allocated
+==29398== 
+==29398== LEAK SUMMARY:
+==29398==    definitely lost: 0 bytes in 0 blocks
+==29398==    indirectly lost: 0 bytes in 0 blocks
+==29398==      possibly lost: 0 bytes in 0 blocks
+==29398==    still reachable: 264 bytes in 2 blocks
+==29398==         suppressed: 0 bytes in 0 blocks
+==29398== Reachable blocks (those to which a pointer was found) are not shown.
+==29398== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29398== 
+==29398== For lists of detected and suppressed errors, rerun with: -s
+==29398== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29399== 
+==29399== HEAP SUMMARY:
+==29399==     in use at exit: 264 bytes in 2 blocks
+==29399==   total heap usage: 765 allocs, 763 frees, 151,459 bytes allocated
+==29399== 
+==29399== LEAK SUMMARY:
+==29399==    definitely lost: 0 bytes in 0 blocks
+==29399==    indirectly lost: 0 bytes in 0 blocks
+==29399==      possibly lost: 0 bytes in 0 blocks
+==29399==    still reachable: 264 bytes in 2 blocks
+==29399==         suppressed: 0 bytes in 0 blocks
+==29399== Reachable blocks (those to which a pointer was found) are not shown.
+==29399== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29399== 
+==29399== For lists of detected and suppressed errors, rerun with: -s
+==29399== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29400== 
+==29400== HEAP SUMMARY:
+==29400==     in use at exit: 330 bytes in 4 blocks
+==29400==   total heap usage: 766 allocs, 762 frees, 151,461 bytes allocated
+==29400== 
+==29400== 66 (64 direct, 2 indirect) bytes in 1 blocks are definitely lost in loss record 3 of 4
+==29400==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==29400==    by 0x123ED0: LazniMalloc(unsigned long) (test_malloc_otkaz.cpp:32)
+==29400==    by 0x12862A: cJSON_New_Item (cJSON.c:243)
+==29400==    by 0x12CC88: cJSON_Duplicate_rec (cJSON.c:2802)
+==29400==    by 0x12CC35: cJSON_Duplicate (cJSON.c:2786)
+==29400==    by 0x12F2C9: compose_patch (cJSON_Utils.c:1131)
+==29400==    by 0x12F7A4: create_patches (cJSON_Utils.c:1268)
+==29400==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
+==29400==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
+==29400==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
+==29400==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
+==29400==    by 0x12552A: std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+==29400== 
+==29400== LEAK SUMMARY:
+==29400==    definitely lost: 64 bytes in 1 blocks
+==29400==    indirectly lost: 2 bytes in 1 blocks
+==29400==      possibly lost: 0 bytes in 0 blocks
+==29400==    still reachable: 264 bytes in 2 blocks
+==29400==         suppressed: 0 bytes in 0 blocks
+==29400== Reachable blocks (those to which a pointer was found) are not shown.
+==29400== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29400== 
+==29400== For lists of detected and suppressed errors, rerun with: -s
+==29400== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==29401== Invalid write of size 1
+==29401==    at 0x4852EE3: memmove (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==29401==    by 0x4C67D87: memcpy (string_fortified.h:29)
+==29401==    by 0x4C67D87: __printf_buffer_write (Xprintf_buffer_write.c:39)
+==29401==    by 0x4C70483: __printf_buffer (vfprintf-internal.c:1028)
+==29401==    by 0x4C8FAC6: __vsprintf_internal (iovsprintf.c:62)
+==29401==    by 0x4C6D4C6: sprintf (sprintf.c:30)
+==29401==    by 0x12F6E2: create_patches (cJSON_Utils.c:1248)
+==29401==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
+==29401==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
+==29401==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
+==29401==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
+==29401==    by 0x12552A: std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+==29401==    by 0x127741: std::function<void (int)>::operator()(int) const (std_function.h:591)
+==29401==  Address 0x0 is not stack'd, malloc'd or (recently) free'd
+==29401== 
+==29401== 
+==29401== Process terminating with default action of signal 11 (SIGSEGV)
+==29401==  Access not within mapped region at address 0x0
+==29401==    at 0x4852EE3: memmove (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==29401==    by 0x4C67D87: memcpy (string_fortified.h:29)
+==29401==    by 0x4C67D87: __printf_buffer_write (Xprintf_buffer_write.c:39)
+==29401==    by 0x4C70483: __printf_buffer (vfprintf-internal.c:1028)
+==29401==    by 0x4C8FAC6: __vsprintf_internal (iovsprintf.c:62)
+==29401==    by 0x4C6D4C6: sprintf (sprintf.c:30)
+==29401==    by 0x12F6E2: create_patches (cJSON_Utils.c:1248)
+==29401==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
+==29401==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
+==29401==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
+==29401==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
+==29401==    by 0x12552A: std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+==29401==    by 0x127741: std::function<void (int)>::operator()(int) const (std_function.h:591)
+==29401==  If you believe this happened as a result of a stack
+==29401==  overflow in your program's main thread (unlikely but
+==29401==  possible), you can try to increase the size of the
+==29401==  main thread stack using the --main-stacksize= flag.
+==29401==  The main thread stack size used in this run was 8388608.
+==29401== 
+==29401== HEAP SUMMARY:
+==29401==     in use at exit: 91,662 bytes in 177 blocks
+==29401==   total heap usage: 757 allocs, 580 frees, 151,188 bytes allocated
+==29401== 
+==29401== LEAK SUMMARY:
+==29401==    definitely lost: 0 bytes in 0 blocks
+==29401==    indirectly lost: 0 bytes in 0 blocks
+==29401==      possibly lost: 0 bytes in 0 blocks
+==29401==    still reachable: 91,662 bytes in 177 blocks
+==29401==         suppressed: 0 bytes in 0 blocks
+==29401== Reachable blocks (those to which a pointer was found) are not shown.
+==29401== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29401== 
+==29401== For lists of detected and suppressed errors, rerun with: -s
+==29401== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==29408== Invalid write of size 2
+==29408==    at 0x4852EB3: memmove (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==29408==    by 0x4C67D87: memcpy (string_fortified.h:29)
+==29408==    by 0x4C67D87: __printf_buffer_write (Xprintf_buffer_write.c:39)
+==29408==    by 0x4C7051B: __printf_buffer (vfprintf-process-arg.c:501)
+==29408==    by 0x4C8FAC6: __vsprintf_internal (iovsprintf.c:62)
+==29408==    by 0x4C6D4C6: sprintf (sprintf.c:30)
+==29408==    by 0x12F500: create_patches (cJSON_Utils.c:1188)
+==29408==    by 0x12F722: create_patches (cJSON_Utils.c:1252)
+==29408==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
+==29408==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
+==29408==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
+==29408==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
+==29408==    by 0x12552A: std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+==29408==  Address 0x0 is not stack'd, malloc'd or (recently) free'd
+==29408== 
+==29408== 
+==29408== Process terminating with default action of signal 11 (SIGSEGV)
+==29408==  Access not within mapped region at address 0x0
+==29408==    at 0x4852EB3: memmove (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==29408==    by 0x4C67D87: memcpy (string_fortified.h:29)
+==29408==    by 0x4C67D87: __printf_buffer_write (Xprintf_buffer_write.c:39)
+==29408==    by 0x4C7051B: __printf_buffer (vfprintf-process-arg.c:501)
+==29408==    by 0x4C8FAC6: __vsprintf_internal (iovsprintf.c:62)
+==29408==    by 0x4C6D4C6: sprintf (sprintf.c:30)
+==29408==    by 0x12F500: create_patches (cJSON_Utils.c:1188)
+==29408==    by 0x12F722: create_patches (cJSON_Utils.c:1252)
+==29408==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
+==29408==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
+==29408==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
+==29408==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
+==29408==    by 0x12552A: std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+==29408==  If you believe this happened as a result of a stack
+==29408==  overflow in your program's main thread (unlikely but
+==29408==  possible), you can try to increase the size of the
+==29408==  main thread stack using the --main-stacksize= flag.
+==29408==  The main thread stack size used in this run was 8388608.
+==29408== 
+==29408== HEAP SUMMARY:
+==29408==     in use at exit: 91,665 bytes in 178 blocks
+==29408==   total heap usage: 758 allocs, 580 frees, 151,191 bytes allocated
+==29408== 
+==29408== LEAK SUMMARY:
+==29408==    definitely lost: 0 bytes in 0 blocks
+==29408==    indirectly lost: 0 bytes in 0 blocks
+==29408==      possibly lost: 0 bytes in 0 blocks
+==29408==    still reachable: 91,665 bytes in 178 blocks
+==29408==         suppressed: 0 bytes in 0 blocks
+==29408== Reachable blocks (those to which a pointer was found) are not shown.
+==29408== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29408== 
+==29408== For lists of detected and suppressed errors, rerun with: -s
+==29408== ERROR SUMMARY: 2 errors from 1 contexts (suppressed: 0 from 0)
+==29415== 
+==29415== HEAP SUMMARY:
+==29415==     in use at exit: 295 bytes in 3 blocks
+==29415==   total heap usage: 759 allocs, 756 frees, 151,215 bytes allocated
+==29415== 
+==29415== LEAK SUMMARY:
+==29415==    definitely lost: 0 bytes in 0 blocks
+==29415==    indirectly lost: 0 bytes in 0 blocks
+==29415==      possibly lost: 0 bytes in 0 blocks
+==29415==    still reachable: 295 bytes in 3 blocks
+==29415==         suppressed: 0 bytes in 0 blocks
+==29415== Reachable blocks (those to which a pointer was found) are not shown.
+==29415== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29415== 
+==29415== For lists of detected and suppressed errors, rerun with: -s
+==29415== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29416== 
+==29416== HEAP SUMMARY:
+==29416==     in use at exit: 295 bytes in 3 blocks
+==29416==   total heap usage: 765 allocs, 762 frees, 151,423 bytes allocated
+==29416== 
+==29416== LEAK SUMMARY:
+==29416==    definitely lost: 0 bytes in 0 blocks
+==29416==    indirectly lost: 0 bytes in 0 blocks
+==29416==      possibly lost: 0 bytes in 0 blocks
+==29416==    still reachable: 295 bytes in 3 blocks
+==29416==         suppressed: 0 bytes in 0 blocks
+==29416== Reachable blocks (those to which a pointer was found) are not shown.
+==29416== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29416== 
+==29416== For lists of detected and suppressed errors, rerun with: -s
+==29416== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29417== 
+==29417== HEAP SUMMARY:
+==29417==     in use at exit: 295 bytes in 3 blocks
+==29417==   total heap usage: 766 allocs, 763 frees, 151,487 bytes allocated
+==29417== 
+==29417== LEAK SUMMARY:
+==29417==    definitely lost: 0 bytes in 0 blocks
+==29417==    indirectly lost: 0 bytes in 0 blocks
+==29417==      possibly lost: 0 bytes in 0 blocks
+==29417==    still reachable: 295 bytes in 3 blocks
+==29417==         suppressed: 0 bytes in 0 blocks
+==29417== Reachable blocks (those to which a pointer was found) are not shown.
+==29417== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29417== 
+==29417== For lists of detected and suppressed errors, rerun with: -s
+==29417== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29418== 
+==29418== HEAP SUMMARY:
+==29418==     in use at exit: 367 bytes in 5 blocks
+==29418==   total heap usage: 767 allocs, 762 frees, 151,495 bytes allocated
+==29418== 
+==29418== 72 (64 direct, 8 indirect) bytes in 1 blocks are definitely lost in loss record 4 of 5
+==29418==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==29418==    by 0x123ED0: LazniMalloc(unsigned long) (test_malloc_otkaz.cpp:32)
+==29418==    by 0x12862A: cJSON_New_Item (cJSON.c:243)
+==29418==    by 0x12C585: cJSON_CreateString (cJSON.c:2533)
+==29418==    by 0x12F1BE: compose_patch (cJSON_Utils.c:1110)
+==29418==    by 0x12F44A: create_patches (cJSON_Utils.c:1159)
+==29418==    by 0x12F51E: create_patches (cJSON_Utils.c:1189)
+==29418==    by 0x12F722: create_patches (cJSON_Utils.c:1252)
+==29418==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
+==29418==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
+==29418==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
+==29418==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
+==29418== 
+==29418== LEAK SUMMARY:
+==29418==    definitely lost: 64 bytes in 1 blocks
+==29418==    indirectly lost: 8 bytes in 1 blocks
+==29418==      possibly lost: 0 bytes in 0 blocks
+==29418==    still reachable: 295 bytes in 3 blocks
+==29418==         suppressed: 0 bytes in 0 blocks
+==29418== Reachable blocks (those to which a pointer was found) are not shown.
+==29418== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29418== 
+==29418== For lists of detected and suppressed errors, rerun with: -s
+==29418== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==29419== 
+==29419== HEAP SUMMARY:
+==29419==     in use at exit: 295 bytes in 3 blocks
+==29419==   total heap usage: 765 allocs, 762 frees, 151,424 bytes allocated
+==29419== 
+==29419== LEAK SUMMARY:
+==29419==    definitely lost: 0 bytes in 0 blocks
+==29419==    indirectly lost: 0 bytes in 0 blocks
+==29419==      possibly lost: 0 bytes in 0 blocks
+==29419==    still reachable: 295 bytes in 3 blocks
+==29419==         suppressed: 0 bytes in 0 blocks
+==29419== Reachable blocks (those to which a pointer was found) are not shown.
+==29419== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29419== 
+==29419== For lists of detected and suppressed errors, rerun with: -s
+==29419== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29420== 
+==29420== HEAP SUMMARY:
+==29420==     in use at exit: 295 bytes in 3 blocks
+==29420==   total heap usage: 766 allocs, 763 frees, 151,488 bytes allocated
+==29420== 
+==29420== LEAK SUMMARY:
+==29420==    definitely lost: 0 bytes in 0 blocks
+==29420==    indirectly lost: 0 bytes in 0 blocks
+==29420==      possibly lost: 0 bytes in 0 blocks
+==29420==    still reachable: 295 bytes in 3 blocks
+==29420==         suppressed: 0 bytes in 0 blocks
+==29420== Reachable blocks (those to which a pointer was found) are not shown.
+==29420== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29420== 
+==29420== For lists of detected and suppressed errors, rerun with: -s
+==29420== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29421== 
+==29421== HEAP SUMMARY:
+==29421==     in use at exit: 364 bytes in 5 blocks
+==29421==   total heap usage: 767 allocs, 762 frees, 151,493 bytes allocated
+==29421== 
+==29421== 69 (64 direct, 5 indirect) bytes in 1 blocks are definitely lost in loss record 4 of 5
+==29421==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==29421==    by 0x123ED0: LazniMalloc(unsigned long) (test_malloc_otkaz.cpp:32)
+==29421==    by 0x12862A: cJSON_New_Item (cJSON.c:243)
+==29421==    by 0x12C585: cJSON_CreateString (cJSON.c:2533)
+==29421==    by 0x12F1EA: compose_patch (cJSON_Utils.c:1114)
+==29421==    by 0x12F44A: create_patches (cJSON_Utils.c:1159)
+==29421==    by 0x12F51E: create_patches (cJSON_Utils.c:1189)
+==29421==    by 0x12F722: create_patches (cJSON_Utils.c:1252)
+==29421==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
+==29421==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
+==29421==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
+==29421==    by 0x125C88: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
+==29421== 
+==29421== LEAK SUMMARY:
+==29421==    definitely lost: 64 bytes in 1 blocks
+==29421==    indirectly lost: 5 bytes in 1 blocks
+==29421==      possibly lost: 0 bytes in 0 blocks
+==29421==    still reachable: 295 bytes in 3 blocks
+==29421==         suppressed: 0 bytes in 0 blocks
+==29421== Reachable blocks (those to which a pointer was found) are not shown.
+==29421== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29421== 
+==29421== For lists of detected and suppressed errors, rerun with: -s
+==29421== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==29422== 
+==29422== HEAP SUMMARY:
+==29422==     in use at exit: 295 bytes in 3 blocks
+==29422==   total heap usage: 766 allocs, 763 frees, 151,428 bytes allocated
+==29422== 
+==29422== LEAK SUMMARY:
+==29422==    definitely lost: 0 bytes in 0 blocks
+==29422==    indirectly lost: 0 bytes in 0 blocks
+==29422==      possibly lost: 0 bytes in 0 blocks
+==29422==    still reachable: 295 bytes in 3 blocks
+==29422==         suppressed: 0 bytes in 0 blocks
+==29422== Reachable blocks (those to which a pointer was found) are not shown.
+==29422== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29422== 
+==29422== For lists of detected and suppressed errors, rerun with: -s
+==29422== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29423== 
+==29423== HEAP SUMMARY:
+==29423==     in use at exit: 359 bytes in 4 blocks
+==29423==   total heap usage: 767 allocs, 763 frees, 151,492 bytes allocated
+==29423== 
+==29423== 64 bytes in 1 blocks are definitely lost in loss record 3 of 4
+==29423==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==29423==    by 0x123ED0: LazniMalloc(unsigned long) (test_malloc_otkaz.cpp:32)
+==29423==    by 0x12862A: cJSON_New_Item (cJSON.c:243)
+==29423==    by 0x12CC88: cJSON_Duplicate_rec (cJSON.c:2802)
+==29423==    by 0x12CC35: cJSON_Duplicate (cJSON.c:2786)
+==29423==    by 0x12F2C9: compose_patch (cJSON_Utils.c:1131)
+==29423==    by 0x12F44A: create_patches (cJSON_Utils.c:1159)
+==29423==    by 0x12F51E: create_patches (cJSON_Utils.c:1189)
+==29423==    by 0x12F722: create_patches (cJSON_Utils.c:1252)
+==29423==    by 0x12F88F: cJSONUtils_GeneratePatchesCaseSensitive (cJSON_Utils.c:1306)
+==29423==    by 0x124B53: MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:161)
+==29423==    by 0x1262C3: void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
+==29423== 
+==29423== LEAK SUMMARY:
+==29423==    definitely lost: 64 bytes in 1 blocks
+==29423==    indirectly lost: 0 bytes in 0 blocks
+==29423==      possibly lost: 0 bytes in 0 blocks
+==29423==    still reachable: 295 bytes in 3 blocks
+==29423==         suppressed: 0 bytes in 0 blocks
+==29423== Reachable blocks (those to which a pointer was found) are not shown.
+==29423== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29423== 
+==29423== For lists of detected and suppressed errors, rerun with: -s
+==29423== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
 /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:109: Failure
 Value of: padovi.empty()
   Actual: false
@@ -1149,353 +1149,353 @@ Value of: curenja.empty()
 Expected: true
 Memorija curi kad otkaze alokacija: #4 #8 #12 #16 #19 #25 #28 #30 (od ukupno 31)
 
-[  FAILED  ] MallocOtkaz.GeneratePatches (6210 ms)
+[  FAILED  ] MallocOtkaz.GeneratePatches (6386 ms)
 [ RUN      ] MallocOtkaz.ApplyPatches
-==23944== 
-==23944== HEAP SUMMARY:
-==23944==     in use at exit: 264 bytes in 2 blocks
-==23944==   total heap usage: 831 allocs, 829 frees, 165,895 bytes allocated
-==23944== 
-==23944== LEAK SUMMARY:
-==23944==    definitely lost: 0 bytes in 0 blocks
-==23944==    indirectly lost: 0 bytes in 0 blocks
-==23944==      possibly lost: 0 bytes in 0 blocks
-==23944==    still reachable: 264 bytes in 2 blocks
-==23944==         suppressed: 0 bytes in 0 blocks
-==23944== Reachable blocks (those to which a pointer was found) are not shown.
-==23944== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23944== 
-==23944== For lists of detected and suppressed errors, rerun with: -s
-==23944== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23945== 
-==23945== HEAP SUMMARY:
-==23945==     in use at exit: 264 bytes in 2 blocks
-==23945==   total heap usage: 832 allocs, 830 frees, 165,959 bytes allocated
-==23945== 
-==23945== LEAK SUMMARY:
-==23945==    definitely lost: 0 bytes in 0 blocks
-==23945==    indirectly lost: 0 bytes in 0 blocks
-==23945==      possibly lost: 0 bytes in 0 blocks
-==23945==    still reachable: 264 bytes in 2 blocks
-==23945==         suppressed: 0 bytes in 0 blocks
-==23945== Reachable blocks (those to which a pointer was found) are not shown.
-==23945== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23945== 
-==23945== For lists of detected and suppressed errors, rerun with: -s
-==23945== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23946== 
-==23946== HEAP SUMMARY:
-==23946==     in use at exit: 264 bytes in 2 blocks
-==23946==   total heap usage: 833 allocs, 831 frees, 165,965 bytes allocated
-==23946== 
-==23946== LEAK SUMMARY:
-==23946==    definitely lost: 0 bytes in 0 blocks
-==23946==    indirectly lost: 0 bytes in 0 blocks
-==23946==      possibly lost: 0 bytes in 0 blocks
-==23946==    still reachable: 264 bytes in 2 blocks
-==23946==         suppressed: 0 bytes in 0 blocks
-==23946== Reachable blocks (those to which a pointer was found) are not shown.
-==23946== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23946== 
-==23946== For lists of detected and suppressed errors, rerun with: -s
-==23946== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23947== 
-==23947== HEAP SUMMARY:
-==23947==     in use at exit: 334 bytes in 4 blocks
-==23947==   total heap usage: 835 allocs, 831 frees, 165,971 bytes allocated
-==23947== 
-==23947== 70 (64 direct, 6 indirect) bytes in 1 blocks are definitely lost in loss record 3 of 4
-==23947==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
-==23947==    by 0x123ED0: LazniMalloc(unsigned long) (test_malloc_otkaz.cpp:32)
-==23947==    by 0x12862A: cJSON_New_Item (cJSON.c:243)
-==23947==    by 0x12CC88: cJSON_Duplicate_rec (cJSON.c:2802)
-==23947==    by 0x12CC35: cJSON_Duplicate (cJSON.c:2786)
-==23947==    by 0x12EE4D: apply_patch (cJSON_Utils.c:950)
-==23947==    by 0x12F12E: cJSONUtils_ApplyPatchesCaseSensitive (cJSON_Utils.c:1085)
-==23947==    by 0x124C6F: MallocOtkaz_ApplyPatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:178)
-==23947==    by 0x126385: void std::__invoke_impl<void, MallocOtkaz_ApplyPatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_ApplyPatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
-==23947==    by 0x125DE8: std::enable_if<is_invocable_r_v<void, MallocOtkaz_ApplyPatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_ApplyPatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_ApplyPatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
-==23947==    by 0x125639: std::_Function_handler<void (int), MallocOtkaz_ApplyPatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
-==23947==    by 0x127741: std::function<void (int)>::operator()(int) const (std_function.h:591)
-==23947== 
-==23947== LEAK SUMMARY:
-==23947==    definitely lost: 64 bytes in 1 blocks
-==23947==    indirectly lost: 6 bytes in 1 blocks
-==23947==      possibly lost: 0 bytes in 0 blocks
-==23947==    still reachable: 264 bytes in 2 blocks
-==23947==         suppressed: 0 bytes in 0 blocks
-==23947== Reachable blocks (those to which a pointer was found) are not shown.
-==23947== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23947== 
-==23947== For lists of detected and suppressed errors, rerun with: -s
-==23947== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
-==23948== 
-==23948== HEAP SUMMARY:
-==23948==     in use at exit: 264 bytes in 2 blocks
-==23948==   total heap usage: 835 allocs, 833 frees, 165,970 bytes allocated
-==23948== 
-==23948== LEAK SUMMARY:
-==23948==    definitely lost: 0 bytes in 0 blocks
-==23948==    indirectly lost: 0 bytes in 0 blocks
-==23948==      possibly lost: 0 bytes in 0 blocks
-==23948==    still reachable: 264 bytes in 2 blocks
-==23948==         suppressed: 0 bytes in 0 blocks
-==23948== Reachable blocks (those to which a pointer was found) are not shown.
-==23948== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23948== 
-==23948== For lists of detected and suppressed errors, rerun with: -s
-==23948== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29424== 
+==29424== HEAP SUMMARY:
+==29424==     in use at exit: 264 bytes in 2 blocks
+==29424==   total heap usage: 831 allocs, 829 frees, 165,895 bytes allocated
+==29424== 
+==29424== LEAK SUMMARY:
+==29424==    definitely lost: 0 bytes in 0 blocks
+==29424==    indirectly lost: 0 bytes in 0 blocks
+==29424==      possibly lost: 0 bytes in 0 blocks
+==29424==    still reachable: 264 bytes in 2 blocks
+==29424==         suppressed: 0 bytes in 0 blocks
+==29424== Reachable blocks (those to which a pointer was found) are not shown.
+==29424== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29424== 
+==29424== For lists of detected and suppressed errors, rerun with: -s
+==29424== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29425== 
+==29425== HEAP SUMMARY:
+==29425==     in use at exit: 264 bytes in 2 blocks
+==29425==   total heap usage: 832 allocs, 830 frees, 165,959 bytes allocated
+==29425== 
+==29425== LEAK SUMMARY:
+==29425==    definitely lost: 0 bytes in 0 blocks
+==29425==    indirectly lost: 0 bytes in 0 blocks
+==29425==      possibly lost: 0 bytes in 0 blocks
+==29425==    still reachable: 264 bytes in 2 blocks
+==29425==         suppressed: 0 bytes in 0 blocks
+==29425== Reachable blocks (those to which a pointer was found) are not shown.
+==29425== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29425== 
+==29425== For lists of detected and suppressed errors, rerun with: -s
+==29425== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29426== 
+==29426== HEAP SUMMARY:
+==29426==     in use at exit: 264 bytes in 2 blocks
+==29426==   total heap usage: 833 allocs, 831 frees, 165,965 bytes allocated
+==29426== 
+==29426== LEAK SUMMARY:
+==29426==    definitely lost: 0 bytes in 0 blocks
+==29426==    indirectly lost: 0 bytes in 0 blocks
+==29426==      possibly lost: 0 bytes in 0 blocks
+==29426==    still reachable: 264 bytes in 2 blocks
+==29426==         suppressed: 0 bytes in 0 blocks
+==29426== Reachable blocks (those to which a pointer was found) are not shown.
+==29426== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29426== 
+==29426== For lists of detected and suppressed errors, rerun with: -s
+==29426== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29427== 
+==29427== HEAP SUMMARY:
+==29427==     in use at exit: 334 bytes in 4 blocks
+==29427==   total heap usage: 835 allocs, 831 frees, 165,971 bytes allocated
+==29427== 
+==29427== 70 (64 direct, 6 indirect) bytes in 1 blocks are definitely lost in loss record 3 of 4
+==29427==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==29427==    by 0x123ED0: LazniMalloc(unsigned long) (test_malloc_otkaz.cpp:32)
+==29427==    by 0x12862A: cJSON_New_Item (cJSON.c:243)
+==29427==    by 0x12CC88: cJSON_Duplicate_rec (cJSON.c:2802)
+==29427==    by 0x12CC35: cJSON_Duplicate (cJSON.c:2786)
+==29427==    by 0x12EE4D: apply_patch (cJSON_Utils.c:950)
+==29427==    by 0x12F12E: cJSONUtils_ApplyPatchesCaseSensitive (cJSON_Utils.c:1085)
+==29427==    by 0x124C6F: MallocOtkaz_ApplyPatches_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:178)
+==29427==    by 0x126385: void std::__invoke_impl<void, MallocOtkaz_ApplyPatches_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_ApplyPatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
+==29427==    by 0x125DE8: std::enable_if<is_invocable_r_v<void, MallocOtkaz_ApplyPatches_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_ApplyPatches_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_ApplyPatches_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
+==29427==    by 0x125639: std::_Function_handler<void (int), MallocOtkaz_ApplyPatches_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+==29427==    by 0x127741: std::function<void (int)>::operator()(int) const (std_function.h:591)
+==29427== 
+==29427== LEAK SUMMARY:
+==29427==    definitely lost: 64 bytes in 1 blocks
+==29427==    indirectly lost: 6 bytes in 1 blocks
+==29427==      possibly lost: 0 bytes in 0 blocks
+==29427==    still reachable: 264 bytes in 2 blocks
+==29427==         suppressed: 0 bytes in 0 blocks
+==29427== Reachable blocks (those to which a pointer was found) are not shown.
+==29427== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29427== 
+==29427== For lists of detected and suppressed errors, rerun with: -s
+==29427== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==29428== 
+==29428== HEAP SUMMARY:
+==29428==     in use at exit: 264 bytes in 2 blocks
+==29428==   total heap usage: 835 allocs, 833 frees, 165,970 bytes allocated
+==29428== 
+==29428== LEAK SUMMARY:
+==29428==    definitely lost: 0 bytes in 0 blocks
+==29428==    indirectly lost: 0 bytes in 0 blocks
+==29428==      possibly lost: 0 bytes in 0 blocks
+==29428==    still reachable: 264 bytes in 2 blocks
+==29428==         suppressed: 0 bytes in 0 blocks
+==29428== Reachable blocks (those to which a pointer was found) are not shown.
+==29428== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29428== 
+==29428== For lists of detected and suppressed errors, rerun with: -s
+==29428== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
 /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:111: Failure
 Value of: curenja.empty()
   Actual: false
 Expected: true
 Memorija curi kad otkaze alokacija: #3 (od ukupno 5)
 
-[  FAILED  ] MallocOtkaz.ApplyPatches (358 ms)
+[  FAILED  ] MallocOtkaz.ApplyPatches (256 ms)
 [ RUN      ] MallocOtkaz.GenerateMergePatch
-==23949== 
-==23949== HEAP SUMMARY:
-==23949==     in use at exit: 264 bytes in 2 blocks
-==23949==   total heap usage: 890 allocs, 888 frees, 173,844 bytes allocated
-==23949== 
-==23949== LEAK SUMMARY:
-==23949==    definitely lost: 0 bytes in 0 blocks
-==23949==    indirectly lost: 0 bytes in 0 blocks
-==23949==      possibly lost: 0 bytes in 0 blocks
-==23949==    still reachable: 264 bytes in 2 blocks
-==23949==         suppressed: 0 bytes in 0 blocks
-==23949== Reachable blocks (those to which a pointer was found) are not shown.
-==23949== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23949== 
-==23949== For lists of detected and suppressed errors, rerun with: -s
-==23949== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23950== 
-==23950== HEAP SUMMARY:
-==23950==     in use at exit: 264 bytes in 2 blocks
-==23950==   total heap usage: 898 allocs, 896 frees, 174,108 bytes allocated
-==23950== 
-==23950== LEAK SUMMARY:
-==23950==    definitely lost: 0 bytes in 0 blocks
-==23950==    indirectly lost: 0 bytes in 0 blocks
-==23950==      possibly lost: 0 bytes in 0 blocks
-==23950==    still reachable: 264 bytes in 2 blocks
-==23950==         suppressed: 0 bytes in 0 blocks
-==23950== Reachable blocks (those to which a pointer was found) are not shown.
-==23950== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23950== 
-==23950== For lists of detected and suppressed errors, rerun with: -s
-==23950== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23951== 
-==23951== HEAP SUMMARY:
-==23951==     in use at exit: 264 bytes in 2 blocks
-==23951==   total heap usage: 899 allocs, 897 frees, 174,172 bytes allocated
-==23951== 
-==23951== LEAK SUMMARY:
-==23951==    definitely lost: 0 bytes in 0 blocks
-==23951==    indirectly lost: 0 bytes in 0 blocks
-==23951==      possibly lost: 0 bytes in 0 blocks
-==23951==    still reachable: 264 bytes in 2 blocks
-==23951==         suppressed: 0 bytes in 0 blocks
-==23951== Reachable blocks (those to which a pointer was found) are not shown.
-==23951== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23951== 
-==23951== For lists of detected and suppressed errors, rerun with: -s
-==23951== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23952== 
-==23952== HEAP SUMMARY:
-==23952==     in use at exit: 330 bytes in 4 blocks
-==23952==   total heap usage: 900 allocs, 896 frees, 174,174 bytes allocated
-==23952== 
-==23952== 66 (64 direct, 2 indirect) bytes in 1 blocks are definitely lost in loss record 3 of 4
-==23952==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
-==23952==    by 0x123ED0: LazniMalloc(unsigned long) (test_malloc_otkaz.cpp:32)
-==23952==    by 0x12862A: cJSON_New_Item (cJSON.c:243)
-==23952==    by 0x12CC88: cJSON_Duplicate_rec (cJSON.c:2802)
-==23952==    by 0x12CC35: cJSON_Duplicate (cJSON.c:2786)
-==23952==    by 0x12FB40: generate_merge_patch (cJSON_Utils.c:1407)
-==23952==    by 0x12FD13: cJSONUtils_GenerateMergePatch (cJSON_Utils.c:1479)
-==23952==    by 0x12FC7B: generate_merge_patch (cJSON_Utils.c:1459)
-==23952==    by 0x12FD41: cJSONUtils_GenerateMergePatchCaseSensitive (cJSON_Utils.c:1484)
-==23952==    by 0x124D7B: MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:192)
-==23952==    by 0x126447: void std::__invoke_impl<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
-==23952==    by 0x125F48: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
-==23952== 
-==23952== LEAK SUMMARY:
-==23952==    definitely lost: 64 bytes in 1 blocks
-==23952==    indirectly lost: 2 bytes in 1 blocks
-==23952==      possibly lost: 0 bytes in 0 blocks
-==23952==    still reachable: 264 bytes in 2 blocks
-==23952==         suppressed: 0 bytes in 0 blocks
-==23952== Reachable blocks (those to which a pointer was found) are not shown.
-==23952== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23952== 
-==23952== For lists of detected and suppressed errors, rerun with: -s
-==23952== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
-==23953== 
-==23953== HEAP SUMMARY:
-==23953==     in use at exit: 264 bytes in 2 blocks
-==23953==   total heap usage: 894 allocs, 892 frees, 173,976 bytes allocated
-==23953== 
-==23953== LEAK SUMMARY:
-==23953==    definitely lost: 0 bytes in 0 blocks
-==23953==    indirectly lost: 0 bytes in 0 blocks
-==23953==      possibly lost: 0 bytes in 0 blocks
-==23953==    still reachable: 264 bytes in 2 blocks
-==23953==         suppressed: 0 bytes in 0 blocks
-==23953== Reachable blocks (those to which a pointer was found) are not shown.
-==23953== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23953== 
-==23953== For lists of detected and suppressed errors, rerun with: -s
-==23953== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23954== 
-==23954== HEAP SUMMARY:
-==23954==     in use at exit: 264 bytes in 2 blocks
-==23954==   total heap usage: 899 allocs, 897 frees, 174,110 bytes allocated
-==23954== 
-==23954== LEAK SUMMARY:
-==23954==    definitely lost: 0 bytes in 0 blocks
-==23954==    indirectly lost: 0 bytes in 0 blocks
-==23954==      possibly lost: 0 bytes in 0 blocks
-==23954==    still reachable: 264 bytes in 2 blocks
-==23954==         suppressed: 0 bytes in 0 blocks
-==23954== Reachable blocks (those to which a pointer was found) are not shown.
-==23954== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23954== 
-==23954== For lists of detected and suppressed errors, rerun with: -s
-==23954== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23955== 
-==23955== HEAP SUMMARY:
-==23955==     in use at exit: 328 bytes in 3 blocks
-==23955==   total heap usage: 900 allocs, 897 frees, 174,174 bytes allocated
-==23955== 
-==23955== 64 bytes in 1 blocks are definitely lost in loss record 2 of 3
-==23955==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
-==23955==    by 0x123ED0: LazniMalloc(unsigned long) (test_malloc_otkaz.cpp:32)
-==23955==    by 0x12862A: cJSON_New_Item (cJSON.c:243)
-==23955==    by 0x12C402: cJSON_CreateNull (cJSON.c:2463)
-==23955==    by 0x12FBE6: generate_merge_patch (cJSON_Utils.c:1442)
-==23955==    by 0x12FD13: cJSONUtils_GenerateMergePatch (cJSON_Utils.c:1479)
-==23955==    by 0x12FC7B: generate_merge_patch (cJSON_Utils.c:1459)
-==23955==    by 0x12FD41: cJSONUtils_GenerateMergePatchCaseSensitive (cJSON_Utils.c:1484)
-==23955==    by 0x124D7B: MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:192)
-==23955==    by 0x126447: void std::__invoke_impl<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
-==23955==    by 0x125F48: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
-==23955==    by 0x125748: std::_Function_handler<void (int), MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
-==23955== 
-==23955== LEAK SUMMARY:
-==23955==    definitely lost: 64 bytes in 1 blocks
-==23955==    indirectly lost: 0 bytes in 0 blocks
-==23955==      possibly lost: 0 bytes in 0 blocks
-==23955==    still reachable: 264 bytes in 2 blocks
-==23955==         suppressed: 0 bytes in 0 blocks
-==23955== Reachable blocks (those to which a pointer was found) are not shown.
-==23955== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23955== 
-==23955== For lists of detected and suppressed errors, rerun with: -s
-==23955== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
-==23956== 
-==23956== HEAP SUMMARY:
-==23956==     in use at exit: 264 bytes in 2 blocks
-==23956==   total heap usage: 898 allocs, 896 frees, 174,108 bytes allocated
-==23956== 
-==23956== LEAK SUMMARY:
-==23956==    definitely lost: 0 bytes in 0 blocks
-==23956==    indirectly lost: 0 bytes in 0 blocks
-==23956==      possibly lost: 0 bytes in 0 blocks
-==23956==    still reachable: 264 bytes in 2 blocks
-==23956==         suppressed: 0 bytes in 0 blocks
-==23956== Reachable blocks (those to which a pointer was found) are not shown.
-==23956== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23956== 
-==23956== For lists of detected and suppressed errors, rerun with: -s
-==23956== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23957== 
-==23957== HEAP SUMMARY:
-==23957==     in use at exit: 264 bytes in 2 blocks
-==23957==   total heap usage: 899 allocs, 897 frees, 174,172 bytes allocated
-==23957== 
-==23957== LEAK SUMMARY:
-==23957==    definitely lost: 0 bytes in 0 blocks
-==23957==    indirectly lost: 0 bytes in 0 blocks
-==23957==      possibly lost: 0 bytes in 0 blocks
-==23957==    still reachable: 264 bytes in 2 blocks
-==23957==         suppressed: 0 bytes in 0 blocks
-==23957== Reachable blocks (those to which a pointer was found) are not shown.
-==23957== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23957== 
-==23957== For lists of detected and suppressed errors, rerun with: -s
-==23957== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
-==23958== 
-==23958== HEAP SUMMARY:
-==23958==     in use at exit: 330 bytes in 4 blocks
-==23958==   total heap usage: 900 allocs, 896 frees, 174,174 bytes allocated
-==23958== 
-==23958== 66 (64 direct, 2 indirect) bytes in 1 blocks are definitely lost in loss record 3 of 4
-==23958==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
-==23958==    by 0x123ED0: LazniMalloc(unsigned long) (test_malloc_otkaz.cpp:32)
-==23958==    by 0x12862A: cJSON_New_Item (cJSON.c:243)
-==23958==    by 0x12CC88: cJSON_Duplicate_rec (cJSON.c:2802)
-==23958==    by 0x12CC35: cJSON_Duplicate (cJSON.c:2786)
-==23958==    by 0x12FC27: generate_merge_patch (cJSON_Utils.c:1449)
-==23958==    by 0x12FD13: cJSONUtils_GenerateMergePatch (cJSON_Utils.c:1479)
-==23958==    by 0x12FC7B: generate_merge_patch (cJSON_Utils.c:1459)
-==23958==    by 0x12FD41: cJSONUtils_GenerateMergePatchCaseSensitive (cJSON_Utils.c:1484)
-==23958==    by 0x124D7B: MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:192)
-==23958==    by 0x126447: void std::__invoke_impl<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
-==23958==    by 0x125F48: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
-==23958== 
-==23958== LEAK SUMMARY:
-==23958==    definitely lost: 64 bytes in 1 blocks
-==23958==    indirectly lost: 2 bytes in 1 blocks
-==23958==      possibly lost: 0 bytes in 0 blocks
-==23958==    still reachable: 264 bytes in 2 blocks
-==23958==         suppressed: 0 bytes in 0 blocks
-==23958== Reachable blocks (those to which a pointer was found) are not shown.
-==23958== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23958== 
-==23958== For lists of detected and suppressed errors, rerun with: -s
-==23958== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
-==23959== 
-==23959== HEAP SUMMARY:
-==23959==     in use at exit: 460 bytes in 7 blocks
-==23959==   total heap usage: 900 allocs, 893 frees, 174,174 bytes allocated
-==23959== 
-==23959== 196 (64 direct, 132 indirect) bytes in 1 blocks are definitely lost in loss record 6 of 7
-==23959==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
-==23959==    by 0x123ED0: LazniMalloc(unsigned long) (test_malloc_otkaz.cpp:32)
-==23959==    by 0x12862A: cJSON_New_Item (cJSON.c:243)
-==23959==    by 0x12C797: cJSON_CreateObject (cJSON.c:2611)
-==23959==    by 0x12FB84: generate_merge_patch (cJSON_Utils.c:1415)
-==23959==    by 0x12FD13: cJSONUtils_GenerateMergePatch (cJSON_Utils.c:1479)
-==23959==    by 0x12FC7B: generate_merge_patch (cJSON_Utils.c:1459)
-==23959==    by 0x12FD41: cJSONUtils_GenerateMergePatchCaseSensitive (cJSON_Utils.c:1484)
-==23959==    by 0x124D7B: MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:192)
-==23959==    by 0x126447: void std::__invoke_impl<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
-==23959==    by 0x125F48: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
-==23959==    by 0x125748: std::_Function_handler<void (int), MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
-==23959== 
-==23959== LEAK SUMMARY:
-==23959==    definitely lost: 64 bytes in 1 blocks
-==23959==    indirectly lost: 132 bytes in 4 blocks
-==23959==      possibly lost: 0 bytes in 0 blocks
-==23959==    still reachable: 264 bytes in 2 blocks
-==23959==         suppressed: 0 bytes in 0 blocks
-==23959== Reachable blocks (those to which a pointer was found) are not shown.
-==23959== To see them, rerun with: --leak-check=full --show-leak-kinds=all
-==23959== 
-==23959== For lists of detected and suppressed errors, rerun with: -s
-==23959== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==29429== 
+==29429== HEAP SUMMARY:
+==29429==     in use at exit: 264 bytes in 2 blocks
+==29429==   total heap usage: 890 allocs, 888 frees, 173,844 bytes allocated
+==29429== 
+==29429== LEAK SUMMARY:
+==29429==    definitely lost: 0 bytes in 0 blocks
+==29429==    indirectly lost: 0 bytes in 0 blocks
+==29429==      possibly lost: 0 bytes in 0 blocks
+==29429==    still reachable: 264 bytes in 2 blocks
+==29429==         suppressed: 0 bytes in 0 blocks
+==29429== Reachable blocks (those to which a pointer was found) are not shown.
+==29429== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29429== 
+==29429== For lists of detected and suppressed errors, rerun with: -s
+==29429== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29430== 
+==29430== HEAP SUMMARY:
+==29430==     in use at exit: 264 bytes in 2 blocks
+==29430==   total heap usage: 898 allocs, 896 frees, 174,108 bytes allocated
+==29430== 
+==29430== LEAK SUMMARY:
+==29430==    definitely lost: 0 bytes in 0 blocks
+==29430==    indirectly lost: 0 bytes in 0 blocks
+==29430==      possibly lost: 0 bytes in 0 blocks
+==29430==    still reachable: 264 bytes in 2 blocks
+==29430==         suppressed: 0 bytes in 0 blocks
+==29430== Reachable blocks (those to which a pointer was found) are not shown.
+==29430== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29430== 
+==29430== For lists of detected and suppressed errors, rerun with: -s
+==29430== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29431== 
+==29431== HEAP SUMMARY:
+==29431==     in use at exit: 264 bytes in 2 blocks
+==29431==   total heap usage: 899 allocs, 897 frees, 174,172 bytes allocated
+==29431== 
+==29431== LEAK SUMMARY:
+==29431==    definitely lost: 0 bytes in 0 blocks
+==29431==    indirectly lost: 0 bytes in 0 blocks
+==29431==      possibly lost: 0 bytes in 0 blocks
+==29431==    still reachable: 264 bytes in 2 blocks
+==29431==         suppressed: 0 bytes in 0 blocks
+==29431== Reachable blocks (those to which a pointer was found) are not shown.
+==29431== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29431== 
+==29431== For lists of detected and suppressed errors, rerun with: -s
+==29431== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29433== 
+==29433== HEAP SUMMARY:
+==29433==     in use at exit: 330 bytes in 4 blocks
+==29433==   total heap usage: 900 allocs, 896 frees, 174,174 bytes allocated
+==29433== 
+==29433== 66 (64 direct, 2 indirect) bytes in 1 blocks are definitely lost in loss record 3 of 4
+==29433==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==29433==    by 0x123ED0: LazniMalloc(unsigned long) (test_malloc_otkaz.cpp:32)
+==29433==    by 0x12862A: cJSON_New_Item (cJSON.c:243)
+==29433==    by 0x12CC88: cJSON_Duplicate_rec (cJSON.c:2802)
+==29433==    by 0x12CC35: cJSON_Duplicate (cJSON.c:2786)
+==29433==    by 0x12FB40: generate_merge_patch (cJSON_Utils.c:1407)
+==29433==    by 0x12FD13: cJSONUtils_GenerateMergePatch (cJSON_Utils.c:1479)
+==29433==    by 0x12FC7B: generate_merge_patch (cJSON_Utils.c:1459)
+==29433==    by 0x12FD41: cJSONUtils_GenerateMergePatchCaseSensitive (cJSON_Utils.c:1484)
+==29433==    by 0x124D7B: MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:192)
+==29433==    by 0x126447: void std::__invoke_impl<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
+==29433==    by 0x125F48: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
+==29433== 
+==29433== LEAK SUMMARY:
+==29433==    definitely lost: 64 bytes in 1 blocks
+==29433==    indirectly lost: 2 bytes in 1 blocks
+==29433==      possibly lost: 0 bytes in 0 blocks
+==29433==    still reachable: 264 bytes in 2 blocks
+==29433==         suppressed: 0 bytes in 0 blocks
+==29433== Reachable blocks (those to which a pointer was found) are not shown.
+==29433== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29433== 
+==29433== For lists of detected and suppressed errors, rerun with: -s
+==29433== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==29434== 
+==29434== HEAP SUMMARY:
+==29434==     in use at exit: 264 bytes in 2 blocks
+==29434==   total heap usage: 894 allocs, 892 frees, 173,976 bytes allocated
+==29434== 
+==29434== LEAK SUMMARY:
+==29434==    definitely lost: 0 bytes in 0 blocks
+==29434==    indirectly lost: 0 bytes in 0 blocks
+==29434==      possibly lost: 0 bytes in 0 blocks
+==29434==    still reachable: 264 bytes in 2 blocks
+==29434==         suppressed: 0 bytes in 0 blocks
+==29434== Reachable blocks (those to which a pointer was found) are not shown.
+==29434== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29434== 
+==29434== For lists of detected and suppressed errors, rerun with: -s
+==29434== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29435== 
+==29435== HEAP SUMMARY:
+==29435==     in use at exit: 264 bytes in 2 blocks
+==29435==   total heap usage: 899 allocs, 897 frees, 174,110 bytes allocated
+==29435== 
+==29435== LEAK SUMMARY:
+==29435==    definitely lost: 0 bytes in 0 blocks
+==29435==    indirectly lost: 0 bytes in 0 blocks
+==29435==      possibly lost: 0 bytes in 0 blocks
+==29435==    still reachable: 264 bytes in 2 blocks
+==29435==         suppressed: 0 bytes in 0 blocks
+==29435== Reachable blocks (those to which a pointer was found) are not shown.
+==29435== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29435== 
+==29435== For lists of detected and suppressed errors, rerun with: -s
+==29435== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29436== 
+==29436== HEAP SUMMARY:
+==29436==     in use at exit: 328 bytes in 3 blocks
+==29436==   total heap usage: 900 allocs, 897 frees, 174,174 bytes allocated
+==29436== 
+==29436== 64 bytes in 1 blocks are definitely lost in loss record 2 of 3
+==29436==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==29436==    by 0x123ED0: LazniMalloc(unsigned long) (test_malloc_otkaz.cpp:32)
+==29436==    by 0x12862A: cJSON_New_Item (cJSON.c:243)
+==29436==    by 0x12C402: cJSON_CreateNull (cJSON.c:2463)
+==29436==    by 0x12FBE6: generate_merge_patch (cJSON_Utils.c:1442)
+==29436==    by 0x12FD13: cJSONUtils_GenerateMergePatch (cJSON_Utils.c:1479)
+==29436==    by 0x12FC7B: generate_merge_patch (cJSON_Utils.c:1459)
+==29436==    by 0x12FD41: cJSONUtils_GenerateMergePatchCaseSensitive (cJSON_Utils.c:1484)
+==29436==    by 0x124D7B: MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:192)
+==29436==    by 0x126447: void std::__invoke_impl<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
+==29436==    by 0x125F48: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
+==29436==    by 0x125748: std::_Function_handler<void (int), MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+==29436== 
+==29436== LEAK SUMMARY:
+==29436==    definitely lost: 64 bytes in 1 blocks
+==29436==    indirectly lost: 0 bytes in 0 blocks
+==29436==      possibly lost: 0 bytes in 0 blocks
+==29436==    still reachable: 264 bytes in 2 blocks
+==29436==         suppressed: 0 bytes in 0 blocks
+==29436== Reachable blocks (those to which a pointer was found) are not shown.
+==29436== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29436== 
+==29436== For lists of detected and suppressed errors, rerun with: -s
+==29436== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==29437== 
+==29437== HEAP SUMMARY:
+==29437==     in use at exit: 264 bytes in 2 blocks
+==29437==   total heap usage: 898 allocs, 896 frees, 174,108 bytes allocated
+==29437== 
+==29437== LEAK SUMMARY:
+==29437==    definitely lost: 0 bytes in 0 blocks
+==29437==    indirectly lost: 0 bytes in 0 blocks
+==29437==      possibly lost: 0 bytes in 0 blocks
+==29437==    still reachable: 264 bytes in 2 blocks
+==29437==         suppressed: 0 bytes in 0 blocks
+==29437== Reachable blocks (those to which a pointer was found) are not shown.
+==29437== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29437== 
+==29437== For lists of detected and suppressed errors, rerun with: -s
+==29437== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29438== 
+==29438== HEAP SUMMARY:
+==29438==     in use at exit: 264 bytes in 2 blocks
+==29438==   total heap usage: 899 allocs, 897 frees, 174,172 bytes allocated
+==29438== 
+==29438== LEAK SUMMARY:
+==29438==    definitely lost: 0 bytes in 0 blocks
+==29438==    indirectly lost: 0 bytes in 0 blocks
+==29438==      possibly lost: 0 bytes in 0 blocks
+==29438==    still reachable: 264 bytes in 2 blocks
+==29438==         suppressed: 0 bytes in 0 blocks
+==29438== Reachable blocks (those to which a pointer was found) are not shown.
+==29438== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29438== 
+==29438== For lists of detected and suppressed errors, rerun with: -s
+==29438== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29439== 
+==29439== HEAP SUMMARY:
+==29439==     in use at exit: 330 bytes in 4 blocks
+==29439==   total heap usage: 900 allocs, 896 frees, 174,174 bytes allocated
+==29439== 
+==29439== 66 (64 direct, 2 indirect) bytes in 1 blocks are definitely lost in loss record 3 of 4
+==29439==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==29439==    by 0x123ED0: LazniMalloc(unsigned long) (test_malloc_otkaz.cpp:32)
+==29439==    by 0x12862A: cJSON_New_Item (cJSON.c:243)
+==29439==    by 0x12CC88: cJSON_Duplicate_rec (cJSON.c:2802)
+==29439==    by 0x12CC35: cJSON_Duplicate (cJSON.c:2786)
+==29439==    by 0x12FC27: generate_merge_patch (cJSON_Utils.c:1449)
+==29439==    by 0x12FD13: cJSONUtils_GenerateMergePatch (cJSON_Utils.c:1479)
+==29439==    by 0x12FC7B: generate_merge_patch (cJSON_Utils.c:1459)
+==29439==    by 0x12FD41: cJSONUtils_GenerateMergePatchCaseSensitive (cJSON_Utils.c:1484)
+==29439==    by 0x124D7B: MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:192)
+==29439==    by 0x126447: void std::__invoke_impl<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
+==29439==    by 0x125F48: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
+==29439== 
+==29439== LEAK SUMMARY:
+==29439==    definitely lost: 64 bytes in 1 blocks
+==29439==    indirectly lost: 2 bytes in 1 blocks
+==29439==      possibly lost: 0 bytes in 0 blocks
+==29439==    still reachable: 264 bytes in 2 blocks
+==29439==         suppressed: 0 bytes in 0 blocks
+==29439== Reachable blocks (those to which a pointer was found) are not shown.
+==29439== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29439== 
+==29439== For lists of detected and suppressed errors, rerun with: -s
+==29439== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==29440== 
+==29440== HEAP SUMMARY:
+==29440==     in use at exit: 460 bytes in 7 blocks
+==29440==   total heap usage: 900 allocs, 893 frees, 174,174 bytes allocated
+==29440== 
+==29440== 196 (64 direct, 132 indirect) bytes in 1 blocks are definitely lost in loss record 6 of 7
+==29440==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==29440==    by 0x123ED0: LazniMalloc(unsigned long) (test_malloc_otkaz.cpp:32)
+==29440==    by 0x12862A: cJSON_New_Item (cJSON.c:243)
+==29440==    by 0x12C797: cJSON_CreateObject (cJSON.c:2611)
+==29440==    by 0x12FB84: generate_merge_patch (cJSON_Utils.c:1415)
+==29440==    by 0x12FD13: cJSONUtils_GenerateMergePatch (cJSON_Utils.c:1479)
+==29440==    by 0x12FC7B: generate_merge_patch (cJSON_Utils.c:1459)
+==29440==    by 0x12FD41: cJSONUtils_GenerateMergePatchCaseSensitive (cJSON_Utils.c:1484)
+==29440==    by 0x124D7B: MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}::operator()(int) const (test_malloc_otkaz.cpp:192)
+==29440==    by 0x126447: void std::__invoke_impl<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int>(std::__invoke_other, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:61)
+==29440==    by 0x125F48: std::enable_if<is_invocable_r_v<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int>(MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}&, int&&) (invoke.h:111)
+==29440==    by 0x125748: std::_Function_handler<void (int), MallocOtkaz_GenerateMergePatch_Test::TestBody()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+==29440== 
+==29440== LEAK SUMMARY:
+==29440==    definitely lost: 64 bytes in 1 blocks
+==29440==    indirectly lost: 132 bytes in 4 blocks
+==29440==      possibly lost: 0 bytes in 0 blocks
+==29440==    still reachable: 264 bytes in 2 blocks
+==29440==         suppressed: 0 bytes in 0 blocks
+==29440== Reachable blocks (those to which a pointer was found) are not shown.
+==29440== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==29440== 
+==29440== For lists of detected and suppressed errors, rerun with: -s
+==29440== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
 /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:111: Failure
 Value of: curenja.empty()
   Actual: false
 Expected: true
 Memorija curi kad otkaze alokacija: #3 #6 #9 #10 (od ukupno 11)
 
-[  FAILED  ] MallocOtkaz.GenerateMergePatch (630 ms)
-[----------] 6 tests from MallocOtkaz (15737 ms total)
+[  FAILED  ] MallocOtkaz.GenerateMergePatch (507 ms)
+[----------] 6 tests from MallocOtkaz (10521 ms total)
 
 [----------] Global test environment tear-down
-[==========] 6 tests from 1 test suite ran. (15766 ms total)
+[==========] 6 tests from 1 test suite ran. (10552 ms total)
 [  PASSED  ] 2 tests.
 [  FAILED  ] 4 tests, listed below:
 [  FAILED  ] MallocOtkaz.FindPointerFromObjectTo
@@ -1504,12 +1504,12 @@ Memorija curi kad otkaze alokacija: #3 #6 #9 #10 (od ukupno 11)
 [  FAILED  ] MallocOtkaz.GenerateMergePatch
 
  4 FAILED TESTS
-==23724== 
-==23724== HEAP SUMMARY:
-==23724==     in use at exit: 0 bytes in 0 blocks
-==23724==   total heap usage: 911 allocs, 911 frees, 183,171 bytes allocated
-==23724== 
-==23724== All heap blocks were freed -- no leaks are possible
-==23724== 
-==23724== For lists of detected and suppressed errors, rerun with: -s
-==23724== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29336== 
+==29336== HEAP SUMMARY:
+==29336==     in use at exit: 0 bytes in 0 blocks
+==29336==   total heap usage: 911 allocs, 911 frees, 183,171 bytes allocated
+==29336== 
+==29336== All heap blocks were freed -- no leaks are possible
+==29336== 
+==29336== For lists of detected and suppressed errors, rerun with: -s
+==29336== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

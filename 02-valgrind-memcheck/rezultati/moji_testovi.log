@@ -1,20 +1,20 @@
-==22512== Memcheck, a memory error detector
-==22512== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-==22512== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
-==22512== Command: ./build-tests-valgrind/unit_tests --gtest_filter=-MallocOtkaz.*
-==22512== 
+==29335== Memcheck, a memory error detector
+==29335== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==29335== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==29335== Command: ./build-tests-valgrind/unit_tests --gtest_filter=-MallocOtkaz.*
+==29335== 
 Running main() from ./googletest/src/gtest_main.cc
 Note: Google Test filter = -MallocOtkaz.*
 [==========] Running 17 tests from 4 test suites.
 [----------] Global test environment set-up.
 [----------] 1 test from Smoke
 [ RUN      ] Smoke.ParsiraJednostavanObjekat
-[       OK ] Smoke.ParsiraJednostavanObjekat (26 ms)
-[----------] 1 test from Smoke (30 ms total)
+[       OK ] Smoke.ParsiraJednostavanObjekat (24 ms)
+[----------] 1 test from Smoke (27 ms total)
 
 [----------] 5 tests from GenerateMergePatchCS
 [ RUN      ] GenerateMergePatchCS.MenjaIDodajeVrednost
-[       OK ] GenerateMergePatchCS.MenjaIDodajeVrednost (13 ms)
+[       OK ] GenerateMergePatchCS.MenjaIDodajeVrednost (11 ms)
 [ RUN      ] GenerateMergePatchCS.UklonjenKljucDobijaNull
 [       OK ] GenerateMergePatchCS.UklonjenKljucDobijaNull (2 ms)
 [ RUN      ] GenerateMergePatchCS.IstiObjektiVracajuNull
@@ -23,7 +23,7 @@ Note: Google Test filter = -MallocOtkaz.*
 [       OK ] GenerateMergePatchCS.RazlikujeVelikaIMalaSlova (2 ms)
 [ RUN      ] GenerateMergePatchCS.PrimenaPatchaDajeCilj
 [       OK ] GenerateMergePatchCS.PrimenaPatchaDajeCilj (8 ms)
-[----------] 5 tests from GenerateMergePatchCS (29 ms total)
+[----------] 5 tests from GenerateMergePatchCS (27 ms total)
 
 [----------] 6 tests from JsonPointerEscape
 [ RUN      ] JsonPointerEscape.AddObicanKljuc
@@ -59,7 +59,7 @@ Value of: IstiJson(dok, ocekivano)
 Expected: true
 Dobijeno: {"a/b":1}
 
-[  FAILED  ] JsonPointerEscape.RemoveKljucSaKosomCrtom (23 ms)
+[  FAILED  ] JsonPointerEscape.RemoveKljucSaKosomCrtom (20 ms)
 [ RUN      ] JsonPointerEscape.GenerisanPatchSePrimenjujeNaCilj
 /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp:103: Failure
 Value of: IstiJson(from, to)
@@ -68,8 +68,8 @@ Expected: true
 Patch: [{"op":"add","path":"/a~1b","value":1}]
 Dobijeno: {"a~/":1}
 
-[  FAILED  ] JsonPointerEscape.GenerisanPatchSePrimenjujeNaCilj (10 ms)
-[----------] 6 tests from JsonPointerEscape (80 ms total)
+[  FAILED  ] JsonPointerEscape.GenerisanPatchSePrimenjujeNaCilj (9 ms)
+[----------] 6 tests from JsonPointerEscape (75 ms total)
 
 [----------] 5 tests from GenerateMergePatch
 [ RUN      ] GenerateMergePatch.ObicnaIzmenaRadi
@@ -100,7 +100,7 @@ Expected: true
 Patch: {"B":1,"C":1,"a":null,"C":null}
 Dobijeno: {"B":1}
 
-[  FAILED  ] GenerateMergePatch.PrimenaPatchaNeGubiPodatke (6 ms)
+[  FAILED  ] GenerateMergePatch.PrimenaPatchaNeGubiPodatke (5 ms)
 [ RUN      ] GenerateMergePatch.MaloIVelikoSlovoNeBriseKljuc
 /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch.cpp:100: Failure
 Value of: cJSON_Compare(rezultat, to, 0)
@@ -110,10 +110,10 @@ Patch: {"A":1,"a":null}
 Dobijeno: {}
 
 [  FAILED  ] GenerateMergePatch.MaloIVelikoSlovoNeBriseKljuc (4 ms)
-[----------] 5 tests from GenerateMergePatch (27 ms total)
+[----------] 5 tests from GenerateMergePatch (26 ms total)
 
 [----------] Global test environment tear-down
-[==========] 17 tests from 4 test suites ran. (203 ms total)
+[==========] 17 tests from 4 test suites ran. (187 ms total)
 [  PASSED  ] 9 tests.
 [  FAILED  ] 8 tests, listed below:
 [  FAILED  ] JsonPointerEscape.AddKljucSaKosomCrtom
@@ -126,12 +126,12 @@ Dobijeno: {}
 [  FAILED  ] GenerateMergePatch.MaloIVelikoSlovoNeBriseKljuc
 
  8 FAILED TESTS
-==22512== 
-==22512== HEAP SUMMARY:
-==22512==     in use at exit: 0 bytes in 0 blocks
-==22512==   total heap usage: 1,358 allocs, 1,358 frees, 233,477 bytes allocated
-==22512== 
-==22512== All heap blocks were freed -- no leaks are possible
-==22512== 
-==22512== For lists of detected and suppressed errors, rerun with: -s
-==22512== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==29335== 
+==29335== HEAP SUMMARY:
+==29335==     in use at exit: 0 bytes in 0 blocks
+==29335==   total heap usage: 1,358 allocs, 1,358 frees, 233,477 bytes allocated
+==29335== 
+==29335== All heap blocks were freed -- no leaks are possible
+==29335== 
+==29335== For lists of detected and suppressed errors, rerun with: -s
+==29335== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
