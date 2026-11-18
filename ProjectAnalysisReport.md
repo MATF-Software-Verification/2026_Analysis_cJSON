@@ -108,3 +108,61 @@ Potrebni alati: CMake, GCC, GoogleTest (`libgtest-dev`), lcov.
 
 ### Zaključak
 Visoka pokrivenost postojećih testova (~89% linija) nije značila da je kod ispravan: sve pronađene greške nalazile su se upravo u delovima koje nijedan postojeći test nije izvršavao. Merenje pokrivenosti je pokazalo gde treba tražiti, a ciljani testovi su potvrdili dve greške u logici modula cJSON_Utils (jedna je poznata ranjivost CVE-2026-29036) i nedostatke u obradi grešaka pri otkazu alokacije memorije. Jezgro biblioteke se u svim testovima ponašalo ispravno.
+
+---
+
+## Alat 2: Valgrind memcheck
+
+### Cilj
+Proveriti da li biblioteka pri izvršavanju neispravno koristi memoriju (čitanje ili upis van dozvoljenog prostora, korišćenje neinicijalizovanih vrednosti, korišćenje oslobođene memorije) i da li curi memorija, bez ikakve izmene koda.
+
+### Kako memcheck radi
+Valgrind pokreće neizmenjen program na "virtuelnom procesoru" i prati svaki pristup memoriji i svaki poziv `malloc`/`free`. Na kraju izvršavanja prijavljuje svaku neispravnu operaciju i svaki blok memorije koji nije oslobođen, zajedno sa stekom poziva (tačnim fajlom i linijom). Kod je preveden u Debug režimu (`-g`), da bi izveštaji sadržali brojeve linija.
+
+### Postupak
+1. **Postojeći testovi cJSON-a** pokrenuti su pod Valgrind-om preko opcije projekta `-DENABLE_VALGRIND=On`, koja svaki test pokreće komandom `valgrind --leak-check=full --error-exitcode=1 --suppressions=valgrind.supp`. Fajl `valgrind.supp`, u kome su navedena upozorenja koja treba prećutati, je pregledan: sadrži samo jedno pravilo, koje se odnosi na sistemski deo za učitavanje programa na ARM procesorima, a ne na kod cJSON-a. Dakle, nijedna greška u biblioteci nije sakrivena.
+2. **Moji testovi iz alata 1** (grupe `Smoke`, `GenerateMergePatchCS`, `JsonPointerEscape`, `GenerateMergePatch`) pokrenuti su pod Valgrind-om.
+3. **Testovi sa lažnim `malloc`-om** (`MallocOtkaz`) pokrenuti su pod Valgrind-om. Svaka tačka otkaza se izvršava u zasebnom procesu (`fork`), a Valgrind automatski prati i procese-decu, pa je svaki pokušaj proveren posebno.
+
+### Rezultati
+
+| Pokretanje | Procesa | Sa greškama | Neispravan upis | Pad (SIGSEGV) | Curenje |
+|---|---|---|---|---|---|
+| Postojeći testovi cJSON-a | 21 | 0 | 0 | 0 | 0 |
+| Moji testovi (bez `MallocOtkaz`) | 1 | 0 | 0 | 0 | 0 |
+| Testovi sa lažnim `malloc`-om | 66 | **19** | **6** | **6** | **13** |
+
+**Pri normalnom radu (dovoljno memorije) biblioteka je čista:** nijedna greška i nijedno curenje, ni u postojećim ni u mojim testovima. To važi i za moje testove koji padaju: bagovi iz alata 1 (escape sekvence, Merge Patch) su greške u logici, a ne u upravljanju memorijom, pa ih memcheck ne može otkriti.
+
+**Pri otkazu alokacije, memcheck potvrđuje rezultate lažnog `malloc`-a i precizno locira uzroke:**
+- **6 padova**: svih 6 počinje neispravnim upisom na adresu `0x0` (`NULL`), na mestima gde se rezultat `cJSON_malloc` ne proverava pre upotrebe:
+
+| Funkcija | Alokacija bez provere | Neispravan upis |
+|---|---|---|
+| `cJSONUtils_FindPointerFromObjectTo` | `cJSON_Utils.c:224` | `cJSON_Utils.c:234` (`sprintf`) |
+| `cJSONUtils_FindPointerFromObjectTo` | `cJSON_Utils.c:242` | `cJSON_Utils.c:243` (`full_pointer[0] = '/'`) |
+| `compose_patch` | `cJSON_Utils.c:1120` | `cJSON_Utils.c:1122` (`sprintf`), 2 puta |
+| `create_patches` | `cJSON_Utils.c:1175` | `cJSON_Utils.c:1188` (`sprintf`) |
+| `create_patches` | `cJSON_Utils.c:1246` | `cJSON_Utils.c:1248` (`sprintf`) |
+
+- **13 curenja** ("definitely lost"): tačno onoliko koliko je prijavio i lažni `malloc` (8 u `GeneratePatches`, 1 u `ApplyPatches`, 4 u `GenerateMergePatch`). Na primer, u `apply_patch` se kopija vrednosti (`cJSON_Duplicate`) gubi kada naknadna alokacija ne uspe.
+
+### Poređenje sa lažnim `malloc`-om (alat 1)
+| | Lažni `malloc` | Valgrind memcheck |
+|---|---|---|
+| Pronađeni padovi | 6 | 6 |
+| Pronađena curenja | 13 | 13 |
+| Gde je greška | samo redni broj alokacije | tačan fajl, funkcija i linija |
+| Zahteva izmenu koda / ponovno prevođenje | ne (koristi `cJSON_InitHooks`) | ne |
+| Brzina | brzo | ~5–10 puta sporije |
+
+Dva nezavisna pristupa dala su iste rezultate, a memcheck je uz to pokazao tačna mesta u kodu.
+
+### Reprodukcija
+```bash
+./02-valgrind-memcheck/run_memcheck.sh
+```
+Rezultati: `02-valgrind-memcheck/rezultati/` (`postojeci_testovi.log`, `moji_testovi.log`, `malloc_otkaz.log` i `sazetak.txt`). Potreban je Valgrind (`sudo apt install valgrind`).
+
+### Zaključak
+Pri normalnom radu cJSON nema memorijskih grešaka ni curenja. Problemi postoje samo u modulu cJSON_Utils, pri nedostatku memorije: na pet mesta rezultat alokacije se koristi bez provere (što dovodi do upisa na adresu `NULL` i pada programa), a na više mesta se pri grešci ne oslobađa već zauzeta memorija. Memcheck je nezavisno potvrdio sve nalaze lažnog `malloc`-a i precizno ih locirao u kodu.
