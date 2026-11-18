@@ -1,0 +1,1523 @@
+Internal ctest changing into directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind
+UpdateCTestConfiguration  from :/home/milica/vs-seminarski/cjson-analiza/build-valgrind/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/home/milica/vs-seminarski/cjson-analiza/build-valgrind/DartConfiguration.tcl
+Test project /home/milica/vs-seminarski/cjson-analiza/build-valgrind
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+      Start  1: cJSON_test
+
+1: Test command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/cJSON_test
+1: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind
+1: Test timeout computed to be: 10000000
+1: Version: 1.7.19
+1: {
+1: 	"name":	"Jack (\"Bee\") Nimble",
+1: 	"format":	{
+1: 		"type":	"rect",
+1: 		"width":	1920,
+1: 		"height":	1080,
+1: 		"interlace":	false,
+1: 		"frame rate":	24
+1: 	}
+1: }
+1: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+1: [[0, -1, 0], [1, 0, 0], [0, 0, 1]]
+1: {
+1: 	"Image":	{
+1: 		"Width":	800,
+1: 		"Height":	600,
+1: 		"Title":	"View from 15th Floor",
+1: 		"Thumbnail":	{
+1: 			"Url":	"http:/*www.example.com/image/481989943",
+1: 			"Height":	125,
+1: 			"Width":	"100"
+1: 		},
+1: 		"IDs":	[116, 943, 234, 38793]
+1: 	}
+1: }
+1: [{
+1: 		"precision":	"zip",
+1: 		"Latitude":	37.7668,
+1: 		"Longitude":	-122.3959,
+1: 		"Address":	"",
+1: 		"City":	"SAN FRANCISCO",
+1: 		"State":	"CA",
+1: 		"Zip":	"94107",
+1: 		"Country":	"US"
+1: 	}, {
+1: 		"precision":	"zip",
+1: 		"Latitude":	37.371991,
+1: 		"Longitude":	-122.026,
+1: 		"Address":	"",
+1: 		"City":	"SUNNYVALE",
+1: 		"State":	"CA",
+1: 		"Zip":	"94085",
+1: 		"Country":	"US"
+1: 	}]
+1: {
+1: 	"number":	null
+1: }
+ 1/22 Test  #1: cJSON_test .......................   Passed    0.00 sec
+test 2
+      Start  2: parse_examples
+
+2: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_examples"
+2: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
+2: Test timeout computed to be: 10000000
+2: ==21862== Memcheck, a memory error detector
+2: ==21862== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+2: ==21862== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+2: ==21862== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_examples
+2: ==21862== 
+2: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_examples.c:283:file_test1_should_be_parsed_and_printed:PASS
+2: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_examples.c:284:file_test2_should_be_parsed_and_printed:PASS
+2: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_examples.c:285:file_test3_should_be_parsed_and_printed:PASS
+2: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_examples.c:286:file_test4_should_be_parsed_and_printed:PASS
+2: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_examples.c:287:file_test5_should_be_parsed_and_printed:PASS
+2: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_examples.c:288:file_test6_should_not_be_parsed:PASS
+2: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_examples.c:289:file_test7_should_be_parsed_and_printed:PASS
+2: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_examples.c:290:file_test8_should_be_parsed_and_printed:PASS
+2: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_examples.c:291:file_test9_should_be_parsed_and_printed:PASS
+2: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_examples.c:292:file_test10_should_be_parsed_and_printed:PASS
+2: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_examples.c:293:file_test11_should_be_parsed_and_printed:PASS
+2: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_examples.c:294:test12_should_not_be_parsed:PASS
+2: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_examples.c:295:test13_should_be_parsed_without_null_termination:PASS
+2: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_examples.c:296:test14_should_not_be_parsed:PASS
+2: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_examples.c:297:test15_should_not_heap_buffer_overflow:PASS
+2: 
+2: -----------------------
+2: 15 Tests 0 Failures 0 Ignored 
+2: OK
+2: ==21862== 
+2: ==21862== HEAP SUMMARY:
+2: ==21862==     in use at exit: 0 bytes in 0 blocks
+2: ==21862==   total heap usage: 837 allocs, 837 frees, 158,618 bytes allocated
+2: ==21862== 
+2: ==21862== All heap blocks were freed -- no leaks are possible
+2: ==21862== 
+2: ==21862== For lists of detected and suppressed errors, rerun with: -s
+2: ==21862== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+ 2/22 Test  #2: parse_examples ...................   Passed    0.63 sec
+test 3
+      Start  3: parse_number
+
+3: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_number"
+3: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
+3: Test timeout computed to be: 10000000
+3: ==21863== Memcheck, a memory error detector
+3: ==21863== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+3: ==21863== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+3: ==21863== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_number
+3: ==21863== 
+3: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_number.c:123:parse_number_should_parse_zero:PASS
+3: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_number.c:124:parse_number_should_parse_negative_integers:PASS
+3: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_number.c:125:parse_number_should_parse_positive_integers:PASS
+3: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_number.c:126:parse_number_should_parse_positive_reals:PASS
+3: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_number.c:127:parse_number_should_parse_negative_reals:PASS
+3: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_number.c:128:parse_number_should_parse_big_numbers:PASS
+3: 
+3: -----------------------
+3: 6 Tests 0 Failures 0 Ignored 
+3: OK
+3: ==21863== 
+3: ==21863== HEAP SUMMARY:
+3: ==21863==     in use at exit: 0 bytes in 0 blocks
+3: ==21863==   total heap usage: 25 allocs, 25 frees, 4,439 bytes allocated
+3: ==21863== 
+3: ==21863== All heap blocks were freed -- no leaks are possible
+3: ==21863== 
+3: ==21863== For lists of detected and suppressed errors, rerun with: -s
+3: ==21863== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+ 3/22 Test  #3: parse_number .....................   Passed    0.59 sec
+test 4
+      Start  4: parse_hex4
+
+4: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_hex4"
+4: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
+4: Test timeout computed to be: 10000000
+4: ==21864== Memcheck, a memory error detector
+4: ==21864== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+4: ==21864== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+4: ==21864== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_hex4
+4: ==21864== 
+4: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_hex4.c:70:parse_hex4_should_parse_all_combinations:PASS
+4: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_hex4.c:71:parse_hex4_should_parse_mixed_case:PASS
+4: 
+4: -----------------------
+4: 2 Tests 0 Failures 0 Ignored 
+4: OK
+4: ==21864== 
+4: ==21864== HEAP SUMMARY:
+4: ==21864==     in use at exit: 0 bytes in 0 blocks
+4: ==21864==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+4: ==21864== 
+4: ==21864== All heap blocks were freed -- no leaks are possible
+4: ==21864== 
+4: ==21864== For lists of detected and suppressed errors, rerun with: -s
+4: ==21864== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+ 4/22 Test  #4: parse_hex4 .......................   Passed    0.82 sec
+test 5
+      Start  5: parse_string
+
+5: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_string"
+5: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
+5: Test timeout computed to be: 10000000
+5: ==21865== Memcheck, a memory error detector
+5: ==21865== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+5: ==21865== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+5: ==21865== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_string
+5: ==21865== 
+5: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_string.c:128:parse_string_should_parse_strings:PASS
+5: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_string.c:129:parse_string_should_parse_utf16_surrogate_pairs:PASS
+5: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_string.c:130:parse_string_should_not_parse_non_strings:PASS
+5: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_string.c:131:parse_string_should_not_parse_invalid_backslash:PASS
+5: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_string.c:132:parse_string_should_parse_bug_94:PASS
+5: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_string.c:133:parse_string_should_not_overflow_with_closing_backslash:PASS
+5: 
+5: -----------------------
+5: 6 Tests 0 Failures 0 Ignored 
+5: OK
+5: ==21865== 
+5: ==21865== HEAP SUMMARY:
+5: ==21865==     in use at exit: 0 bytes in 0 blocks
+5: ==21865==   total heap usage: 7 allocs, 7 frees, 4,283 bytes allocated
+5: ==21865== 
+5: ==21865== All heap blocks were freed -- no leaks are possible
+5: ==21865== 
+5: ==21865== For lists of detected and suppressed errors, rerun with: -s
+5: ==21865== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+ 5/22 Test  #5: parse_string .....................   Passed    0.50 sec
+test 6
+      Start  6: parse_array
+
+6: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_array"
+6: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
+6: Test timeout computed to be: 10000000
+6: ==21866== Memcheck, a memory error detector
+6: ==21866== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+6: ==21866== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+6: ==21866== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_array
+6: ==21866== 
+6: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_array.c:162:parse_array_should_parse_empty_arrays:PASS
+6: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_array.c:163:parse_array_should_parse_arrays_with_one_element:PASS
+6: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_array.c:164:parse_array_should_parse_arrays_with_multiple_elements:PASS
+6: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_array.c:165:parse_array_should_not_parse_non_arrays:PASS
+6: 
+6: -----------------------
+6: 4 Tests 0 Failures 0 Ignored 
+6: OK
+6: ==21866== 
+6: ==21866== HEAP SUMMARY:
+6: ==21866==     in use at exit: 0 bytes in 0 blocks
+6: ==21866==   total heap usage: 23 allocs, 23 frees, 5,081 bytes allocated
+6: ==21866== 
+6: ==21866== All heap blocks were freed -- no leaks are possible
+6: ==21866== 
+6: ==21866== For lists of detected and suppressed errors, rerun with: -s
+6: ==21866== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+ 6/22 Test  #6: parse_array ......................   Passed    0.52 sec
+test 7
+      Start  7: parse_object
+
+7: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_object"
+7: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
+7: Test timeout computed to be: 10000000
+7: ==21867== Memcheck, a memory error detector
+7: ==21867== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+7: ==21867== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+7: ==21867== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_object
+7: ==21867== 
+7: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_object.c:171:parse_object_should_parse_empty_objects:PASS
+7: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_object.c:172:parse_object_should_not_parse_non_objects:PASS
+7: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_object.c:173:parse_object_should_parse_objects_with_multiple_elements:PASS
+7: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_object.c:174:parse_object_should_parse_objects_with_one_element:PASS
+7: 
+7: -----------------------
+7: 4 Tests 0 Failures 0 Ignored 
+7: OK
+7: ==21867== 
+7: ==21867== HEAP SUMMARY:
+7: ==21867==     in use at exit: 0 bytes in 0 blocks
+7: ==21867==   total heap usage: 37 allocs, 37 frees, 5,169 bytes allocated
+7: ==21867== 
+7: ==21867== All heap blocks were freed -- no leaks are possible
+7: ==21867== 
+7: ==21867== For lists of detected and suppressed errors, rerun with: -s
+7: ==21867== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+ 7/22 Test  #7: parse_object .....................   Passed    0.52 sec
+test 8
+      Start  8: parse_value
+
+8: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_value"
+8: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
+8: Test timeout computed to be: 10000000
+8: ==21868== Memcheck, a memory error detector
+8: ==21868== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+8: ==21868== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+8: ==21868== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_value
+8: ==21868== 
+8: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_value.c:104:parse_value_should_parse_null:PASS
+8: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_value.c:105:parse_value_should_parse_true:PASS
+8: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_value.c:106:parse_value_should_parse_false:PASS
+8: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_value.c:107:parse_value_should_parse_number:PASS
+8: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_value.c:108:parse_value_should_parse_string:PASS
+8: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_value.c:109:parse_value_should_parse_array:PASS
+8: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_value.c:110:parse_value_should_parse_object:PASS
+8: 
+8: -----------------------
+8: 7 Tests 0 Failures 0 Ignored 
+8: OK
+8: ==21868== 
+8: ==21868== HEAP SUMMARY:
+8: ==21868==     in use at exit: 0 bytes in 0 blocks
+8: ==21868==   total heap usage: 4 allocs, 4 frees, 4,109 bytes allocated
+8: ==21868== 
+8: ==21868== All heap blocks were freed -- no leaks are possible
+8: ==21868== 
+8: ==21868== For lists of detected and suppressed errors, rerun with: -s
+8: ==21868== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+ 8/22 Test  #8: parse_value ......................   Passed    0.51 sec
+test 9
+      Start  9: print_string
+
+9: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/print_string"
+9: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
+9: Test timeout computed to be: 10000000
+9: ==21869== Memcheck, a memory error detector
+9: ==21869== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+9: ==21869== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+9: ==21869== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/print_string
+9: ==21869== 
+9: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_string.c:73:print_string_should_print_empty_strings:PASS
+9: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_string.c:74:print_string_should_print_ascii:PASS
+9: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_string.c:75:print_string_should_print_utf8:PASS
+9: 
+9: -----------------------
+9: 3 Tests 0 Failures 0 Ignored 
+9: OK
+9: ==21869== 
+9: ==21869== HEAP SUMMARY:
+9: ==21869==     in use at exit: 0 bytes in 0 blocks
+9: ==21869==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+9: ==21869== 
+9: ==21869== All heap blocks were freed -- no leaks are possible
+9: ==21869== 
+9: ==21869== For lists of detected and suppressed errors, rerun with: -s
+9: ==21869== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+ 9/22 Test  #9: print_string .....................   Passed    0.51 sec
+test 10
+      Start 10: print_number
+
+10: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/print_number"
+10: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
+10: Test timeout computed to be: 10000000
+10: ==21870== Memcheck, a memory error detector
+10: ==21870== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+10: ==21870== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+10: ==21870== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/print_number
+10: ==21870== 
+10: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_number.c:117:print_number_should_print_zero:PASS
+10: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_number.c:118:print_number_should_print_negative_integers:PASS
+10: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_number.c:119:print_number_should_print_positive_integers:PASS
+10: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_number.c:120:print_number_should_print_positive_reals:PASS
+10: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_number.c:121:print_number_should_print_negative_reals:PASS
+10: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_number.c:105:print_number_should_print_non_number:IGNORE
+10: 
+10: -----------------------
+10: 6 Tests 0 Failures 1 Ignored 
+10: OK
+10: ==21870== 
+10: ==21870== HEAP SUMMARY:
+10: ==21870==     in use at exit: 0 bytes in 0 blocks
+10: ==21870==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+10: ==21870== 
+10: ==21870== All heap blocks were freed -- no leaks are possible
+10: ==21870== 
+10: ==21870== For lists of detected and suppressed errors, rerun with: -s
+10: ==21870== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+10/22 Test #10: print_number .....................   Passed    0.58 sec
+test 11
+      Start 11: print_array
+
+11: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/print_array"
+11: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
+11: Test timeout computed to be: 10000000
+11: ==21871== Memcheck, a memory error detector
+11: ==21871== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+11: ==21871== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+11: ==21871== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/print_array
+11: ==21871== 
+11: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_array.c:95:print_array_should_print_empty_arrays:PASS
+11: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_array.c:96:print_array_should_print_arrays_with_one_element:PASS
+11: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_array.c:97:print_array_should_print_arrays_with_multiple_elements:PASS
+11: 
+11: -----------------------
+11: 3 Tests 0 Failures 0 Ignored 
+11: OK
+11: ==21871== 
+11: ==21871== HEAP SUMMARY:
+11: ==21871==     in use at exit: 0 bytes in 0 blocks
+11: ==21871==   total heap usage: 22 allocs, 22 frees, 5,017 bytes allocated
+11: ==21871== 
+11: ==21871== All heap blocks were freed -- no leaks are possible
+11: ==21871== 
+11: ==21871== For lists of detected and suppressed errors, rerun with: -s
+11: ==21871== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+11/22 Test #11: print_array ......................   Passed    0.51 sec
+test 12
+      Start 12: print_object
+
+12: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/print_object"
+12: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
+12: Test timeout computed to be: 10000000
+12: ==21872== Memcheck, a memory error detector
+12: ==21872== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+12: ==21872== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+12: ==21872== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/print_object
+12: ==21872== 
+12: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_object.c:96:print_object_should_print_empty_objects:PASS
+12: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_object.c:97:print_object_should_print_objects_with_one_element:PASS
+12: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_object.c:98:print_object_should_print_objects_with_multiple_elements:PASS
+12: 
+12: -----------------------
+12: 3 Tests 0 Failures 0 Ignored 
+12: OK
+12: ==21872== 
+12: ==21872== HEAP SUMMARY:
+12: ==21872==     in use at exit: 0 bytes in 0 blocks
+12: ==21872==   total heap usage: 36 allocs, 36 frees, 5,105 bytes allocated
+12: ==21872== 
+12: ==21872== All heap blocks were freed -- no leaks are possible
+12: ==21872== 
+12: ==21872== For lists of detected and suppressed errors, rerun with: -s
+12: ==21872== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+12/22 Test #12: print_object .....................   Passed    0.57 sec
+test 13
+      Start 13: print_value
+
+13: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/print_value"
+13: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
+13: Test timeout computed to be: 10000000
+13: ==21873== Memcheck, a memory error detector
+13: ==21873== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+13: ==21873== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+13: ==21873== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/print_value
+13: ==21873== 
+13: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_value.c:98:print_value_should_print_null:PASS
+13: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_value.c:99:print_value_should_print_true:PASS
+13: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_value.c:100:print_value_should_print_false:PASS
+13: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_value.c:101:print_value_should_print_number:PASS
+13: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_value.c:102:print_value_should_print_string:PASS
+13: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_value.c:103:print_value_should_print_array:PASS
+13: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/print_value.c:104:print_value_should_print_object:PASS
+13: 
+13: -----------------------
+13: 7 Tests 0 Failures 0 Ignored 
+13: OK
+13: ==21873== 
+13: ==21873== HEAP SUMMARY:
+13: ==21873==     in use at exit: 0 bytes in 0 blocks
+13: ==21873==   total heap usage: 4 allocs, 4 frees, 4,109 bytes allocated
+13: ==21873== 
+13: ==21873== All heap blocks were freed -- no leaks are possible
+13: ==21873== 
+13: ==21873== For lists of detected and suppressed errors, rerun with: -s
+13: ==21873== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+13/22 Test #13: print_value ......................   Passed    0.55 sec
+test 14
+      Start 14: misc_tests
+
+14: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/misc_tests"
+14: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
+14: Test timeout computed to be: 10000000
+14: ==21875== Memcheck, a memory error detector
+14: ==21875== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+14: ==21875== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+14: ==21875== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/misc_tests
+14: ==21875== 
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:806:cjson_array_foreach_should_loop_over_arrays:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:807:cjson_array_foreach_should_not_dereference_null_pointer:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:808:cjson_get_object_item_should_get_object_items:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:809:cjson_get_object_item_case_sensitive_should_get_object_items:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:810:cjson_get_object_item_should_not_crash_with_array:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:811:cjson_get_object_item_case_sensitive_should_not_crash_with_array:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:812:typecheck_functions_should_check_type:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:813:cjson_should_not_parse_to_deeply_nested_jsons:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:814:cjson_should_not_follow_too_deep_circular_references:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:815:cjson_set_number_value_should_set_numbers:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:816:cjson_detach_item_via_pointer_should_detach_items:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:817:cjson_detach_item_via_pointer_should_return_null_if_item_prev_is_null:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:818:cjson_replace_item_via_pointer_should_replace_items:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:819:cjson_replace_item_in_object_should_preserve_name:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:820:cjson_functions_should_not_crash_with_null_pointers:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:821:cjson_set_valuestring_should_return_null_if_strings_overlap:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:822:ensure_should_fail_on_failed_realloc:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:823:skip_utf8_bom_should_skip_bom:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:824:skip_utf8_bom_should_not_skip_bom_if_not_at_beginning:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:825:cjson_get_string_value_should_get_a_string:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:826:cjson_get_number_value_should_get_a_number:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:827:cjson_create_string_reference_should_create_a_string_reference:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:828:cjson_create_object_reference_should_create_an_object_reference:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:829:cjson_create_array_reference_should_create_an_array_reference:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:830:cjson_add_item_to_object_or_array_should_not_add_itself:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:831:cjson_add_item_to_object_should_not_use_after_free_when_string_is_aliased:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:832:cjson_delete_item_from_array_should_not_broken_list_structure:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:833:cjson_set_valuestring_to_object_should_not_leak_memory:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:834:cjson_set_bool_value_must_not_break_objects:PASS
+14: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_tests.c:835:cjson_parse_big_numbers_should_not_report_error:PASS
+14: 
+14: -----------------------
+14: 30 Tests 0 Failures 0 Ignored 
+14: OK
+14: ==21875== 
+14: ==21875== HEAP SUMMARY:
+14: ==21875==     in use at exit: 0 bytes in 0 blocks
+14: ==21875==   total heap usage: 11,140 allocs, 11,140 frees, 715,259 bytes allocated
+14: ==21875== 
+14: ==21875== All heap blocks were freed -- no leaks are possible
+14: ==21875== 
+14: ==21875== For lists of detected and suppressed errors, rerun with: -s
+14: ==21875== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+14/22 Test #14: misc_tests .......................   Passed    0.61 sec
+test 15
+      Start 15: parse_with_opts
+
+15: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_with_opts"
+15: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
+15: Test timeout computed to be: 10000000
+15: ==21876== Memcheck, a memory error detector
+15: ==21876== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+15: ==21876== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+15: ==21876== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/parse_with_opts
+15: ==21876== 
+15: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_with_opts.c:104:parse_with_opts_should_handle_null:PASS
+15: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_with_opts.c:105:parse_with_opts_should_handle_empty_strings:PASS
+15: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_with_opts.c:106:parse_with_opts_should_handle_incomplete_json:PASS
+15: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_with_opts.c:107:parse_with_opts_should_require_null_if_requested:PASS
+15: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_with_opts.c:108:parse_with_opts_should_return_parse_end:PASS
+15: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/parse_with_opts.c:109:parse_with_opts_should_parse_utf8_bom:PASS
+15: 
+15: -----------------------
+15: 6 Tests 0 Failures 0 Ignored 
+15: OK
+15: ==21876== 
+15: ==21876== HEAP SUMMARY:
+15: ==21876==     in use at exit: 0 bytes in 0 blocks
+15: ==21876==   total heap usage: 15 allocs, 15 frees, 4,934 bytes allocated
+15: ==21876== 
+15: ==21876== All heap blocks were freed -- no leaks are possible
+15: ==21876== 
+15: ==21876== For lists of detected and suppressed errors, rerun with: -s
+15: ==21876== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+15/22 Test #15: parse_with_opts ..................   Passed    0.52 sec
+test 16
+      Start 16: compare_tests
+
+16: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/compare_tests"
+16: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
+16: Test timeout computed to be: 10000000
+16: ==21877== Memcheck, a memory error detector
+16: ==21877== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+16: ==21877== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+16: ==21877== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/compare_tests
+16: ==21877== 
+16: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/compare_tests.c:196:cjson_compare_should_compare_null_pointer_as_not_equal:PASS
+16: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/compare_tests.c:197:cjson_compare_should_compare_invalid_as_not_equal:PASS
+16: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/compare_tests.c:198:cjson_compare_should_compare_numbers:PASS
+16: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/compare_tests.c:199:cjson_compare_should_compare_booleans:PASS
+16: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/compare_tests.c:200:cjson_compare_should_compare_null:PASS
+16: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/compare_tests.c:201:cjson_compare_should_not_accept_invalid_types:PASS
+16: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/compare_tests.c:202:cjson_compare_should_compare_strings:PASS
+16: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/compare_tests.c:203:cjson_compare_should_compare_raw:PASS
+16: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/compare_tests.c:204:cjson_compare_should_compare_arrays:PASS
+16: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/compare_tests.c:205:cjson_compare_should_compare_objects:PASS
+16: 
+16: -----------------------
+16: 10 Tests 0 Failures 0 Ignored 
+16: OK
+16: ==21877== 
+16: ==21877== HEAP SUMMARY:
+16: ==21877==     in use at exit: 0 bytes in 0 blocks
+16: ==21877==   total heap usage: 385 allocs, 385 frees, 19,805 bytes allocated
+16: ==21877== 
+16: ==21877== All heap blocks were freed -- no leaks are possible
+16: ==21877== 
+16: ==21877== For lists of detected and suppressed errors, rerun with: -s
+16: ==21877== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+16/22 Test #16: compare_tests ....................   Passed    0.55 sec
+test 17
+      Start 17: cjson_add
+
+17: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/cjson_add"
+17: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
+17: Test timeout computed to be: 10000000
+17: ==21878== Memcheck, a memory error detector
+17: ==21878== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+17: ==21878== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+17: ==21878== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/cjson_add
+17: ==21878== 
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:429:cjson_add_null_should_add_null:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:430:cjson_add_null_should_fail_with_null_pointers:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:431:cjson_add_null_should_fail_on_allocation_failure:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:433:cjson_add_true_should_add_true:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:434:cjson_add_true_should_fail_with_null_pointers:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:435:cjson_add_true_should_fail_on_allocation_failure:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:437:cjson_create_int_array_should_fail_on_allocation_failure:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:438:cjson_create_float_array_should_fail_on_allocation_failure:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:439:cjson_create_double_array_should_fail_on_allocation_failure:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:440:cjson_create_string_array_should_fail_on_allocation_failure:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:442:cjson_add_false_should_add_false:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:443:cjson_add_false_should_fail_with_null_pointers:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:444:cjson_add_false_should_fail_on_allocation_failure:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:446:cjson_add_bool_should_add_bool:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:447:cjson_add_bool_should_fail_with_null_pointers:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:448:cjson_add_bool_should_fail_on_allocation_failure:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:450:cjson_add_number_should_add_number:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:451:cjson_add_number_should_fail_with_null_pointers:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:452:cjson_add_number_should_fail_on_allocation_failure:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:454:cjson_add_string_should_add_string:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:455:cjson_add_string_should_fail_with_null_pointers:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:456:cjson_add_string_should_fail_on_allocation_failure:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:458:cjson_add_raw_should_add_raw:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:459:cjson_add_raw_should_fail_with_null_pointers:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:460:cjson_add_raw_should_fail_on_allocation_failure:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:462:cJSON_add_object_should_add_object:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:463:cjson_add_object_should_fail_with_null_pointers:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:464:cjson_add_object_should_fail_on_allocation_failure:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:466:cJSON_add_array_should_add_array:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:467:cjson_add_array_should_fail_with_null_pointers:PASS
+17: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/cjson_add.c:468:cjson_add_array_should_fail_on_allocation_failure:PASS
+17: 
+17: -----------------------
+17: 31 Tests 0 Failures 0 Ignored 
+17: OK
+17: ==21878== 
+17: ==21878== HEAP SUMMARY:
+17: ==21878==     in use at exit: 0 bytes in 0 blocks
+17: ==21878==   total heap usage: 72 allocs, 72 frees, 7,710 bytes allocated
+17: ==21878== 
+17: ==21878== All heap blocks were freed -- no leaks are possible
+17: ==21878== 
+17: ==21878== For lists of detected and suppressed errors, rerun with: -s
+17: ==21878== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+17/22 Test #17: cjson_add ........................   Passed    0.52 sec
+test 18
+      Start 18: readme_examples
+
+18: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/readme_examples"
+18: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
+18: Test timeout computed to be: 10000000
+18: ==21879== Memcheck, a memory error detector
+18: ==21879== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+18: ==21879== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+18: ==21879== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/readme_examples
+18: ==21879== 
+18: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/readme_examples.c:253:create_monitor_should_create_a_monitor:PASS
+18: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/readme_examples.c:254:create_monitor_with_helpers_should_create_a_monitor:PASS
+18: Checking monitor "Awesome 4K"
+18: Checking monitor "lame monitor"
+18: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/readme_examples.c:255:supports_full_hd_should_check_for_full_hd_support:PASS
+18: 
+18: -----------------------
+18: 3 Tests 0 Failures 0 Ignored 
+18: OK
+18: ==21879== 
+18: ==21879== HEAP SUMMARY:
+18: ==21879==     in use at exit: 0 bytes in 0 blocks
+18: ==21879==   total heap usage: 87 allocs, 87 frees, 7,935 bytes allocated
+18: ==21879== 
+18: ==21879== All heap blocks were freed -- no leaks are possible
+18: ==21879== 
+18: ==21879== For lists of detected and suppressed errors, rerun with: -s
+18: ==21879== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+18/22 Test #18: readme_examples ..................   Passed    0.51 sec
+test 19
+      Start 19: minify_tests
+
+19: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/minify_tests"
+19: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
+19: Test timeout computed to be: 10000000
+19: ==21880== Memcheck, a memory error detector
+19: ==21880== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+19: ==21880== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+19: ==21880== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/minify_tests
+19: ==21880== 
+19: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/minify_tests.c:165:cjson_minify_should_not_overflow_buffer:PASS
+19: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/minify_tests.c:166:cjson_minify_should_minify_json:PASS
+19: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/minify_tests.c:167:cjson_minify_should_remove_single_line_comments:PASS
+19: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/minify_tests.c:168:cjson_minify_should_remove_multiline_comments:PASS
+19: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/minify_tests.c:169:cjson_minify_should_remove_spaces:PASS
+19: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/minify_tests.c:170:cjson_minify_should_not_modify_strings:PASS
+19: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/minify_tests.c:171:cjson_minify_should_not_loop_infinitely:PASS
+19: 
+19: -----------------------
+19: 7 Tests 0 Failures 0 Ignored 
+19: OK
+19: ==21880== 
+19: ==21880== HEAP SUMMARY:
+19: ==21880==     in use at exit: 0 bytes in 0 blocks
+19: ==21880==   total heap usage: 6 allocs, 6 frees, 4,706 bytes allocated
+19: ==21880== 
+19: ==21880== All heap blocks were freed -- no leaks are possible
+19: ==21880== 
+19: ==21880== For lists of detected and suppressed errors, rerun with: -s
+19: ==21880== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+19/22 Test #19: minify_tests .....................   Passed    0.48 sec
+test 20
+      Start 20: json_patch_tests
+
+20: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/json_patch_tests"
+20: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
+20: Test timeout computed to be: 10000000
+20: ==21881== Memcheck, a memory error detector
+20: ==21881== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+20: ==21881== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+20: ==21881== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/json_patch_tests
+20: ==21881== 
+20: Testing "empty list, empty docs"
+20: OK
+20: []
+20: generated patch: OK
+20: Testing "empty patch list"
+20: OK
+20: []
+20: generated patch: OK
+20: Testing "rearrangements OK?"
+20: OK
+20: []
+20: generated patch: OK
+20: Testing "rearrangements OK?  How about one level down ... array"
+20: OK
+20: []
+20: generated patch: OK
+20: Testing "rearrangements OK?  How about one level down..."
+20: OK
+20: []
+20: generated patch: OK
+20: Testing "add replaces any existing field"
+20: OK
+20: [{
+20: 		"op":	"replace",
+20: 		"path":	"/foo",
+20: 		"value":	1
+20: 	}]
+20: generated patch: OK
+20: Testing "toplevel array"
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/-",
+20: 		"value":	"foo"
+20: 	}]
+20: generated patch: OK
+20: Testing "toplevel array, no change"
+20: OK
+20: []
+20: generated patch: OK
+20: Testing "toplevel object, numeric string"
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/foo",
+20: 		"value":	"1"
+20: 	}]
+20: generated patch: OK
+20: Testing "toplevel object, integer"
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/foo",
+20: 		"value":	1
+20: 	}]
+20: generated patch: OK
+20: Testing "Toplevel scalar values OK?"
+20: SKIPPED
+20: SKIPPED
+20: Testing "replace object document with array document?"
+20: OK
+20: [{
+20: 		"op":	"replace",
+20: 		"path":	"",
+20: 		"value":	[]
+20: 	}]
+20: generated patch: OK
+20: Testing "replace array document with object document?"
+20: OK
+20: [{
+20: 		"op":	"replace",
+20: 		"path":	"",
+20: 		"value":	{
+20: 		}
+20: 	}]
+20: generated patch: OK
+20: Testing "append to root array document?"
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/-",
+20: 		"value":	"hi"
+20: 	}]
+20: generated patch: OK
+20: Testing "Add, / target"
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/",
+20: 		"value":	1
+20: 	}]
+20: generated patch: OK
+20: Testing "Add, /foo/ deep target (trailing slash)"
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/foo/",
+20: 		"value":	1
+20: 	}]
+20: generated patch: OK
+20: Testing "Add composite value at top level"
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/bar",
+20: 		"value":	[1, 2]
+20: 	}]
+20: generated patch: OK
+20: Testing "Add into composite value"
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/baz/0/foo",
+20: 		"value":	"world"
+20: 	}]
+20: generated patch: OK
+20: Testing unknown
+20: OK
+20: Testing unknown
+20: OK
+20: Testing unknown
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/bar",
+20: 		"value":	true
+20: 	}]
+20: generated patch: OK
+20: Testing unknown
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/bar",
+20: 		"value":	false
+20: 	}]
+20: generated patch: OK
+20: Testing unknown
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/bar",
+20: 		"value":	null
+20: 	}]
+20: generated patch: OK
+20: Testing "0 can be an array index or object element name"
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/0",
+20: 		"value":	"bar"
+20: 	}]
+20: generated patch: OK
+20: Testing unknown
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/-",
+20: 		"value":	"bar"
+20: 	}]
+20: generated patch: OK
+20: Testing unknown
+20: OK
+20: [{
+20: 		"op":	"replace",
+20: 		"path":	"/1",
+20: 		"value":	"bar"
+20: 	}, {
+20: 		"op":	"add",
+20: 		"path":	"/-",
+20: 		"value":	"sil"
+20: 	}]
+20: generated patch: OK
+20: Testing unknown
+20: OK
+20: [{
+20: 		"op":	"replace",
+20: 		"path":	"/0",
+20: 		"value":	"bar"
+20: 	}, {
+20: 		"op":	"replace",
+20: 		"path":	"/1",
+20: 		"value":	"foo"
+20: 	}, {
+20: 		"op":	"add",
+20: 		"path":	"/-",
+20: 		"value":	"sil"
+20: 	}]
+20: generated patch: OK
+20: Testing "push item to array via last index + 1"
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/-",
+20: 		"value":	"bar"
+20: 	}]
+20: generated patch: OK
+20: Testing "add item to array at index > length should fail"
+20: OK
+20: Testing "test against implementation-specific numeric parsing"
+20: OK
+20: []
+20: generated patch: OK
+20: Testing "test with bad number should fail"
+20: OK
+20: Testing unknown
+20: OK
+20: Testing "value in array add not flattened"
+20: OK
+20: [{
+20: 		"op":	"replace",
+20: 		"path":	"/1",
+20: 		"value":	["bar", "baz"]
+20: 	}, {
+20: 		"op":	"add",
+20: 		"path":	"/-",
+20: 		"value":	"sil"
+20: 	}]
+20: generated patch: OK
+20: Testing unknown
+20: OK
+20: [{
+20: 		"op":	"remove",
+20: 		"path":	"/bar"
+20: 	}]
+20: generated patch: OK
+20: Testing unknown
+20: OK
+20: [{
+20: 		"op":	"remove",
+20: 		"path":	"/baz/0/qux"
+20: 	}]
+20: generated patch: OK
+20: Testing unknown
+20: OK
+20: [{
+20: 		"op":	"replace",
+20: 		"path":	"/foo",
+20: 		"value":	[1, 2, 3, 4]
+20: 	}]
+20: generated patch: OK
+20: Testing unknown
+20: OK
+20: [{
+20: 		"op":	"replace",
+20: 		"path":	"/baz/0/qux",
+20: 		"value":	"world"
+20: 	}]
+20: generated patch: OK
+20: Testing unknown
+20: OK
+20: [{
+20: 		"op":	"replace",
+20: 		"path":	"/0",
+20: 		"value":	"bar"
+20: 	}]
+20: generated patch: OK
+20: Testing unknown
+20: OK
+20: [{
+20: 		"op":	"replace",
+20: 		"path":	"/0",
+20: 		"value":	0
+20: 	}]
+20: generated patch: OK
+20: Testing unknown
+20: OK
+20: [{
+20: 		"op":	"replace",
+20: 		"path":	"/0",
+20: 		"value":	true
+20: 	}]
+20: generated patch: OK
+20: Testing unknown
+20: OK
+20: [{
+20: 		"op":	"replace",
+20: 		"path":	"/0",
+20: 		"value":	false
+20: 	}]
+20: generated patch: OK
+20: Testing unknown
+20: OK
+20: [{
+20: 		"op":	"replace",
+20: 		"path":	"/0",
+20: 		"value":	null
+20: 	}]
+20: generated patch: OK
+20: Testing "value in array replace not flattened"
+20: OK
+20: [{
+20: 		"op":	"replace",
+20: 		"path":	"/1",
+20: 		"value":	["bar", "baz"]
+20: 	}]
+20: generated patch: OK
+20: Testing "replace whole document"
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/baz",
+20: 		"value":	"qux"
+20: 	}, {
+20: 		"op":	"remove",
+20: 		"path":	"/foo"
+20: 	}]
+20: generated patch: OK
+20: Testing "test replace with missing parent key should fail"
+20: OK
+20: Testing "spurious patch properties"
+20: OK
+20: []
+20: generated patch: OK
+20: Testing "null value should be valid obj property"
+20: OK
+20: []
+20: generated patch: OK
+20: Testing "null value should be valid obj property to be replaced with something truthy"
+20: OK
+20: [{
+20: 		"op":	"replace",
+20: 		"path":	"/foo",
+20: 		"value":	"truthy"
+20: 	}]
+20: generated patch: OK
+20: Testing "null value should be valid obj property to be moved"
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/bar",
+20: 		"value":	null
+20: 	}, {
+20: 		"op":	"remove",
+20: 		"path":	"/foo"
+20: 	}]
+20: generated patch: OK
+20: Testing "null value should be valid obj property to be copied"
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/bar",
+20: 		"value":	null
+20: 	}]
+20: generated patch: OK
+20: Testing "null value should be valid obj property to be removed"
+20: OK
+20: [{
+20: 		"op":	"remove",
+20: 		"path":	"/foo"
+20: 	}]
+20: generated patch: OK
+20: Testing "null value should still be valid obj property replace other value"
+20: OK
+20: [{
+20: 		"op":	"replace",
+20: 		"path":	"/foo",
+20: 		"value":	null
+20: 	}]
+20: generated patch: OK
+20: Testing "test should pass despite rearrangement"
+20: OK
+20: []
+20: generated patch: OK
+20: Testing "test should pass despite (nested) rearrangement"
+20: OK
+20: []
+20: generated patch: OK
+20: Testing "test should pass - no error"
+20: OK
+20: []
+20: generated patch: OK
+20: Testing unknown
+20: OK
+20: Testing "Whole document"
+20: SKIPPED
+20: SKIPPED
+20: Testing "Empty-string element"
+20: OK
+20: []
+20: generated patch: OK
+20: Testing unknown
+20: OK
+20: []
+20: generated patch: OK
+20: Testing "Move to same location has no effect"
+20: OK
+20: []
+20: generated patch: OK
+20: Testing unknown
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/bar",
+20: 		"value":	1
+20: 	}, {
+20: 		"op":	"remove",
+20: 		"path":	"/foo"
+20: 	}]
+20: generated patch: OK
+20: Testing unknown
+20: OK
+20: [{
+20: 		"op":	"remove",
+20: 		"path":	"/baz/0/qux"
+20: 	}, {
+20: 		"op":	"add",
+20: 		"path":	"/baz/-",
+20: 		"value":	"hello"
+20: 	}]
+20: generated patch: OK
+20: Testing unknown
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/boo",
+20: 		"value":	{
+20: 			"qux":	"hello"
+20: 		}
+20: 	}]
+20: generated patch: OK
+20: Testing "replacing the root of the document is possible with add"
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/baz",
+20: 		"value":	"qux"
+20: 	}, {
+20: 		"op":	"remove",
+20: 		"path":	"/foo"
+20: 	}]
+20: generated patch: OK
+20: Testing "Adding to "/-" adds to the end of the array"
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/-",
+20: 		"value":	{
+20: 			"foo":	["bar", "baz"]
+20: 		}
+20: 	}]
+20: generated patch: OK
+20: Testing "Adding to "/-" adds to the end of the array, even n levels down"
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/2/1/-",
+20: 		"value":	{
+20: 			"foo":	["bar", "baz"]
+20: 		}
+20: 	}]
+20: generated patch: OK
+20: Testing "test remove with bad number should fail"
+20: OK
+20: Testing "test remove on array"
+20: OK
+20: [{
+20: 		"op":	"replace",
+20: 		"path":	"/0",
+20: 		"value":	2
+20: 	}, {
+20: 		"op":	"replace",
+20: 		"path":	"/1",
+20: 		"value":	3
+20: 	}, {
+20: 		"op":	"replace",
+20: 		"path":	"/2",
+20: 		"value":	4
+20: 	}, {
+20: 		"op":	"remove",
+20: 		"path":	"/3"
+20: 	}]
+20: generated patch: OK
+20: Testing "test repeated removes"
+20: OK
+20: [{
+20: 		"op":	"replace",
+20: 		"path":	"/1",
+20: 		"value":	3
+20: 	}, {
+20: 		"op":	"remove",
+20: 		"path":	"/2"
+20: 	}, {
+20: 		"op":	"remove",
+20: 		"path":	"/2"
+20: 	}]
+20: generated patch: OK
+20: Testing "test remove with bad index should fail"
+20: OK
+20: Testing "test replace with bad number should fail"
+20: OK
+20: Testing "test copy with bad number should fail"
+20: OK
+20: Testing "test move with bad number should fail"
+20: OK
+20: Testing "test add with bad number should fail"
+20: OK
+20: Testing "missing 'value' parameter to add"
+20: OK
+20: Testing "missing 'value' parameter to replace"
+20: OK
+20: Testing "missing 'value' parameter to test"
+20: OK
+20: Testing "missing value parameter to test - where undef is falsy"
+20: OK
+20: Testing "missing from parameter to copy"
+20: OK
+20: Testing "missing from location to copy"
+20: OK
+20: Testing "missing from parameter to move"
+20: OK
+20: Testing "missing from location to move"
+20: OK
+20: Testing "duplicate ops"
+20: SKIPPED
+20: SKIPPED
+20: Testing "unrecognized op should fail"
+20: OK
+20: Testing "test with bad array number that has leading zeros"
+20: OK
+20: Testing "test with bad array number that has leading zeros"
+20: OK
+20: Testing "Removing nonexistent field"
+20: OK
+20: Testing "Removing nonexistent index"
+20: OK
+20: Testing "Patch with different capitalisation than doc"
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/FOO",
+20: 		"value":	"BAR"
+20: 	}]
+20: generated patch: OK
+20: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/json_patch_tests.c:238:cjson_utils_should_pass_json_patch_test_tests:PASS
+20: Testing "4.1. add with missing object"
+20: OK
+20: Testing "A.1.  Adding an Object Member"
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/baz",
+20: 		"value":	"qux"
+20: 	}]
+20: generated patch: OK
+20: Testing "A.2.  Adding an Array Element"
+20: OK
+20: [{
+20: 		"op":	"replace",
+20: 		"path":	"/foo/1",
+20: 		"value":	"qux"
+20: 	}, {
+20: 		"op":	"add",
+20: 		"path":	"/foo/-",
+20: 		"value":	"baz"
+20: 	}]
+20: generated patch: OK
+20: Testing "A.3.  Removing an Object Member"
+20: OK
+20: [{
+20: 		"op":	"remove",
+20: 		"path":	"/baz"
+20: 	}]
+20: generated patch: OK
+20: Testing "A.4.  Removing an Array Element"
+20: OK
+20: [{
+20: 		"op":	"replace",
+20: 		"path":	"/foo/1",
+20: 		"value":	"baz"
+20: 	}, {
+20: 		"op":	"remove",
+20: 		"path":	"/foo/2"
+20: 	}]
+20: generated patch: OK
+20: Testing "A.5.  Replacing a Value"
+20: OK
+20: [{
+20: 		"op":	"replace",
+20: 		"path":	"/baz",
+20: 		"value":	"boo"
+20: 	}]
+20: generated patch: OK
+20: Testing "A.6.  Moving a Value"
+20: OK
+20: [{
+20: 		"op":	"remove",
+20: 		"path":	"/foo/waldo"
+20: 	}, {
+20: 		"op":	"add",
+20: 		"path":	"/qux/thud",
+20: 		"value":	"fred"
+20: 	}]
+20: generated patch: OK
+20: Testing "A.7.  Moving an Array Element"
+20: OK
+20: [{
+20: 		"op":	"replace",
+20: 		"path":	"/foo/1",
+20: 		"value":	"cows"
+20: 	}, {
+20: 		"op":	"replace",
+20: 		"path":	"/foo/2",
+20: 		"value":	"eat"
+20: 	}, {
+20: 		"op":	"replace",
+20: 		"path":	"/foo/3",
+20: 		"value":	"grass"
+20: 	}]
+20: generated patch: OK
+20: Testing "A.8.  Testing a Value: Success"
+20: OK
+20: []
+20: generated patch: OK
+20: Testing "A.9.  Testing a Value: Error"
+20: OK
+20: Testing "A.10.  Adding a nested Member Object"
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/child",
+20: 		"value":	{
+20: 			"grandchild":	{
+20: 			}
+20: 		}
+20: 	}]
+20: generated patch: OK
+20: Testing "A.11.  Ignoring Unrecognized Elements"
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/baz",
+20: 		"value":	"qux"
+20: 	}]
+20: generated patch: OK
+20: Testing "A.12.  Adding to a Non-existent Target"
+20: OK
+20: Testing "A.13 Invalid JSON Patch Document"
+20: SKIPPED
+20: SKIPPED
+20: Testing "A.14. ~ Escape Ordering"
+20: OK
+20: []
+20: generated patch: OK
+20: Testing "A.15. Comparing Strings and Numbers"
+20: OK
+20: Testing "A.16. Adding an Array Value"
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/foo/-",
+20: 		"value":	["abc", "def"]
+20: 	}]
+20: generated patch: OK
+20: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/json_patch_tests.c:239:cjson_utils_should_pass_json_patch_test_spec_tests:PASS
+20: Testing "1"
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/baz",
+20: 		"value":	"qux"
+20: 	}]
+20: generated patch: OK
+20: Testing "2"
+20: OK
+20: [{
+20: 		"op":	"replace",
+20: 		"path":	"/foo/1",
+20: 		"value":	"qux"
+20: 	}, {
+20: 		"op":	"add",
+20: 		"path":	"/foo/-",
+20: 		"value":	"baz"
+20: 	}]
+20: generated patch: OK
+20: Testing "3"
+20: OK
+20: [{
+20: 		"op":	"remove",
+20: 		"path":	"/baz"
+20: 	}]
+20: generated patch: OK
+20: Testing "4"
+20: OK
+20: [{
+20: 		"op":	"replace",
+20: 		"path":	"/foo/1",
+20: 		"value":	"baz"
+20: 	}, {
+20: 		"op":	"remove",
+20: 		"path":	"/foo/2"
+20: 	}]
+20: generated patch: OK
+20: Testing "5"
+20: OK
+20: [{
+20: 		"op":	"replace",
+20: 		"path":	"/baz",
+20: 		"value":	"boo"
+20: 	}]
+20: generated patch: OK
+20: Testing "6"
+20: OK
+20: [{
+20: 		"op":	"remove",
+20: 		"path":	"/foo/waldo"
+20: 	}, {
+20: 		"op":	"add",
+20: 		"path":	"/qux/thud",
+20: 		"value":	"fred"
+20: 	}]
+20: generated patch: OK
+20: Testing "7"
+20: OK
+20: [{
+20: 		"op":	"replace",
+20: 		"path":	"/foo/1",
+20: 		"value":	"cows"
+20: 	}, {
+20: 		"op":	"replace",
+20: 		"path":	"/foo/2",
+20: 		"value":	"eat"
+20: 	}, {
+20: 		"op":	"replace",
+20: 		"path":	"/foo/3",
+20: 		"value":	"grass"
+20: 	}]
+20: generated patch: OK
+20: Testing "8"
+20: OK
+20: Testing "9"
+20: OK
+20: Testing "10"
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/child",
+20: 		"value":	{
+20: 			"grandchild":	{
+20: 			}
+20: 		}
+20: 	}]
+20: generated patch: OK
+20: Testing "11"
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/baz",
+20: 		"value":	"qux"
+20: 	}]
+20: generated patch: OK
+20: Testing "12"
+20: OK
+20: Testing "13"
+20: OK
+20: Testing "14"
+20: OK
+20: [{
+20: 		"op":	"add",
+20: 		"path":	"/foo/-",
+20: 		"value":	["abc", "def"]
+20: 	}]
+20: generated patch: OK
+20: Testing "15"
+20: OK
+20: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/json_patch_tests.c:240:cjson_utils_should_pass_json_patch_test_cjson_utils_tests:PASS
+20: 
+20: -----------------------
+20: 3 Tests 0 Failures 0 Ignored 
+20: OK
+20: ==21881== 
+20: ==21881== HEAP SUMMARY:
+20: ==21881==     in use at exit: 0 bytes in 0 blocks
+20: ==21881==   total heap usage: 7,070 allocs, 7,070 frees, 283,445 bytes allocated
+20: ==21881== 
+20: ==21881== All heap blocks were freed -- no leaks are possible
+20: ==21881== 
+20: ==21881== For lists of detected and suppressed errors, rerun with: -s
+20: ==21881== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+20/22 Test #20: json_patch_tests .................   Passed    0.61 sec
+test 21
+      Start 21: old_utils_tests
+
+21: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/old_utils_tests"
+21: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
+21: Test timeout computed to be: 10000000
+21: ==21882== Memcheck, a memory error detector
+21: ==21882== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+21: ==21882== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+21: ==21882== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/old_utils_tests
+21: ==21882== 
+21: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/old_utils_tests.c:251:json_pointer_tests:PASS
+21: JSON Pointer construct
+21: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/old_utils_tests.c:252:misc_tests:PASS
+21: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/old_utils_tests.c:253:sort_tests:PASS
+21: JSON Merge Patch tests
+21: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/old_utils_tests.c:254:merge_tests:PASS
+21: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/old_utils_tests.c:255:merge_patch_should_not_read_freed_memory_when_patch_is_subtree:PASS
+21: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/old_utils_tests.c:256:generate_merge_tests:PASS
+21: 
+21: -----------------------
+21: 6 Tests 0 Failures 0 Ignored 
+21: OK
+21: ==21882== 
+21: ==21882== HEAP SUMMARY:
+21: ==21882==     in use at exit: 0 bytes in 0 blocks
+21: ==21882==   total heap usage: 645 allocs, 645 frees, 34,801 bytes allocated
+21: ==21882== 
+21: ==21882== All heap blocks were freed -- no leaks are possible
+21: ==21882== 
+21: ==21882== For lists of detected and suppressed errors, rerun with: -s
+21: ==21882== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+21/22 Test #21: old_utils_tests ..................   Passed    0.55 sec
+test 22
+      Start 22: misc_utils_tests
+
+22: Test command: /usr/bin/valgrind "--trace-children=yes" "--leak-check=full" "--error-exitcode=1" "--suppressions=/home/milica/vs-seminarski/cjson-analiza/cJSON/tests/../valgrind.supp" "/home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/misc_utils_tests"
+22: Working Directory: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests
+22: Test timeout computed to be: 10000000
+22: ==21883== Memcheck, a memory error detector
+22: ==21883== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+22: ==21883== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+22: ==21883== Command: /home/milica/vs-seminarski/cjson-analiza/build-valgrind/tests/misc_utils_tests
+22: ==21883== 
+22: /home/milica/vs-seminarski/cjson-analiza/cJSON/tests/misc_utils_tests.c:77:cjson_utils_functions_shouldnt_crash_with_null_pointers:PASS
+22: 
+22: -----------------------
+22: 1 Tests 0 Failures 0 Ignored 
+22: OK
+22: ==21883== 
+22: ==21883== HEAP SUMMARY:
+22: ==21883==     in use at exit: 0 bytes in 0 blocks
+22: ==21883==   total heap usage: 14 allocs, 14 frees, 4,512 bytes allocated
+22: ==21883== 
+22: ==21883== All heap blocks were freed -- no leaks are possible
+22: ==21883== 
+22: ==21883== For lists of detected and suppressed errors, rerun with: -s
+22: ==21883== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+22/22 Test #22: misc_utils_tests .................   Passed    0.51 sec
+
+100% tests passed, 0 tests failed out of 22
+
+Total Test time (real) =  11.68 sec
