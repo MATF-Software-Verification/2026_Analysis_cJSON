@@ -1,0 +1,1 @@
+genhtml build-tests-coverage/zajedno.info --branch-coverage --output-directory 01-unit-tests/coverage-ukupno

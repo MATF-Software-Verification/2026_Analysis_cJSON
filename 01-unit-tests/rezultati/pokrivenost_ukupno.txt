@@ -1,0 +1,4 @@
+Summary coverage rate:
+  lines......: 91.0% (1855 of 2038 lines)
+  functions..: 100.0% (151 of 151 functions)
+  branches...: 81.5% (1138 of 1396 branches)
