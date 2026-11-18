@@ -1,5 +1,5 @@
 Running main() from ./googletest/src/gtest_main.cc
-[==========] Running 17 tests from 4 test suites.
+[==========] Running 23 tests from 5 test suites.
 [----------] Global test environment set-up.
 [----------] 1 test from Smoke
 [ RUN      ] Smoke.ParsiraJednostavanObjekat
@@ -72,7 +72,7 @@ Dobijeno: {"a~/":1}
 /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch.cpp:44: Failure
 Expected equality of these values:
   patch
-    Which is: 0x599fdc02c850
+    Which is: 0x5ae9d9da0410
   nullptr
     Which is: (nullptr)
 Patch: {"A":1,"a":null}
@@ -106,10 +106,55 @@ Dobijeno: {}
 [  FAILED  ] GenerateMergePatch.MaloIVelikoSlovoNeBriseKljuc (0 ms)
 [----------] 5 tests from GenerateMergePatch (0 ms total)
 
+[----------] 6 tests from MallocOtkaz
+[ RUN      ] MallocOtkaz.Parse
+[       OK ] MallocOtkaz.Parse (10 ms)
+[ RUN      ] MallocOtkaz.Print
+[       OK ] MallocOtkaz.Print (1 ms)
+[ RUN      ] MallocOtkaz.FindPointerFromObjectTo
+/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:109: Failure
+Value of: padovi.empty()
+  Actual: false
+Expected: true
+Program pada kad otkaze alokacija: #1 #2 (od ukupno 3)
+
+[  FAILED  ] MallocOtkaz.FindPointerFromObjectTo (2333 ms)
+[ RUN      ] MallocOtkaz.GeneratePatches
+/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:109: Failure
+Value of: padovi.empty()
+  Actual: false
+Expected: true
+Program pada kad otkaze alokacija: #5 #13 #20 #21 (od ukupno 31)
+
+/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:111: Failure
+Value of: curenja.empty()
+  Actual: false
+Expected: true
+Memorija curi kad otkaze alokacija: #4 #8 #12 #16 #19 #25 #28 #30 (od ukupno 31)
+
+[  FAILED  ] MallocOtkaz.GeneratePatches (4682 ms)
+[ RUN      ] MallocOtkaz.ApplyPatches
+/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:111: Failure
+Value of: curenja.empty()
+  Actual: false
+Expected: true
+Memorija curi kad otkaze alokacija: #3 (od ukupno 5)
+
+[  FAILED  ] MallocOtkaz.ApplyPatches (3 ms)
+[ RUN      ] MallocOtkaz.GenerateMergePatch
+/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:111: Failure
+Value of: curenja.empty()
+  Actual: false
+Expected: true
+Memorija curi kad otkaze alokacija: #3 #6 #9 #10 (od ukupno 11)
+
+[  FAILED  ] MallocOtkaz.GenerateMergePatch (8 ms)
+[----------] 6 tests from MallocOtkaz (7040 ms total)
+
 [----------] Global test environment tear-down
-[==========] 17 tests from 4 test suites ran. (0 ms total)
-[  PASSED  ] 9 tests.
-[  FAILED  ] 8 tests, listed below:
+[==========] 23 tests from 5 test suites ran. (7041 ms total)
+[  PASSED  ] 11 tests.
+[  FAILED  ] 12 tests, listed below:
 [  FAILED  ] JsonPointerEscape.AddKljucSaKosomCrtom
 [  FAILED  ] JsonPointerEscape.AddKljucSaTildom
 [  FAILED  ] JsonPointerEscape.RemoveKljucSaKosomCrtom
@@ -118,5 +163,9 @@ Dobijeno: {}
 [  FAILED  ] GenerateMergePatch.NepromenjenKljucNijeUPatchu
 [  FAILED  ] GenerateMergePatch.PrimenaPatchaNeGubiPodatke
 [  FAILED  ] GenerateMergePatch.MaloIVelikoSlovoNeBriseKljuc
+[  FAILED  ] MallocOtkaz.FindPointerFromObjectTo
+[  FAILED  ] MallocOtkaz.GeneratePatches
+[  FAILED  ] MallocOtkaz.ApplyPatches
+[  FAILED  ] MallocOtkaz.GenerateMergePatch
 
- 8 FAILED TESTS
+12 FAILED TESTS
