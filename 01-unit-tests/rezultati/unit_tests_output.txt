@@ -72,7 +72,7 @@ Dobijeno: {"a~/":1}
 /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch.cpp:44: Failure
 Expected equality of these values:
   patch
-    Which is: 0x5ae9d9da0410
+    Which is: 0x5c38224d4410
   nullptr
     Which is: (nullptr)
 Patch: {"A":1,"a":null}
@@ -108,7 +108,7 @@ Dobijeno: {}
 
 [----------] 6 tests from MallocOtkaz
 [ RUN      ] MallocOtkaz.Parse
-[       OK ] MallocOtkaz.Parse (10 ms)
+[       OK ] MallocOtkaz.Parse (9 ms)
 [ RUN      ] MallocOtkaz.Print
 [       OK ] MallocOtkaz.Print (1 ms)
 [ RUN      ] MallocOtkaz.FindPointerFromObjectTo
@@ -118,7 +118,7 @@ Value of: padovi.empty()
 Expected: true
 Program pada kad otkaze alokacija: #1 #2 (od ukupno 3)
 
-[  FAILED  ] MallocOtkaz.FindPointerFromObjectTo (2333 ms)
+[  FAILED  ] MallocOtkaz.FindPointerFromObjectTo (2329 ms)
 [ RUN      ] MallocOtkaz.GeneratePatches
 /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:109: Failure
 Value of: padovi.empty()
@@ -132,7 +132,7 @@ Value of: curenja.empty()
 Expected: true
 Memorija curi kad otkaze alokacija: #4 #8 #12 #16 #19 #25 #28 #30 (od ukupno 31)
 
-[  FAILED  ] MallocOtkaz.GeneratePatches (4682 ms)
+[  FAILED  ] MallocOtkaz.GeneratePatches (4692 ms)
 [ RUN      ] MallocOtkaz.ApplyPatches
 /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:111: Failure
 Value of: curenja.empty()
@@ -148,11 +148,11 @@ Value of: curenja.empty()
 Expected: true
 Memorija curi kad otkaze alokacija: #3 #6 #9 #10 (od ukupno 11)
 
-[  FAILED  ] MallocOtkaz.GenerateMergePatch (8 ms)
-[----------] 6 tests from MallocOtkaz (7040 ms total)
+[  FAILED  ] MallocOtkaz.GenerateMergePatch (7 ms)
+[----------] 6 tests from MallocOtkaz (7044 ms total)
 
 [----------] Global test environment tear-down
-[==========] 23 tests from 5 test suites ran. (7041 ms total)
+[==========] 23 tests from 5 test suites ran. (7045 ms total)
 [  PASSED  ] 11 tests.
 [  FAILED  ] 12 tests, listed below:
 [  FAILED  ] JsonPointerEscape.AddKljucSaKosomCrtom
