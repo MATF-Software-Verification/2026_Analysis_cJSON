@@ -166,3 +166,69 @@ Rezultati: `02-valgrind-memcheck/rezultati/` (`postojeci_testovi.log`, `moji_tes
 
 ### Zaključak
 Pri normalnom radu cJSON nema memorijskih grešaka ni curenja. Problemi postoje samo u modulu cJSON_Utils, pri nedostatku memorije: na pet mesta rezultat alokacije se koristi bez provere (što dovodi do upisa na adresu `NULL` i pada programa), a na više mesta se pri grešci ne oslobađa već zauzeta memorija. Memcheck je nezavisno potvrdio sve nalaze lažnog `malloc`-a i precizno ih locirao u kodu.
+
+## Alat 3: Fuzzing (libFuzzer)
+
+### Cilj
+Cilj je bio da se proveri da li funkcije iz `cJSON_Utils` koje prave i primenjuju izmene (JSON Patch i Merge Patch) rade ispravno i za ulaze koje čovek ne bi smislio. Umesto ručno napisanih primera, ulaze automatski generiše alat, i to milione njih.
+
+cJSON već ima sopstveni fuzzer za parsiranje (`cJSON/fuzzing/`), a projekat je uključen i u OSS-Fuzz, gde se parser fuzzuje neprekidno. Zato ovde fuzzing nije usmeren na `cJSON_Parse`, nego na delove biblioteke koje postojeći fuzzeri ne proveravaju: generisanje i primenu patch-eva.
+
+### Kako libFuzzer radi
+libFuzzer je fuzzer vođen pokrivenošću koda. Kreće od nekoliko početnih primera (seed), menja ih (dodaje, briše i zamenjuje bajtove, spaja dva ulaza) i prati koje delove koda je svaki novi ulaz izvršio. Ulaze koji otvore novi deo koda čuva i dalje ih menja, pa tako postepeno stiže do sve dubljih delova programa.
+
+Program koji fuzzer poziva za svaki ulaz zove se harness. To je funkcija `LLVMFuzzerTestOneInput(data, size)`. Nalaz je svaki pad programa:
+- AddressSanitizer (`-fsanitize=address`) ruši program pri memorijskoj grešci (upis van granica, korišćenje oslobođene memorije i sl.);
+- harness sam poziva `abort()` kada rezultat nije ispravan.
+
+Drugi slučaj se zove fuzzing svojstava (*property-based fuzzing*): ne proverava se samo da program ne pada, nego i da poštuje pravilo koje mora da važi za svaki ulaz.
+
+### Postupak
+Napisana su dva harness-a. Oba proveravaju isto svojstvo, *round-trip*: ako se od dokumenata `from` i `to` napravi patch, primena tog patch-a na `from` mora dati tačno `to`.
+
+| Harness | Funkcije koje se proveravaju | Poređenje rezultata |
+|---|---|---|
+| `fuzz_patch_roundtrip.cpp` | `cJSONUtils_GeneratePatchesCaseSensitive` + `cJSONUtils_ApplyPatchesCaseSensitive` (JSON Patch, RFC 6902) | status 0 i `cJSON_Compare(..., 1)` (razlikuje velika i mala slova) |
+| `fuzz_merge_patch_roundtrip.cpp` | `cJSONUtils_GenerateMergePatch` + `cJSONUtils_MergePatch` (Merge Patch, RFC 7396) | `cJSON_Compare(..., 0)` (ne razlikuje velika i mala slova) |
+
+Ulaz fuzzera deli se na prvom znaku za novi red: prvi red je `from`, drugi `to`. Da fuzzer ne bi prijavljivao lažne nalaze, preskaču se ulazi za koje očekivani rezultat nije jasno definisan:
+- ulazi koji nisu ispravni JSON objekti;
+- objekti sa dupliranim ključevima (u drugom harness-u i ključevi koji se razlikuju samo po veličini slova, npr. `"a"` i `"A"`, jer ih ta verzija funkcija smatra istim ključem);
+- u drugom harness-u, dokument `to` koji sadrži `null`. U Merge Patch-u `null` znači "obriši ključ", pa standard ne može da napravi dokument u kome ključ ima vrednost `null`. To je ograničenje standarda, a ne greška cJSON-a.
+
+Biblioteka je prevedena sa `clang -fsanitize=fuzzer-no-link,address` (brojači pokrivenosti i AddressSanitizer), a harness-i sa `clang++ -fsanitize=fuzzer,address`, čime se dodaje i sam libFuzzer. Kod cJSON-a nije menjan. Početni primeri su u `03-libfuzzer/seed/`: dva para JSON objekata. Fuzzer je pokretan sa `-seed=1`, da bi rezultati bili ponovljivi, a svaki nalaz je zatim minimizovan (`-minimize_crash=1`) na najkraći ulaz koji i dalje izaziva grešku.
+
+### Rezultati
+Oba harness-a su vrlo brzo pronašla ulaz koji krši round-trip svojstvo:
+
+| Harness | Pronađeno posle | Ulaz koji je fuzzer našao | Minimalan ulaz |
+|---|---|---|---|
+| JSON Patch | ~14.000 ulaza, manje od 1 s | `{"ime&&&/&&66666666":"x"}` / `{"imeXX~":"z"}` | `{"/":{}}` / `{}` (11 bajtova) |
+| Merge Patch | ~150.000 ulaza, oko 1 s | `{"a":2,"b":[1,2]}` / `{"A":"6c,"}t)}` | `{"a":""}` / `{"A":""}` (17 bajtova) |
+
+U drugom nalazu, smeće posle `"6c,"}` u drugom redu ne smeta: `cJSON_Parse` čita prvi ispravan JSON i zanemaruje ostatak teksta.
+
+Minimalni ulazi jasno pokazuju uzrok:
+- **JSON Patch:** ključ `"/"` mora u putanji biti zapisan kao `~1`. cJSON ga pri generisanju ispravno zapiše, ali ga pri primeni pogrešno dekodira, pa ne pronađe ključ koji treba da obriše. To je greška u `decode_pointer_inplace` (CVE-2026-29036), opisana kao Nalaz 1 kod alata 1.
+- **Merge Patch:** za `{"a":""}` → `{"A":""}` verzija koja ne razlikuje velika i mala slova ne bi trebalo da vidi nikakvu izmenu, ali napravi patch posle čije primene ključ nestane. To je greška u `generate_merge_patch` (cJSON issue #1007), opisana kao Nalaz 2 kod alata 1.
+
+Svi nalazi su pad izazvan pozivom `abort()` iz harness-a, odnosno pogrešan rezultat. AddressSanitizer tokom fuzzing-a nije prijavio nijednu memorijsku grešku: u normalnom radu (bez otkaza alokacije) ove funkcije ne pristupaju memoriji van granica.
+
+Rezultati se nalaze u `03-libfuzzer/rezultati/`:
+- logovi fuzzera i minimizacije (`*.log`);
+- originalni nalazi (`patch-crash-*`, `merge-crash-*`);
+- minimalni ulazi (`patch-minimalan.txt`, `merge-minimalan.txt`).
+
+### Poređenje sa jediničnim testovima
+U alatu 1 obe greške su pronađene ručno pisanim testovima, uz prethodno čitanje koda i standarda. Fuzzer nije dobio nikakav nagoveštaj gde je greška: znao je samo pravilo koje mora da važi, a ipak je za oko sekundu samostalno pronašao **iste dve greške**. Time su nalazi iz alata 1 nezavisno potvrđeni.
+
+Alati se dopunjuju. Jedinični testovi proveravaju konkretne, smislene slučajeve i ostaju kao trajna provera. Fuzzer pretražuje ogroman prostor ulaza i nalazi slučajeve na koje čovek ne bi pomislio.
+
+### Reprodukcija
+```bash
+./03-libfuzzer/run_fuzz.sh
+```
+Skripta prevodi biblioteku i oba harness-a, pokreće svaki fuzzer sa svežom kopijom početnih primera i `-seed=1`, minimizuje nalaze i ispisuje minimalne ulaze. Rezultati se upisuju u `03-libfuzzer/rezultati/`. Potreban je Clang (korišćena verzija 18.1.3); skripta traje oko jedan minut.
+
+### Zaključak
+libFuzzer je za oko sekundu pronašao dve logičke greške u `cJSON_Utils`: jednu u JSON Patch-u (ključevi sa `/` i `~`) i jednu u Merge Patch-u (ključevi koji se razlikuju samo po veličini slova). To su iste greške koje su pronađene jediničnim testovima. AddressSanitizer nije prijavio memorijske greške u normalnom radu. Ovaj alat pokazuje da fuzzing nije koristan samo za pronalaženje padova: uz dobro izabrano svojstvo (round-trip) otkriva i greške u kojima program ne pada, nego tiho daje pogrešan rezultat.
