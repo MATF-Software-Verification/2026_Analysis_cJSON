@@ -1,0 +1,76 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (1796 inline 8-bit counters): 1796 [0x60ddabff3230, 0x60ddabff3934), 
+INFO: Loaded 1 PC tables (1796 PCs): 1796 [0x60ddabff3938,0x60ddabffa978), 
+INFO:        4 files found in build-fuzz/korpus-merge
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: seed corpus: files: 4 min: 34b max: 40b total: 148b rss: 32Mb
+#5	INITED cov: 216 ft: 300 corp: 2/74b exec/s: 0 rss: 33Mb
+#6	NEW    cov: 217 ft: 302 corp: 3/114b lim: 40 exec/s: 0 rss: 33Mb L: 40/40 MS: 1 ChangeASCIIInt-
+#8	NEW    cov: 239 ft: 358 corp: 4/135b lim: 40 exec/s: 0 rss: 33Mb L: 21/40 MS: 2 ChangeBinInt-CrossOver-
+#9	NEW    cov: 240 ft: 386 corp: 5/175b lim: 40 exec/s: 0 rss: 33Mb L: 40/40 MS: 1 CrossOver-
+#10	NEW    cov: 247 ft: 402 corp: 6/215b lim: 40 exec/s: 0 rss: 33Mb L: 40/40 MS: 1 ChangeASCIIInt-
+#11	NEW    cov: 250 ft: 417 corp: 7/236b lim: 40 exec/s: 0 rss: 33Mb L: 21/40 MS: 1 ChangeBinInt-
+#12	NEW    cov: 250 ft: 418 corp: 8/267b lim: 40 exec/s: 0 rss: 34Mb L: 31/40 MS: 1 CrossOver-
+#14	NEW    cov: 251 ft: 419 corp: 9/287b lim: 40 exec/s: 0 rss: 34Mb L: 20/40 MS: 2 ChangeBinInt-EraseBytes-
+#15	NEW    cov: 256 ft: 431 corp: 10/321b lim: 40 exec/s: 0 rss: 34Mb L: 34/40 MS: 1 ShuffleBytes-
+#16	NEW    cov: 257 ft: 432 corp: 11/361b lim: 40 exec/s: 0 rss: 34Mb L: 40/40 MS: 1 ChangeASCIIInt-
+#17	NEW    cov: 257 ft: 435 corp: 12/392b lim: 40 exec/s: 0 rss: 34Mb L: 31/40 MS: 1 ChangeBinInt-
+#22	NEW    cov: 260 ft: 438 corp: 13/404b lim: 40 exec/s: 0 rss: 34Mb L: 12/40 MS: 5 InsertRepeatedBytes-CopyPart-ChangeASCIIInt-ChangeBinInt-CrossOver-
+#23	REDUCE cov: 260 ft: 438 corp: 13/396b lim: 40 exec/s: 0 rss: 34Mb L: 32/40 MS: 1 EraseBytes-
+#25	NEW    cov: 260 ft: 441 corp: 14/435b lim: 40 exec/s: 0 rss: 34Mb L: 39/40 MS: 2 CopyPart-InsertRepeatedBytes-
+#26	NEW    cov: 260 ft: 445 corp: 15/468b lim: 40 exec/s: 0 rss: 34Mb L: 33/40 MS: 1 EraseBytes-
+#32	NEW    cov: 261 ft: 446 corp: 16/490b lim: 40 exec/s: 0 rss: 34Mb L: 22/40 MS: 1 EraseBytes-
+#35	NEW    cov: 264 ft: 450 corp: 17/529b lim: 40 exec/s: 0 rss: 34Mb L: 39/40 MS: 3 CrossOver-ChangeBinInt-ChangeBinInt-
+#37	NEW    cov: 264 ft: 457 corp: 18/560b lim: 40 exec/s: 0 rss: 34Mb L: 31/40 MS: 2 ChangeBinInt-EraseBytes-
+#51	NEW    cov: 264 ft: 458 corp: 19/600b lim: 40 exec/s: 0 rss: 34Mb L: 40/40 MS: 4 ChangeBinInt-CMP-CopyPart-CrossOver- DE: "\002\000\000\000\000\000\000\000"-
+#52	NEW    cov: 264 ft: 460 corp: 20/634b lim: 40 exec/s: 0 rss: 34Mb L: 34/40 MS: 1 ChangeBinInt-
+#58	NEW    cov: 264 ft: 461 corp: 21/668b lim: 40 exec/s: 0 rss: 34Mb L: 34/40 MS: 1 ShuffleBytes-
+#64	NEW    cov: 264 ft: 462 corp: 22/702b lim: 40 exec/s: 0 rss: 34Mb L: 34/40 MS: 1 ChangeByte-
+#65	NEW    cov: 264 ft: 466 corp: 23/737b lim: 40 exec/s: 0 rss: 34Mb L: 35/40 MS: 1 EraseBytes-
+#74	NEW    cov: 264 ft: 473 corp: 24/772b lim: 40 exec/s: 0 rss: 34Mb L: 35/40 MS: 4 ChangeByte-InsertRepeatedBytes-ChangeASCIIInt-CMP- DE: "\030\000\000\000\000\000\000\000"-
+#75	REDUCE cov: 264 ft: 473 corp: 24/767b lim: 40 exec/s: 0 rss: 34Mb L: 26/40 MS: 1 EraseBytes-
+#86	NEW    cov: 264 ft: 474 corp: 25/789b lim: 40 exec/s: 0 rss: 34Mb L: 22/40 MS: 1 ChangeByte-
+#87	NEW    cov: 267 ft: 489 corp: 26/824b lim: 40 exec/s: 0 rss: 34Mb L: 35/40 MS: 1 ChangeBit-
+#89	NEW    cov: 267 ft: 490 corp: 27/860b lim: 40 exec/s: 0 rss: 34Mb L: 36/40 MS: 2 ShuffleBytes-InsertByte-
+#99	NEW    cov: 268 ft: 494 corp: 28/882b lim: 40 exec/s: 0 rss: 34Mb L: 22/40 MS: 5 CrossOver-ChangeBit-ShuffleBytes-PersAutoDict-CMP- DE: "\030\000\000\000\000\000\000\000"-"\017\000\000\000\000\000\000\000"-
+#105	NEW    cov: 268 ft: 496 corp: 29/921b lim: 40 exec/s: 0 rss: 34Mb L: 39/40 MS: 1 PersAutoDict- DE: "\030\000\000\000\000\000\000\000"-
+#120	NEW    cov: 269 ft: 499 corp: 30/953b lim: 40 exec/s: 0 rss: 34Mb L: 32/40 MS: 5 ChangeByte-CrossOver-ChangeBit-EraseBytes-CrossOver-
+#122	REDUCE cov: 269 ft: 499 corp: 30/946b lim: 40 exec/s: 0 rss: 34Mb L: 33/40 MS: 2 ChangeByte-EraseBytes-
+#140	REDUCE cov: 270 ft: 502 corp: 31/986b lim: 40 exec/s: 0 rss: 35Mb L: 40/40 MS: 3 PersAutoDict-ChangeByte-ChangeBit- DE: "\017\000\000\000\000\000\000\000"-
+#148	NEW    cov: 270 ft: 503 corp: 32/1026b lim: 40 exec/s: 0 rss: 35Mb L: 40/40 MS: 3 ShuffleBytes-ChangeASCIIInt-PersAutoDict- DE: "\002\000\000\000\000\000\000\000"-
+#161	NEW    cov: 270 ft: 506 corp: 33/1065b lim: 40 exec/s: 0 rss: 35Mb L: 39/40 MS: 3 InsertByte-InsertRepeatedBytes-ChangeBinInt-
+#169	REDUCE cov: 270 ft: 506 corp: 33/1062b lim: 40 exec/s: 0 rss: 35Mb L: 36/40 MS: 3 ChangeByte-ChangeBit-EraseBytes-
+#185	NEW    cov: 270 ft: 509 corp: 34/1085b lim: 40 exec/s: 0 rss: 35Mb L: 23/40 MS: 1 EraseBytes-
+#191	REDUCE cov: 270 ft: 509 corp: 34/1072b lim: 40 exec/s: 0 rss: 35Mb L: 27/40 MS: 1 EraseBytes-
+#234	REDUCE cov: 270 ft: 509 corp: 34/1071b lim: 40 exec/s: 0 rss: 35Mb L: 21/40 MS: 3 InsertRepeatedBytes-PersAutoDict-EraseBytes- DE: "\002\000\000\000\000\000\000\000"-
+#250	REDUCE cov: 270 ft: 509 corp: 34/1070b lim: 40 exec/s: 0 rss: 35Mb L: 38/40 MS: 1 EraseBytes-
+==16771== ERROR: libFuzzer: deadly signal
+    #0 0x60ddabf5db15 in __sanitizer_print_stack_trace (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_merge_patch_roundtrip+0x116b15) (BuildId: 81e5738b464b3ae4ca1e6b37e335ccd3960e50a7)
+    #1 0x60ddabeb762c in fuzzer::PrintStackTrace() (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_merge_patch_roundtrip+0x7062c) (BuildId: 81e5738b464b3ae4ca1e6b37e335ccd3960e50a7)
+    #2 0x60ddabe9d6b7 in fuzzer::Fuzzer::CrashCallback() (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_merge_patch_roundtrip+0x566b7) (BuildId: 81e5738b464b3ae4ca1e6b37e335ccd3960e50a7)
+    #3 0x75b335a4532f  (/lib/x86_64-linux-gnu/libc.so.6+0x4532f) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #4 0x75b335a9ec0b in __pthread_kill_implementation nptl/pthread_kill.c:43:17
+    #5 0x75b335a9ec0b in __pthread_kill_internal nptl/pthread_kill.c:78:10
+    #6 0x75b335a9ec0b in pthread_kill nptl/pthread_kill.c:89:10
+    #7 0x75b335a4527d in raise signal/../sysdeps/posix/raise.c:26:13
+    #8 0x75b335a288fe in abort stdlib/abort.c:79:7
+    #9 0x60ddabf94076 in LLVMFuzzerTestOneInput /home/milica/vs-seminarski/cjson-analiza/03-libfuzzer/fuzz_merge_patch_roundtrip.cpp:67:9
+    #10 0x60ddabe9ec84 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_merge_patch_roundtrip+0x57c84) (BuildId: 81e5738b464b3ae4ca1e6b37e335ccd3960e50a7)
+    #11 0x60ddabe9e379 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_merge_patch_roundtrip+0x57379) (BuildId: 81e5738b464b3ae4ca1e6b37e335ccd3960e50a7)
+    #12 0x60ddabe9fb65 in fuzzer::Fuzzer::MutateAndTestOne() (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_merge_patch_roundtrip+0x58b65) (BuildId: 81e5738b464b3ae4ca1e6b37e335ccd3960e50a7)
+    #13 0x60ddabea06c5 in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_merge_patch_roundtrip+0x596c5) (BuildId: 81e5738b464b3ae4ca1e6b37e335ccd3960e50a7)
+    #14 0x60ddabe8d99f in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_merge_patch_roundtrip+0x4699f) (BuildId: 81e5738b464b3ae4ca1e6b37e335ccd3960e50a7)
+    #15 0x60ddabeb8026 in main (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_merge_patch_roundtrip+0x71026) (BuildId: 81e5738b464b3ae4ca1e6b37e335ccd3960e50a7)
+    #16 0x75b335a2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #17 0x75b335a2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #18 0x60ddabe82984 in _start (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_merge_patch_roundtrip+0x3b984) (BuildId: 81e5738b464b3ae4ca1e6b37e335ccd3960e50a7)
+
+NOTE: libFuzzer has rudimentary signal handlers.
+      Combine libFuzzer with AddressSanitizer or similar for better crash reports.
+SUMMARY: libFuzzer: deadly signal
+MS: 1 ChangeBit-; base unit: 9e784649d7b56e1451e142a79c4ff51f88d12dbe
+0x7b,0x22,0x69,0x6d,0x65,0x22,0x3a,0x22,0x78,0x22,0x7d,0xa,0x7b,0x22,0x49,0x6d,0x65,0x22,0x3a,0x22,0x79,0x22,0x2c,0x22,0x67,0x72,0x61,0x64,0x22,0x3a,0x22,0x7a,0x22,0x7d,
+{\"ime\":\"x\"}\012{\"Ime\":\"y\",\"grad\":\"z\"}
+artifact_prefix='03-libfuzzer/rezultati/merge-'; Test unit written to 03-libfuzzer/rezultati/merge-crash-b1dceb09d77926630de0e3ecbfa6bd48332e7e01
+Base64: eyJpbWUiOiJ4In0KeyJJbWUiOiJ5IiwiZ3JhZCI6InoifQ==
