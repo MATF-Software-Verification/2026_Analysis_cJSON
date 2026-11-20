@@ -1,0 +1,332 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (1787 inline 8-bit counters): 1787 [0x56d0fdda7230, 0x56d0fdda792b), 
+INFO: Loaded 1 PC tables (1787 PCs): 1787 [0x56d0fdda7930,0x56d0fddae8e0), 
+CRASH_MIN: minimizing crash input: '03-libfuzzer/rezultati/patch-crash-4371bb4a726a8bef0fc0837943028e19554ef34c' (40 bytes)
+CRASH_MIN: executing: ./build-fuzz/fuzz_patch_roundtrip -max_total_time=30 -seed=1 03-libfuzzer/rezultati/patch-crash-4371bb4a726a8bef0fc0837943028e19554ef34c 2>&1
+CRASH_MIN: '03-libfuzzer/rezultati/patch-crash-4371bb4a726a8bef0fc0837943028e19554ef34c' (40 bytes) caused a crash. Will try to minimize it further
+CRASH_MIN: executing: ./build-fuzz/fuzz_patch_roundtrip -max_total_time=30 -seed=1 03-libfuzzer/rezultati/patch-crash-4371bb4a726a8bef0fc0837943028e19554ef34c -minimize_crash_internal_step=1 -exact_artifact_path=03-libfuzzer/rezultati/patch-minimalan.txt 2>&1
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (1787 inline 8-bit counters): 1787 [0x63be08683230, 0x63be0868392b), 
+INFO: Loaded 1 PC tables (1787 PCs): 1787 [0x63be08683930,0x63be0868a8e0), 
+INFO: Starting MinimizeCrashInputInternalStep: 40
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 40 bytes
+==17480== ERROR: libFuzzer: deadly signal
+    #0 0x63be085edb15 in __sanitizer_print_stack_trace (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x116b15) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #1 0x63be0854762c in fuzzer::PrintStackTrace() (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x7062c) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #2 0x63be0852d6b7 in fuzzer::Fuzzer::CrashCallback() (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x566b7) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #3 0x76444d24532f  (/lib/x86_64-linux-gnu/libc.so.6+0x4532f) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #4 0x76444d29ec0b in __pthread_kill_implementation nptl/pthread_kill.c:43:17
+    #5 0x76444d29ec0b in __pthread_kill_internal nptl/pthread_kill.c:78:10
+    #6 0x76444d29ec0b in pthread_kill nptl/pthread_kill.c:89:10
+    #7 0x76444d24527d in raise signal/../sysdeps/posix/raise.c:26:13
+    #8 0x76444d2288fe in abort stdlib/abort.c:79:7
+    #9 0x63be0862406c in LLVMFuzzerTestOneInput /home/milica/vs-seminarski/cjson-analiza/03-libfuzzer/fuzz_patch_roundtrip.cpp:57:9
+    #10 0x63be0852ec84 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x57c84) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #11 0x63be085308de in fuzzer::Fuzzer::MinimizeCrashLoop(std::vector<unsigned char, std::allocator<unsigned char>> const&) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x598de) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #12 0x63be08519b3e in fuzzer::MinimizeCrashInputInternalStep(fuzzer::Fuzzer*, fuzzer::InputCorpus*) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x42b3e) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #13 0x63be0851d7da in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x467da) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #14 0x63be08548026 in main (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x71026) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #15 0x76444d22a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #16 0x76444d22a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #17 0x63be08512984 in _start (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x3b984) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+
+NOTE: libFuzzer has rudimentary signal handlers.
+      Combine libFuzzer with AddressSanitizer or similar for better crash reports.
+SUMMARY: libFuzzer: deadly signal
+MS: 1 EraseBytes-; base unit: 0000000000000000000000000000000000000000
+0x7b,0x22,0x69,0x6d,0x65,0x26,0x26,0x26,0x2f,0x26,0x26,0x36,0x36,0x22,0x3a,0x22,0x78,0x22,0x7d,0xa,0x7b,0x22,0x69,0x6d,0x65,0x58,0x58,0x7e,0x22,0x3a,0x22,0x7a,0x22,0x7d,
+{\"ime&&&/&&66\":\"x\"}\012{\"imeXX~\":\"z\"}
+artifact_prefix='./'; Test unit written to 03-libfuzzer/rezultati/patch-minimalan.txt
+Base64: eyJpbWUmJiYvJiY2NiI6IngifQp7ImltZVhYfiI6InoifQ==
+*********************************
+CRASH_MIN: minimizing crash input: '03-libfuzzer/rezultati/patch-minimalan.txt' (34 bytes)
+CRASH_MIN: executing: ./build-fuzz/fuzz_patch_roundtrip -max_total_time=30 -seed=1 03-libfuzzer/rezultati/patch-minimalan.txt 2>&1
+CRASH_MIN: '03-libfuzzer/rezultati/patch-minimalan.txt' (34 bytes) caused a crash. Will try to minimize it further
+CRASH_MIN: executing: ./build-fuzz/fuzz_patch_roundtrip -max_total_time=30 -seed=1 03-libfuzzer/rezultati/patch-minimalan.txt -minimize_crash_internal_step=1 -exact_artifact_path=03-libfuzzer/rezultati/patch-minimalan.txt 2>&1
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (1787 inline 8-bit counters): 1787 [0x5c636a97c230, 0x5c636a97c92b), 
+INFO: Loaded 1 PC tables (1787 PCs): 1787 [0x5c636a97c930,0x5c636a9838e0), 
+INFO: Starting MinimizeCrashInputInternalStep: 34
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 34 bytes
+==17491== ERROR: libFuzzer: deadly signal
+    #0 0x5c636a8e6b15 in __sanitizer_print_stack_trace (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x116b15) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #1 0x5c636a84062c in fuzzer::PrintStackTrace() (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x7062c) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #2 0x5c636a8266b7 in fuzzer::Fuzzer::CrashCallback() (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x566b7) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #3 0x793e6784532f  (/lib/x86_64-linux-gnu/libc.so.6+0x4532f) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #4 0x793e6789ec0b in __pthread_kill_implementation nptl/pthread_kill.c:43:17
+    #5 0x793e6789ec0b in __pthread_kill_internal nptl/pthread_kill.c:78:10
+    #6 0x793e6789ec0b in pthread_kill nptl/pthread_kill.c:89:10
+    #7 0x793e6784527d in raise signal/../sysdeps/posix/raise.c:26:13
+    #8 0x793e678288fe in abort stdlib/abort.c:79:7
+    #9 0x5c636a91d06c in LLVMFuzzerTestOneInput /home/milica/vs-seminarski/cjson-analiza/03-libfuzzer/fuzz_patch_roundtrip.cpp:57:9
+    #10 0x5c636a827c84 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x57c84) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #11 0x5c636a8298de in fuzzer::Fuzzer::MinimizeCrashLoop(std::vector<unsigned char, std::allocator<unsigned char>> const&) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x598de) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #12 0x5c636a812b3e in fuzzer::MinimizeCrashInputInternalStep(fuzzer::Fuzzer*, fuzzer::InputCorpus*) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x42b3e) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #13 0x5c636a8167da in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x467da) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #14 0x5c636a841026 in main (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x71026) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #15 0x793e6782a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #16 0x793e6782a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #17 0x5c636a80b984 in _start (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x3b984) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+
+NOTE: libFuzzer has rudimentary signal handlers.
+      Combine libFuzzer with AddressSanitizer or similar for better crash reports.
+SUMMARY: libFuzzer: deadly signal
+MS: 1 EraseBytes-; base unit: 0000000000000000000000000000000000000000
+0x7b,0x22,0x69,0x6d,0x2f,0x26,0x26,0x36,0x36,0x22,0x3a,0x22,0x78,0x22,0x7d,0xa,0x7b,0x22,0x69,0x6d,0x65,0x58,0x58,0x7e,0x22,0x3a,0x22,0x7a,0x22,0x7d,
+{\"im/&&66\":\"x\"}\012{\"imeXX~\":\"z\"}
+artifact_prefix='./'; Test unit written to 03-libfuzzer/rezultati/patch-minimalan.txt
+Base64: eyJpbS8mJjY2IjoieCJ9CnsiaW1lWFh+IjoieiJ9
+*********************************
+CRASH_MIN: minimizing crash input: '03-libfuzzer/rezultati/patch-minimalan.txt' (30 bytes)
+CRASH_MIN: executing: ./build-fuzz/fuzz_patch_roundtrip -max_total_time=30 -seed=1 03-libfuzzer/rezultati/patch-minimalan.txt 2>&1
+CRASH_MIN: '03-libfuzzer/rezultati/patch-minimalan.txt' (30 bytes) caused a crash. Will try to minimize it further
+CRASH_MIN: executing: ./build-fuzz/fuzz_patch_roundtrip -max_total_time=30 -seed=1 03-libfuzzer/rezultati/patch-minimalan.txt -minimize_crash_internal_step=1 -exact_artifact_path=03-libfuzzer/rezultati/patch-minimalan.txt 2>&1
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (1787 inline 8-bit counters): 1787 [0x64c0ac80a230, 0x64c0ac80a92b), 
+INFO: Loaded 1 PC tables (1787 PCs): 1787 [0x64c0ac80a930,0x64c0ac8118e0), 
+INFO: Starting MinimizeCrashInputInternalStep: 30
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 30 bytes
+==17535== ERROR: libFuzzer: deadly signal
+    #0 0x64c0ac774b15 in __sanitizer_print_stack_trace (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x116b15) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #1 0x64c0ac6ce62c in fuzzer::PrintStackTrace() (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x7062c) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #2 0x64c0ac6b46b7 in fuzzer::Fuzzer::CrashCallback() (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x566b7) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #3 0x740cb424532f  (/lib/x86_64-linux-gnu/libc.so.6+0x4532f) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #4 0x740cb429ec0b in __pthread_kill_implementation nptl/pthread_kill.c:43:17
+    #5 0x740cb429ec0b in __pthread_kill_internal nptl/pthread_kill.c:78:10
+    #6 0x740cb429ec0b in pthread_kill nptl/pthread_kill.c:89:10
+    #7 0x740cb424527d in raise signal/../sysdeps/posix/raise.c:26:13
+    #8 0x740cb42288fe in abort stdlib/abort.c:79:7
+    #9 0x64c0ac7ab06c in LLVMFuzzerTestOneInput /home/milica/vs-seminarski/cjson-analiza/03-libfuzzer/fuzz_patch_roundtrip.cpp:57:9
+    #10 0x64c0ac6b5c84 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x57c84) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #11 0x64c0ac6b78de in fuzzer::Fuzzer::MinimizeCrashLoop(std::vector<unsigned char, std::allocator<unsigned char>> const&) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x598de) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #12 0x64c0ac6a0b3e in fuzzer::MinimizeCrashInputInternalStep(fuzzer::Fuzzer*, fuzzer::InputCorpus*) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x42b3e) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #13 0x64c0ac6a47da in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x467da) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #14 0x64c0ac6cf026 in main (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x71026) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #15 0x740cb422a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #16 0x740cb422a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #17 0x64c0ac699984 in _start (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x3b984) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+
+NOTE: libFuzzer has rudimentary signal handlers.
+      Combine libFuzzer with AddressSanitizer or similar for better crash reports.
+SUMMARY: libFuzzer: deadly signal
+MS: 1 EraseBytes-; base unit: 0000000000000000000000000000000000000000
+0x7b,0x22,0x69,0x6d,0x2f,0x26,0x26,0x36,0x36,0x22,0x3a,0x22,0x78,0x22,0x7d,0xa,0x7b,0x22,0x7e,0x22,0x3a,0x22,0x7a,0x22,0x7d,
+{\"im/&&66\":\"x\"}\012{\"~\":\"z\"}
+artifact_prefix='./'; Test unit written to 03-libfuzzer/rezultati/patch-minimalan.txt
+Base64: eyJpbS8mJjY2IjoieCJ9CnsifiI6InoifQ==
+*********************************
+CRASH_MIN: minimizing crash input: '03-libfuzzer/rezultati/patch-minimalan.txt' (25 bytes)
+CRASH_MIN: executing: ./build-fuzz/fuzz_patch_roundtrip -max_total_time=30 -seed=1 03-libfuzzer/rezultati/patch-minimalan.txt 2>&1
+CRASH_MIN: '03-libfuzzer/rezultati/patch-minimalan.txt' (25 bytes) caused a crash. Will try to minimize it further
+CRASH_MIN: executing: ./build-fuzz/fuzz_patch_roundtrip -max_total_time=30 -seed=1 03-libfuzzer/rezultati/patch-minimalan.txt -minimize_crash_internal_step=1 -exact_artifact_path=03-libfuzzer/rezultati/patch-minimalan.txt 2>&1
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (1787 inline 8-bit counters): 1787 [0x5af4937ce230, 0x5af4937ce92b), 
+INFO: Loaded 1 PC tables (1787 PCs): 1787 [0x5af4937ce930,0x5af4937d58e0), 
+INFO: Starting MinimizeCrashInputInternalStep: 25
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 25 bytes
+==17550== ERROR: libFuzzer: deadly signal
+    #0 0x5af493738b15 in __sanitizer_print_stack_trace (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x116b15) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #1 0x5af49369262c in fuzzer::PrintStackTrace() (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x7062c) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #2 0x5af4936786b7 in fuzzer::Fuzzer::CrashCallback() (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x566b7) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #3 0x73c46324532f  (/lib/x86_64-linux-gnu/libc.so.6+0x4532f) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #4 0x73c46329ec0b in __pthread_kill_implementation nptl/pthread_kill.c:43:17
+    #5 0x73c46329ec0b in __pthread_kill_internal nptl/pthread_kill.c:78:10
+    #6 0x73c46329ec0b in pthread_kill nptl/pthread_kill.c:89:10
+    #7 0x73c46324527d in raise signal/../sysdeps/posix/raise.c:26:13
+    #8 0x73c4632288fe in abort stdlib/abort.c:79:7
+    #9 0x5af49376f06c in LLVMFuzzerTestOneInput /home/milica/vs-seminarski/cjson-analiza/03-libfuzzer/fuzz_patch_roundtrip.cpp:57:9
+    #10 0x5af493679c84 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x57c84) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #11 0x5af49367b8de in fuzzer::Fuzzer::MinimizeCrashLoop(std::vector<unsigned char, std::allocator<unsigned char>> const&) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x598de) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #12 0x5af493664b3e in fuzzer::MinimizeCrashInputInternalStep(fuzzer::Fuzzer*, fuzzer::InputCorpus*) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x42b3e) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #13 0x5af4936687da in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x467da) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #14 0x5af493693026 in main (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x71026) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #15 0x73c46322a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #16 0x73c46322a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #17 0x5af49365d984 in _start (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x3b984) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+
+NOTE: libFuzzer has rudimentary signal handlers.
+      Combine libFuzzer with AddressSanitizer or similar for better crash reports.
+SUMMARY: libFuzzer: deadly signal
+MS: 1 EraseBytes-; base unit: 0000000000000000000000000000000000000000
+0x7b,0x22,0x69,0x6d,0x2f,0x26,0x26,0x22,0x3a,0x22,0x78,0x22,0x7d,0xa,0x7b,0x22,0x7e,0x22,0x3a,0x22,0x7a,0x22,0x7d,
+{\"im/&&\":\"x\"}\012{\"~\":\"z\"}
+artifact_prefix='./'; Test unit written to 03-libfuzzer/rezultati/patch-minimalan.txt
+Base64: eyJpbS8mJiI6IngifQp7In4iOiJ6In0=
+*********************************
+CRASH_MIN: minimizing crash input: '03-libfuzzer/rezultati/patch-minimalan.txt' (23 bytes)
+CRASH_MIN: executing: ./build-fuzz/fuzz_patch_roundtrip -max_total_time=30 -seed=1 03-libfuzzer/rezultati/patch-minimalan.txt 2>&1
+CRASH_MIN: '03-libfuzzer/rezultati/patch-minimalan.txt' (23 bytes) caused a crash. Will try to minimize it further
+CRASH_MIN: executing: ./build-fuzz/fuzz_patch_roundtrip -max_total_time=30 -seed=1 03-libfuzzer/rezultati/patch-minimalan.txt -minimize_crash_internal_step=1 -exact_artifact_path=03-libfuzzer/rezultati/patch-minimalan.txt 2>&1
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (1787 inline 8-bit counters): 1787 [0x57ed6c12b230, 0x57ed6c12b92b), 
+INFO: Loaded 1 PC tables (1787 PCs): 1787 [0x57ed6c12b930,0x57ed6c1328e0), 
+INFO: Starting MinimizeCrashInputInternalStep: 23
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 23 bytes
+==17569== ERROR: libFuzzer: deadly signal
+    #0 0x57ed6c095b15 in __sanitizer_print_stack_trace (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x116b15) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #1 0x57ed6bfef62c in fuzzer::PrintStackTrace() (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x7062c) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #2 0x57ed6bfd56b7 in fuzzer::Fuzzer::CrashCallback() (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x566b7) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #3 0x79755744532f  (/lib/x86_64-linux-gnu/libc.so.6+0x4532f) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #4 0x79755749ec0b in __pthread_kill_implementation nptl/pthread_kill.c:43:17
+    #5 0x79755749ec0b in __pthread_kill_internal nptl/pthread_kill.c:78:10
+    #6 0x79755749ec0b in pthread_kill nptl/pthread_kill.c:89:10
+    #7 0x79755744527d in raise signal/../sysdeps/posix/raise.c:26:13
+    #8 0x7975574288fe in abort stdlib/abort.c:79:7
+    #9 0x57ed6c0cc06c in LLVMFuzzerTestOneInput /home/milica/vs-seminarski/cjson-analiza/03-libfuzzer/fuzz_patch_roundtrip.cpp:57:9
+    #10 0x57ed6bfd6c84 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x57c84) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #11 0x57ed6bfd88de in fuzzer::Fuzzer::MinimizeCrashLoop(std::vector<unsigned char, std::allocator<unsigned char>> const&) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x598de) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #12 0x57ed6bfc1b3e in fuzzer::MinimizeCrashInputInternalStep(fuzzer::Fuzzer*, fuzzer::InputCorpus*) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x42b3e) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #13 0x57ed6bfc57da in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x467da) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #14 0x57ed6bff0026 in main (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x71026) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #15 0x79755742a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #16 0x79755742a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #17 0x57ed6bfba984 in _start (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x3b984) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+
+NOTE: libFuzzer has rudimentary signal handlers.
+      Combine libFuzzer with AddressSanitizer or similar for better crash reports.
+SUMMARY: libFuzzer: deadly signal
+MS: 1 EraseBytes-; base unit: 0000000000000000000000000000000000000000
+0x7b,0x22,0x69,0x6d,0x2f,0x26,0x26,0x22,0x3a,0x22,0x78,0x22,0x7d,0xa,0x7b,0x7d,
+{\"im/&&\":\"x\"}\012{}
+artifact_prefix='./'; Test unit written to 03-libfuzzer/rezultati/patch-minimalan.txt
+Base64: eyJpbS8mJiI6IngifQp7fQ==
+*********************************
+CRASH_MIN: minimizing crash input: '03-libfuzzer/rezultati/patch-minimalan.txt' (16 bytes)
+CRASH_MIN: executing: ./build-fuzz/fuzz_patch_roundtrip -max_total_time=30 -seed=1 03-libfuzzer/rezultati/patch-minimalan.txt 2>&1
+CRASH_MIN: '03-libfuzzer/rezultati/patch-minimalan.txt' (16 bytes) caused a crash. Will try to minimize it further
+CRASH_MIN: executing: ./build-fuzz/fuzz_patch_roundtrip -max_total_time=30 -seed=1 03-libfuzzer/rezultati/patch-minimalan.txt -minimize_crash_internal_step=1 -exact_artifact_path=03-libfuzzer/rezultati/patch-minimalan.txt 2>&1
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (1787 inline 8-bit counters): 1787 [0x5dfdac1e2230, 0x5dfdac1e292b), 
+INFO: Loaded 1 PC tables (1787 PCs): 1787 [0x5dfdac1e2930,0x5dfdac1e98e0), 
+INFO: Starting MinimizeCrashInputInternalStep: 16
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 16 bytes
+==17590== ERROR: libFuzzer: deadly signal
+    #0 0x5dfdac14cb15 in __sanitizer_print_stack_trace (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x116b15) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #1 0x5dfdac0a662c in fuzzer::PrintStackTrace() (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x7062c) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #2 0x5dfdac08c6b7 in fuzzer::Fuzzer::CrashCallback() (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x566b7) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #3 0x703659c4532f  (/lib/x86_64-linux-gnu/libc.so.6+0x4532f) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #4 0x703659c9ec0b in __pthread_kill_implementation nptl/pthread_kill.c:43:17
+    #5 0x703659c9ec0b in __pthread_kill_internal nptl/pthread_kill.c:78:10
+    #6 0x703659c9ec0b in pthread_kill nptl/pthread_kill.c:89:10
+    #7 0x703659c4527d in raise signal/../sysdeps/posix/raise.c:26:13
+    #8 0x703659c288fe in abort stdlib/abort.c:79:7
+    #9 0x5dfdac18306c in LLVMFuzzerTestOneInput /home/milica/vs-seminarski/cjson-analiza/03-libfuzzer/fuzz_patch_roundtrip.cpp:57:9
+    #10 0x5dfdac08dc84 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x57c84) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #11 0x5dfdac08f8de in fuzzer::Fuzzer::MinimizeCrashLoop(std::vector<unsigned char, std::allocator<unsigned char>> const&) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x598de) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #12 0x5dfdac078b3e in fuzzer::MinimizeCrashInputInternalStep(fuzzer::Fuzzer*, fuzzer::InputCorpus*) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x42b3e) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #13 0x5dfdac07c7da in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x467da) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #14 0x5dfdac0a7026 in main (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x71026) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #15 0x703659c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #16 0x703659c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #17 0x5dfdac071984 in _start (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x3b984) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+
+NOTE: libFuzzer has rudimentary signal handlers.
+      Combine libFuzzer with AddressSanitizer or similar for better crash reports.
+SUMMARY: libFuzzer: deadly signal
+MS: 2 EraseBytes-EraseBytes-; base unit: 0000000000000000000000000000000000000000
+0x7b,0x22,0x69,0x6d,0x2f,0x22,0x3a,0x22,0x78,0x22,0x7d,0xa,0x7b,0x7d,
+{\"im/\":\"x\"}\012{}
+artifact_prefix='./'; Test unit written to 03-libfuzzer/rezultati/patch-minimalan.txt
+Base64: eyJpbS8iOiJ4In0Ke30=
+*********************************
+CRASH_MIN: minimizing crash input: '03-libfuzzer/rezultati/patch-minimalan.txt' (14 bytes)
+CRASH_MIN: executing: ./build-fuzz/fuzz_patch_roundtrip -max_total_time=30 -seed=1 03-libfuzzer/rezultati/patch-minimalan.txt 2>&1
+CRASH_MIN: '03-libfuzzer/rezultati/patch-minimalan.txt' (14 bytes) caused a crash. Will try to minimize it further
+CRASH_MIN: executing: ./build-fuzz/fuzz_patch_roundtrip -max_total_time=30 -seed=1 03-libfuzzer/rezultati/patch-minimalan.txt -minimize_crash_internal_step=1 -exact_artifact_path=03-libfuzzer/rezultati/patch-minimalan.txt 2>&1
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (1787 inline 8-bit counters): 1787 [0x573a157f1230, 0x573a157f192b), 
+INFO: Loaded 1 PC tables (1787 PCs): 1787 [0x573a157f1930,0x573a157f88e0), 
+INFO: Starting MinimizeCrashInputInternalStep: 14
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 14 bytes
+==17615== ERROR: libFuzzer: deadly signal
+    #0 0x573a1575bb15 in __sanitizer_print_stack_trace (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x116b15) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #1 0x573a156b562c in fuzzer::PrintStackTrace() (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x7062c) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #2 0x573a1569b6b7 in fuzzer::Fuzzer::CrashCallback() (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x566b7) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #3 0x75dc8de4532f  (/lib/x86_64-linux-gnu/libc.so.6+0x4532f) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #4 0x75dc8de9ec0b in __pthread_kill_implementation nptl/pthread_kill.c:43:17
+    #5 0x75dc8de9ec0b in __pthread_kill_internal nptl/pthread_kill.c:78:10
+    #6 0x75dc8de9ec0b in pthread_kill nptl/pthread_kill.c:89:10
+    #7 0x75dc8de4527d in raise signal/../sysdeps/posix/raise.c:26:13
+    #8 0x75dc8de288fe in abort stdlib/abort.c:79:7
+    #9 0x573a1579206c in LLVMFuzzerTestOneInput /home/milica/vs-seminarski/cjson-analiza/03-libfuzzer/fuzz_patch_roundtrip.cpp:57:9
+    #10 0x573a1569cc84 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x57c84) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #11 0x573a1569e8de in fuzzer::Fuzzer::MinimizeCrashLoop(std::vector<unsigned char, std::allocator<unsigned char>> const&) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x598de) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #12 0x573a15687b3e in fuzzer::MinimizeCrashInputInternalStep(fuzzer::Fuzzer*, fuzzer::InputCorpus*) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x42b3e) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #13 0x573a1568b7da in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x467da) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #14 0x573a156b6026 in main (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x71026) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #15 0x75dc8de2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #16 0x75dc8de2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #17 0x573a15680984 in _start (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x3b984) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+
+NOTE: libFuzzer has rudimentary signal handlers.
+      Combine libFuzzer with AddressSanitizer or similar for better crash reports.
+SUMMARY: libFuzzer: deadly signal
+MS: 2 EraseBytes-EraseBytes-; base unit: 0000000000000000000000000000000000000000
+0x7b,0x22,0x69,0x6d,0x2f,0x22,0x3a,0x7b,0x7d,0x7d,0xa,0x7b,0x7d,
+{\"im/\":{}}\012{}
+artifact_prefix='./'; Test unit written to 03-libfuzzer/rezultati/patch-minimalan.txt
+Base64: eyJpbS8iOnt9fQp7fQ==
+*********************************
+CRASH_MIN: minimizing crash input: '03-libfuzzer/rezultati/patch-minimalan.txt' (13 bytes)
+CRASH_MIN: executing: ./build-fuzz/fuzz_patch_roundtrip -max_total_time=30 -seed=1 03-libfuzzer/rezultati/patch-minimalan.txt 2>&1
+CRASH_MIN: '03-libfuzzer/rezultati/patch-minimalan.txt' (13 bytes) caused a crash. Will try to minimize it further
+CRASH_MIN: executing: ./build-fuzz/fuzz_patch_roundtrip -max_total_time=30 -seed=1 03-libfuzzer/rezultati/patch-minimalan.txt -minimize_crash_internal_step=1 -exact_artifact_path=03-libfuzzer/rezultati/patch-minimalan.txt 2>&1
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (1787 inline 8-bit counters): 1787 [0x5ab055f6a230, 0x5ab055f6a92b), 
+INFO: Loaded 1 PC tables (1787 PCs): 1787 [0x5ab055f6a930,0x5ab055f718e0), 
+INFO: Starting MinimizeCrashInputInternalStep: 13
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 13 bytes
+==17642== ERROR: libFuzzer: deadly signal
+    #0 0x5ab055ed4b15 in __sanitizer_print_stack_trace (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x116b15) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #1 0x5ab055e2e62c in fuzzer::PrintStackTrace() (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x7062c) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #2 0x5ab055e146b7 in fuzzer::Fuzzer::CrashCallback() (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x566b7) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #3 0x76078ba4532f  (/lib/x86_64-linux-gnu/libc.so.6+0x4532f) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #4 0x76078ba9ec0b in __pthread_kill_implementation nptl/pthread_kill.c:43:17
+    #5 0x76078ba9ec0b in __pthread_kill_internal nptl/pthread_kill.c:78:10
+    #6 0x76078ba9ec0b in pthread_kill nptl/pthread_kill.c:89:10
+    #7 0x76078ba4527d in raise signal/../sysdeps/posix/raise.c:26:13
+    #8 0x76078ba288fe in abort stdlib/abort.c:79:7
+    #9 0x5ab055f0b06c in LLVMFuzzerTestOneInput /home/milica/vs-seminarski/cjson-analiza/03-libfuzzer/fuzz_patch_roundtrip.cpp:57:9
+    #10 0x5ab055e15c84 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x57c84) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #11 0x5ab055e178de in fuzzer::Fuzzer::MinimizeCrashLoop(std::vector<unsigned char, std::allocator<unsigned char>> const&) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x598de) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #12 0x5ab055e00b3e in fuzzer::MinimizeCrashInputInternalStep(fuzzer::Fuzzer*, fuzzer::InputCorpus*) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x42b3e) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #13 0x5ab055e047da in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x467da) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #14 0x5ab055e2f026 in main (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x71026) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+    #15 0x76078ba2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #16 0x76078ba2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #17 0x5ab055df9984 in _start (/home/milica/vs-seminarski/cjson-analiza/build-fuzz/fuzz_patch_roundtrip+0x3b984) (BuildId: 2b3055264a8d46391b3e9e84edf3a1eaa677f242)
+
+NOTE: libFuzzer has rudimentary signal handlers.
+      Combine libFuzzer with AddressSanitizer or similar for better crash reports.
+SUMMARY: libFuzzer: deadly signal
+MS: 1 EraseBytes-; base unit: 0000000000000000000000000000000000000000
+0x7b,0x22,0x2f,0x22,0x3a,0x7b,0x7d,0x7d,0xa,0x7b,0x7d,
+{\"/\":{}}\012{}
+artifact_prefix='./'; Test unit written to 03-libfuzzer/rezultati/patch-minimalan.txt
+Base64: eyIvIjp7fX0Ke30=
+*********************************
+CRASH_MIN: minimizing crash input: '03-libfuzzer/rezultati/patch-minimalan.txt' (11 bytes)
+CRASH_MIN: executing: ./build-fuzz/fuzz_patch_roundtrip -max_total_time=30 -seed=1 03-libfuzzer/rezultati/patch-minimalan.txt 2>&1
+CRASH_MIN: '03-libfuzzer/rezultati/patch-minimalan.txt' (11 bytes) caused a crash. Will try to minimize it further
+CRASH_MIN: executing: ./build-fuzz/fuzz_patch_roundtrip -max_total_time=30 -seed=1 03-libfuzzer/rezultati/patch-minimalan.txt -minimize_crash_internal_step=1 -exact_artifact_path=03-libfuzzer/rezultati/patch-minimalan.txt 2>&1
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (1787 inline 8-bit counters): 1787 [0x5fbf9640c230, 0x5fbf9640c92b), 
+INFO: Loaded 1 PC tables (1787 PCs): 1787 [0x5fbf9640c930,0x5fbf964138e0), 
+INFO: Starting MinimizeCrashInputInternalStep: 11
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 11 bytes
+#2097152	pulse  exec/s: 699050 rss: 443Mb
+#4194304	pulse  exec/s: 599186 rss: 503Mb
+#8388608	pulse  exec/s: 599186 rss: 503Mb
+#16777216	pulse  exec/s: 578524 rss: 503Mb
+INFO: Done MinimizeCrashInputInternalStep, no crashes found
+CRASH_MIN: failed to minimize beyond 03-libfuzzer/rezultati/patch-minimalan.txt (11 bytes), exiting
