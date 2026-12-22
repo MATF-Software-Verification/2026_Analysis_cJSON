@@ -1,0 +1,163 @@
+# Analiza projekta cJSON — Verifikacija softvera (prvi deo)
+
+**Autor:** Milica Ristić
+**Kurs:** Verifikacija softvera, master studije, Matematički fakultet, Univerzitet u Beogradu
+**Vrsta rada:** samostalni seminarski — analiza projekta otvorenog koda
+
+## Analizirani projekat
+
+| | |
+|---|---|
+| Projekat | [DaveGamble/cJSON](https://github.com/DaveGamble/cJSON) — mala JSON biblioteka napisana u C-u |
+| Grana | `master` |
+| Commit | `6d9f2443ab071f86e5d9b43025a40929ec41c46c` (`v1.7.19-6-g6d9f244`) |
+| Kako je uključen | git submodul u folderu `cJSON/` (kod projekta se ne menja) |
+| Šta se analizira | jezgro `cJSON.c` (parsiranje, ispis, pravljenje JSON-a) i `cJSON_Utils.c` (JSON Pointer — RFC 6901, JSON Patch — RFC 6902, JSON Merge Patch — RFC 7396) |
+
+Ovo je **prvi deo** seminarskog: 3 od 6 alata. Ostali alati se dodaju u drugom delu.
+
+| # | Alat | Folder |
+|---|---|---|
+| 1 | Jedinični testovi (GoogleTest) + pokrivenost koda (lcov) + lažni `malloc` (objekat imitator) | `01-unit-tests/` |
+| 2 | Valgrind memcheck | `02-valgrind-memcheck/` |
+| 3 | libFuzzer (+ AddressSanitizer) | `03-libfuzzer/` |
+
+Detaljan opis postupka i rezultata nalazi se u [`ProjectAnalysisReport.md`](ProjectAnalysisReport.md).
+
+## Preuzimanje
+
+```bash
+git clone --recurse-submodules <adresa-repozitorijuma>
+cd cjson-analiza
+# ako je repo kloniran bez --recurse-submodules:
+git submodule update --init
+```
+
+## Potrebni alati
+
+Testirano na Linuxu (Ubuntu) sa:
+
+- GCC 13.3 i CMake
+- lcov 2.0 (`lcov`, `genhtml`)
+- GoogleTest (paket `libgtest-dev`)
+- Valgrind
+- clang 18 (za libFuzzer; `-fsanitize=fuzzer`)
+
+```bash
+sudo apt install build-essential cmake lcov libgtest-dev valgrind clang
+```
+
+## Struktura repozitorijuma
+
+```
+cjson-analiza/
+├── cJSON/                      submodul (DaveGamble/cJSON @ 6d9f244)
+├── 01-unit-tests/
+│   ├── CMakeLists.txt          prevodi cJSON iz submodula i testove u program unit_tests
+│   ├── test_smoke.cpp
+│   ├── test_generate_merge_patch_cs.cpp
+│   ├── test_generate_merge_patch.cpp
+│   ├── test_json_pointer_escape.cpp
+│   ├── test_malloc_otkaz.cpp   lažni malloc preko cJSON_InitHooks
+│   ├── run_tests.sh
+│   ├── coverage-baseline/      HTML: pokrivenost postojećih testova cJSON-a
+│   ├── coverage-moji-testovi/  HTML: pokrivenost samo mojih testova
+│   ├── coverage-ukupno/        HTML: postojeći + moji testovi
+│   └── rezultati/
+├── 02-valgrind-memcheck/
+│   ├── run_memcheck.sh
+│   └── rezultati/
+├── 03-libfuzzer/
+│   ├── fuzz_patch_roundtrip.cpp
+│   ├── fuzz_merge_patch_roundtrip.cpp
+│   ├── seed/                   početni primeri za fuzzer
+│   ├── run_fuzz.sh
+│   └── rezultati/
+├── ProjectAnalysisReport.md
+└── README.md
+```
+
+Folderi `build*/` se prave pri pokretanju skripti i nisu u repozitorijumu (`.gitignore`).
+
+## Reprodukcija
+
+Svaka skripta se pokreće iz korena repozitorijuma, sama prevodi sve što joj treba i čuva rezultate u folder `rezultati/` svog alata.
+
+### Alat 1 — jedinični testovi i pokrivenost (~30 s)
+
+```bash
+./01-unit-tests/run_tests.sh
+```
+
+Skripta:
+1. prevodi i pokreće moje testove (GoogleTest) i čuva njihov izlaz;
+2. prevodi postojeće testove cJSON-a sa `--coverage` i meri **polaznu pokrivenost**;
+3. ponovo prevodi moje testove sa pokrivenošću (`-DCOVERAGE=ON`), meri **njihovu pokrivenost** i spaja oba merenja (`lcov -a`) u **ukupnu pokrivenost**;
+4. ispisuje rezime sva tri merenja.
+
+Rezultati: `01-unit-tests/rezultati/` (`unit_tests_output.txt`, `unit_tests_report.xml`, `pokrivenost_pre.txt`, `pokrivenost_moji_testovi.txt`, `pokrivenost_ukupno.txt`) i HTML izveštaji u `coverage-*/`, koji se otvaraju u pregledaču (npr. Firefox):
+
+```bash
+firefox 01-unit-tests/coverage-baseline/index.html       # polazna: samo postojeći testovi cJSON-a
+firefox 01-unit-tests/coverage-moji-testovi/index.html   # samo moji testovi
+firefox 01-unit-tests/coverage-ukupno/index.html         # ukupno: postojeći + moji
+```
+
+Pojedinačna grupa testova:
+```bash
+./build-tests/unit_tests --gtest_filter='JsonPointerEscape.*'
+```
+
+### Alat 2 — Valgrind memcheck (~20 s)
+
+```bash
+./02-valgrind-memcheck/run_memcheck.sh
+```
+
+Pokreće pod Valgrind-om: (1) postojeće testove cJSON-a preko njihove opcije `-DENABLE_VALGRIND=On`, (2) moje testove, (3) testove sa lažnim `malloc`-om.
+Rezultati: `02-valgrind-memcheck/rezultati/` (`postojeci_testovi.log`, `moji_testovi.log`, `malloc_otkaz.log`, `sazetak.txt`).
+
+Napomena: tokom trećeg pokretanja Ubuntu može prikazati prozor da je `memcheck-amd64-linux` neočekivano stao — to je namerni pad procesa-deteta izazvan lažnim `malloc`-om; kliknuti *Don't send*.
+
+### Alat 3 — libFuzzer (~1 min)
+
+```bash
+./03-libfuzzer/run_fuzz.sh
+```
+
+Prevodi cJSON sa `-fsanitize=fuzzer-no-link,address`, a oba harness-a sa `-fsanitize=fuzzer,address`, zatim svaki harness pokreće na svežoj kopiji korpusa iz `seed/` sa `-seed=1` (ponovljivo) i nađeni ulaz minimizuje.
+Rezultati: `03-libfuzzer/rezultati/` (logovi pokretanja, nađeni ulazi, minimizovani ulazi `*-minimalan.txt`, logovi minimizacije i sažetak).
+
+| Harness | Svojstvo koje proverava (round-trip) |
+|---|---|
+| `fuzz_patch_roundtrip.cpp` | `ApplyPatchesCaseSensitive(from, GeneratePatchesCaseSensitive(from, to))` mora dati `to` |
+| `fuzz_merge_patch_roundtrip.cpp` | `MergePatch(from, GenerateMergePatch(from, to))` mora dati `to` (poređenje bez razlike velikih i malih slova) |
+
+## Rezultati i zaključci
+
+> **Važno:** deo testova u `01-unit-tests/` **namerno pada**. Svaki takav test opisuje ispravno ponašanje po standardu i pada zato što cJSON na analiziranom commit-u nije ispravan — to je dokaz baga, ne greška u testu.
+
+**Pokrivenost** (linije / grane / funkcije):
+
+| | Linije | Grane | Funkcije |
+|---|---|---|---|
+| Postojeći testovi cJSON-a | 89,2% | 79,2% | 99,3% |
+| Postojeći + moji testovi | 91,0% | 81,5% | 100% |
+
+Moji testovi: 23 testa, 11 prolazi, 12 pada (4 JSON Pointer escape, 4 `GenerateMergePatch`, 4 lažni `malloc`).
+
+**Pronađeni problemi** (svi u `cJSON_Utils.c`; jezgro `cJSON.c` je u svim proverama prošlo bez greške):
+
+1. **JSON Pointer escape (`~1`, `~0`) pri upisu i brisanju.** `decode_pointer_inplace` pogrešno dekodira putanju, pa `add` na `/a~1b` pravi ključ `"a~/"` umesto `"a/b"`, a `remove` ne uspeva. Patch koji cJSON sam generiše, sam pogrešno primeni. Odgovara poznatoj ranjivosti **CVE-2026-29036**, koja na analiziranom commit-u nije ispravljena. Našli su ga jedinični testovi (posle uvida da pokrivenost tog koda iznosi 0) i, nezavisno, libFuzzer (minimalan ulaz `{"/":{}}` → `{}`).
+2. **`GenerateMergePatch` (verzija bez razlike velikih i malih slova) gubi podatke.** Ključeve sortira bez razlike slova, a poredi ih sa `strcmp`, pa npr. `{"a":1}` → `{"A":1}` daje patch `{"A":1,"a":null}`, čija primena briše ključ (rezultat `{}`). Povezano sa cJSON issue #1007. Našli su ga jedinični testovi i, nezavisno, libFuzzer (minimalan ulaz `{"a":""}` → `{"A":""}`).
+3. **Neprovereni rezultati `malloc`-a i curenje memorije pri grešci.** Kada alokacija ne uspe, `FindPointerFromObjectTo` i `GeneratePatches` upisuju preko NULL pokazivača (pad), a `GeneratePatches`, `ApplyPatches` i `GenerateMergePatch` ne oslobađaju već zauzetu memoriju. Lažni `malloc` je pokazao **kada** (koja alokacija po redu), a Valgrind **gde**: 6 neispravnih upisa koji ruše program (`cJSON_Utils.c`: 234, 243, 1122 ×2, 1188, 1248) i 13 slučajeva „definitely lost“ — isti brojevi kao kod lažnog `malloc`-a.
+
+Ostala zapažanja:
+- Postojeći testovi cJSON-a i moji testovi pod Valgrind-om nemaju nijednu memorijsku grešku ni curenje.
+- `cJSON/valgrind.supp` sadrži samo jedno pravilo (dinamički linker na ARMv7) i ne sakriva ništa iz koda cJSON-a.
+- AddressSanitizer tokom fuzzing-a nije prijavio memorijske greške; oba nalaza fuzzera su logičke greške otkrivene proverom svojstva (round-trip).
+- Zaključak: visoka pokrivenost (≈90%) ne znači ispravan kod — oba logička baga nalazila su se u delovima koje postojeći testovi nisu izvršavali ili nisu proveravali.
+
+## Dalji rad
+
+Posle 1. decembra repozitorijum prelazi u zvaničnu organizaciju kursa, gde se dodaju CI i alati drugog dela (ASan + UBSan, cppcheck, perf, clang-tidy, KLEE).

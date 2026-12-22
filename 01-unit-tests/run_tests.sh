@@ -22,7 +22,7 @@ mkdir -p "$REZULTATI"
 echo "=== 1) Moji testovi ==="
 # pripremim build za moje testove
 cmake -S "$TESTOVI" -B build-tests > /dev/null
-# prevede testove i cJSON u program build_tests
+# prevede testove i cJSON u program unit_tests (u folderu build-tests)
 cmake --build build-tests > /dev/null
 # neki testovi namerno padaju pa "|| true" sprecava da skripta stane
 # pokrene testove i ispis sacuva u fajl i nastavi i ako neki testovi padaju
@@ -36,7 +36,7 @@ rm -rf build-coverage
 # pripremi se build za vec postojece testove
 cmake -S cJSON -B build-coverage -DENABLE_CJSON_UTILS=On -DCMAKE_BUILD_TYPE=Debug \
       -DCMAKE_C_FLAGS="--coverage" > /dev/null
-# prevede testove i cJSON u program build-coverage
+# prevede testove i cJSON u folder build-coverage
 cmake --build build-coverage > /dev/null
 # pokrene testove i brojaci se onda pune
 ctest --test-dir build-coverage > /dev/null

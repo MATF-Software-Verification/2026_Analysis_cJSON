@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites tests="23" failures="12" disabled="0" errors="0" time="7.052" timestamp="2026-11-18T14:34:11.737" name="AllTests">
-  <testsuite name="Smoke" tests="1" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-11-18T14:34:11.737">
-    <testcase name="ParsiraJednostavanObjekat" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_smoke.cpp" line="5" status="run" result="completed" time="0." timestamp="2026-11-18T14:34:11.737" classname="Smoke" />
+<testsuites tests="23" failures="12" disabled="0" errors="0" time="7.542" timestamp="2026-11-22T15:19:37.524" name="AllTests">
+  <testsuite name="Smoke" tests="1" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-11-22T15:19:37.524">
+    <testcase name="ParsiraJednostavanObjekat" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_smoke.cpp" line="5" status="run" result="completed" time="0." timestamp="2026-11-22T15:19:37.524" classname="Smoke" />
   </testsuite>
-  <testsuite name="GenerateMergePatchCS" tests="5" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-11-18T14:34:11.737">
-    <testcase name="MenjaIDodajeVrednost" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch_cs.cpp" line="13" status="run" result="completed" time="0." timestamp="2026-11-18T14:34:11.737" classname="GenerateMergePatchCS" />
-    <testcase name="UklonjenKljucDobijaNull" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch_cs.cpp" line="32" status="run" result="completed" time="0." timestamp="2026-11-18T14:34:11.737" classname="GenerateMergePatchCS" />
-    <testcase name="IstiObjektiVracajuNull" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch_cs.cpp" line="49" status="run" result="completed" time="0." timestamp="2026-11-18T14:34:11.737" classname="GenerateMergePatchCS" />
-    <testcase name="RazlikujeVelikaIMalaSlova" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch_cs.cpp" line="62" status="run" result="completed" time="0." timestamp="2026-11-18T14:34:11.737" classname="GenerateMergePatchCS" />
-    <testcase name="PrimenaPatchaDajeCilj" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch_cs.cpp" line="79" status="run" result="completed" time="0." timestamp="2026-11-18T14:34:11.737" classname="GenerateMergePatchCS" />
+  <testsuite name="GenerateMergePatchCS" tests="5" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-11-22T15:19:37.524">
+    <testcase name="MenjaIDodajeVrednost" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch_cs.cpp" line="13" status="run" result="completed" time="0." timestamp="2026-11-22T15:19:37.524" classname="GenerateMergePatchCS" />
+    <testcase name="UklonjenKljucDobijaNull" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch_cs.cpp" line="32" status="run" result="completed" time="0." timestamp="2026-11-22T15:19:37.524" classname="GenerateMergePatchCS" />
+    <testcase name="IstiObjektiVracajuNull" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch_cs.cpp" line="49" status="run" result="completed" time="0." timestamp="2026-11-22T15:19:37.524" classname="GenerateMergePatchCS" />
+    <testcase name="RazlikujeVelikaIMalaSlova" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch_cs.cpp" line="62" status="run" result="completed" time="0." timestamp="2026-11-22T15:19:37.524" classname="GenerateMergePatchCS" />
+    <testcase name="PrimenaPatchaDajeCilj" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch_cs.cpp" line="79" status="run" result="completed" time="0." timestamp="2026-11-22T15:19:37.524" classname="GenerateMergePatchCS" />
   </testsuite>
-  <testsuite name="JsonPointerEscape" tests="6" failures="4" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-11-18T14:34:11.737">
-    <testcase name="AddObicanKljuc" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp" line="30" status="run" result="completed" time="0." timestamp="2026-11-18T14:34:11.737" classname="JsonPointerEscape" />
-    <testcase name="GetPointerSaTilda1" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp" line="43" status="run" result="completed" time="0." timestamp="2026-11-18T14:34:11.737" classname="JsonPointerEscape" />
-    <testcase name="AddKljucSaKosomCrtom" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp" line="54" status="run" result="completed" time="0." timestamp="2026-11-18T14:34:11.737" classname="JsonPointerEscape">
+  <testsuite name="JsonPointerEscape" tests="6" failures="4" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-11-22T15:19:37.524">
+    <testcase name="AddObicanKljuc" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp" line="30" status="run" result="completed" time="0." timestamp="2026-11-22T15:19:37.524" classname="JsonPointerEscape" />
+    <testcase name="GetPointerSaTilda1" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp" line="43" status="run" result="completed" time="0." timestamp="2026-11-22T15:19:37.524" classname="JsonPointerEscape" />
+    <testcase name="AddKljucSaKosomCrtom" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp" line="54" status="run" result="completed" time="0." timestamp="2026-11-22T15:19:37.524" classname="JsonPointerEscape">
       <failure message="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp:59&#x0A;Value of: IstiJson(dok, ocekivano)&#x0A;  Actual: false&#x0A;Expected: true&#x0A;Dobijeno: {&quot;a~/&quot;:1}&#x0A;" type=""><![CDATA[/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp:59
 Value of: IstiJson(dok, ocekivano)
   Actual: false
@@ -21,7 +21,7 @@ Expected: true
 Dobijeno: {"a~/":1}
 ]]></failure>
     </testcase>
-    <testcase name="AddKljucSaTildom" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp" line="68" status="run" result="completed" time="0." timestamp="2026-11-18T14:34:11.737" classname="JsonPointerEscape">
+    <testcase name="AddKljucSaTildom" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp" line="68" status="run" result="completed" time="0." timestamp="2026-11-22T15:19:37.524" classname="JsonPointerEscape">
       <failure message="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp:73&#x0A;Value of: IstiJson(dok, ocekivano)&#x0A;  Actual: false&#x0A;Expected: true&#x0A;Dobijeno: {&quot;a~0&quot;:1}&#x0A;" type=""><![CDATA[/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp:73
 Value of: IstiJson(dok, ocekivano)
   Actual: false
@@ -29,7 +29,7 @@ Expected: true
 Dobijeno: {"a~0":1}
 ]]></failure>
     </testcase>
-    <testcase name="RemoveKljucSaKosomCrtom" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp" line="81" status="run" result="completed" time="0." timestamp="2026-11-18T14:34:11.737" classname="JsonPointerEscape">
+    <testcase name="RemoveKljucSaKosomCrtom" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp" line="81" status="run" result="completed" time="0." timestamp="2026-11-22T15:19:37.524" classname="JsonPointerEscape">
       <failure message="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp:83&#x0A;Expected equality of these values:&#x0A;  PrimeniPatch(dok, &quot;[{\&quot;op\&quot;: \&quot;remove\&quot;, \&quot;path\&quot;: \&quot;/a~1b\&quot;}]&quot;)&#x0A;    Which is: 13&#x0A;  0&#x0A;" type=""><![CDATA[/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp:83
 Expected equality of these values:
   PrimeniPatch(dok, "[{\"op\": \"remove\", \"path\": \"/a~1b\"}]")
@@ -43,7 +43,7 @@ Expected: true
 Dobijeno: {"a/b":1}
 ]]></failure>
     </testcase>
-    <testcase name="GenerisanPatchSePrimenjujeNaCilj" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp" line="95" status="run" result="completed" time="0." timestamp="2026-11-18T14:34:11.737" classname="JsonPointerEscape">
+    <testcase name="GenerisanPatchSePrimenjujeNaCilj" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp" line="95" status="run" result="completed" time="0." timestamp="2026-11-22T15:19:37.524" classname="JsonPointerEscape">
       <failure message="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp:103&#x0A;Value of: IstiJson(from, to)&#x0A;  Actual: false&#x0A;Expected: true&#x0A;Patch: [{&quot;op&quot;:&quot;add&quot;,&quot;path&quot;:&quot;/a~1b&quot;,&quot;value&quot;:1}]&#x0A;Dobijeno: {&quot;a~/&quot;:1}&#x0A;" type=""><![CDATA[/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp:103
 Value of: IstiJson(from, to)
   Actual: false
@@ -53,19 +53,19 @@ Dobijeno: {"a~/":1}
 ]]></failure>
     </testcase>
   </testsuite>
-  <testsuite name="GenerateMergePatch" tests="5" failures="4" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-11-18T14:34:11.737">
-    <testcase name="ObicnaIzmenaRadi" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch.cpp" line="22" status="run" result="completed" time="0." timestamp="2026-11-18T14:34:11.737" classname="GenerateMergePatch" />
-    <testcase name="MaloIVelikoSlovoNijeIzmena" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch.cpp" line="39" status="run" result="completed" time="0." timestamp="2026-11-18T14:34:11.737" classname="GenerateMergePatch">
-      <failure message="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch.cpp:44&#x0A;Expected equality of these values:&#x0A;  patch&#x0A;    Which is: 0x5e542068a7f0&#x0A;  nullptr&#x0A;    Which is: (nullptr)&#x0A;Patch: {&quot;A&quot;:1,&quot;a&quot;:null}&#x0A;" type=""><![CDATA[/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch.cpp:44
+  <testsuite name="GenerateMergePatch" tests="5" failures="4" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-11-22T15:19:37.524">
+    <testcase name="ObicnaIzmenaRadi" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch.cpp" line="22" status="run" result="completed" time="0." timestamp="2026-11-22T15:19:37.524" classname="GenerateMergePatch" />
+    <testcase name="MaloIVelikoSlovoNijeIzmena" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch.cpp" line="39" status="run" result="completed" time="0." timestamp="2026-11-22T15:19:37.524" classname="GenerateMergePatch">
+      <failure message="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch.cpp:44&#x0A;Expected equality of these values:&#x0A;  patch&#x0A;    Which is: 0x57cfa79de7f0&#x0A;  nullptr&#x0A;    Which is: (nullptr)&#x0A;Patch: {&quot;A&quot;:1,&quot;a&quot;:null}&#x0A;" type=""><![CDATA[/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch.cpp:44
 Expected equality of these values:
   patch
-    Which is: 0x5e542068a7f0
+    Which is: 0x57cfa79de7f0
   nullptr
     Which is: (nullptr)
 Patch: {"A":1,"a":null}
 ]]></failure>
     </testcase>
-    <testcase name="NepromenjenKljucNijeUPatchu" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch.cpp" line="52" status="run" result="completed" time="0." timestamp="2026-11-18T14:34:11.737" classname="GenerateMergePatch">
+    <testcase name="NepromenjenKljucNijeUPatchu" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch.cpp" line="52" status="run" result="completed" time="0." timestamp="2026-11-22T15:19:37.524" classname="GenerateMergePatch">
       <failure message="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch.cpp:60&#x0A;Value of: IstiJson(patch, ocekivano)&#x0A;  Actual: false&#x0A;Expected: true&#x0A;Patch: {&quot;B&quot;:1,&quot;C&quot;:1,&quot;a&quot;:null,&quot;C&quot;:null}&#x0A;" type=""><![CDATA[/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch.cpp:60
 Value of: IstiJson(patch, ocekivano)
   Actual: false
@@ -73,7 +73,7 @@ Expected: true
 Patch: {"B":1,"C":1,"a":null,"C":null}
 ]]></failure>
     </testcase>
-    <testcase name="PrimenaPatchaNeGubiPodatke" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch.cpp" line="69" status="run" result="completed" time="0." timestamp="2026-11-18T14:34:11.737" classname="GenerateMergePatch">
+    <testcase name="PrimenaPatchaNeGubiPodatke" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch.cpp" line="69" status="run" result="completed" time="0." timestamp="2026-11-22T15:19:37.524" classname="GenerateMergePatch">
       <failure message="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch.cpp:78&#x0A;Value of: IstiJson(rezultat, to)&#x0A;  Actual: false&#x0A;Expected: true&#x0A;Patch: {&quot;B&quot;:1,&quot;C&quot;:1,&quot;a&quot;:null,&quot;C&quot;:null}&#x0A;Dobijeno: {&quot;B&quot;:1}&#x0A;" type=""><![CDATA[/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch.cpp:78
 Value of: IstiJson(rezultat, to)
   Actual: false
@@ -82,7 +82,7 @@ Patch: {"B":1,"C":1,"a":null,"C":null}
 Dobijeno: {"B":1}
 ]]></failure>
     </testcase>
-    <testcase name="MaloIVelikoSlovoNeBriseKljuc" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch.cpp" line="89" status="run" result="completed" time="0." timestamp="2026-11-18T14:34:11.737" classname="GenerateMergePatch">
+    <testcase name="MaloIVelikoSlovoNeBriseKljuc" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch.cpp" line="89" status="run" result="completed" time="0." timestamp="2026-11-22T15:19:37.524" classname="GenerateMergePatch">
       <failure message="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch.cpp:100&#x0A;Value of: cJSON_Compare(rezultat, to, 0)&#x0A;  Actual: false&#x0A;Expected: true&#x0A;Patch: {&quot;A&quot;:1,&quot;a&quot;:null}&#x0A;Dobijeno: {}&#x0A;" type=""><![CDATA[/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_generate_merge_patch.cpp:100
 Value of: cJSON_Compare(rezultat, to, 0)
   Actual: false
@@ -92,10 +92,10 @@ Dobijeno: {}
 ]]></failure>
     </testcase>
   </testsuite>
-  <testsuite name="MallocOtkaz" tests="6" failures="4" disabled="0" skipped="0" errors="0" time="7.052" timestamp="2026-11-18T14:34:11.737">
-    <testcase name="Parse" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp" line="117" status="run" result="completed" time="0.009" timestamp="2026-11-18T14:34:11.737" classname="MallocOtkaz" />
-    <testcase name="Print" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp" line="128" status="run" result="completed" time="0.001" timestamp="2026-11-18T14:34:11.747" classname="MallocOtkaz" />
-    <testcase name="FindPointerFromObjectTo" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp" line="141" status="run" result="completed" time="2.315" timestamp="2026-11-18T14:34:11.748" classname="MallocOtkaz">
+  <testsuite name="MallocOtkaz" tests="6" failures="4" disabled="0" skipped="0" errors="0" time="7.541" timestamp="2026-11-22T15:19:37.524">
+    <testcase name="Parse" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp" line="117" status="run" result="completed" time="0.009" timestamp="2026-11-22T15:19:37.524" classname="MallocOtkaz" />
+    <testcase name="Print" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp" line="128" status="run" result="completed" time="0.001" timestamp="2026-11-22T15:19:37.534" classname="MallocOtkaz" />
+    <testcase name="FindPointerFromObjectTo" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp" line="141" status="run" result="completed" time="2.493" timestamp="2026-11-22T15:19:37.535" classname="MallocOtkaz">
       <failure message="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:109&#x0A;Value of: padovi.empty()&#x0A;  Actual: false&#x0A;Expected: true&#x0A;Program pada kad otkaze alokacija: #1 #2 (od ukupno 3)&#x0A;" type=""><![CDATA[/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:109
 Value of: padovi.empty()
   Actual: false
@@ -103,7 +103,7 @@ Expected: true
 Program pada kad otkaze alokacija: #1 #2 (od ukupno 3)
 ]]></failure>
     </testcase>
-    <testcase name="GeneratePatches" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp" line="155" status="run" result="completed" time="4.713" timestamp="2026-11-18T14:34:14.064" classname="MallocOtkaz">
+    <testcase name="GeneratePatches" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp" line="155" status="run" result="completed" time="5.025" timestamp="2026-11-22T15:19:40.029" classname="MallocOtkaz">
       <failure message="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:109&#x0A;Value of: padovi.empty()&#x0A;  Actual: false&#x0A;Expected: true&#x0A;Program pada kad otkaze alokacija: #5 #13 #20 #21 (od ukupno 31)&#x0A;" type=""><![CDATA[/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:109
 Value of: padovi.empty()
   Actual: false
@@ -117,7 +117,7 @@ Expected: true
 Memorija curi kad otkaze alokacija: #4 #8 #12 #16 #19 #25 #28 #30 (od ukupno 31)
 ]]></failure>
     </testcase>
-    <testcase name="ApplyPatches" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp" line="170" status="run" result="completed" time="0.003" timestamp="2026-11-18T14:34:18.777" classname="MallocOtkaz">
+    <testcase name="ApplyPatches" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp" line="170" status="run" result="completed" time="0.003" timestamp="2026-11-22T15:19:45.054" classname="MallocOtkaz">
       <failure message="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:111&#x0A;Value of: curenja.empty()&#x0A;  Actual: false&#x0A;Expected: true&#x0A;Memorija curi kad otkaze alokacija: #3 (od ukupno 5)&#x0A;" type=""><![CDATA[/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:111
 Value of: curenja.empty()
   Actual: false
@@ -125,7 +125,7 @@ Expected: true
 Memorija curi kad otkaze alokacija: #3 (od ukupno 5)
 ]]></failure>
     </testcase>
-    <testcase name="GenerateMergePatch" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp" line="186" status="run" result="completed" time="0.008" timestamp="2026-11-18T14:34:18.781" classname="MallocOtkaz">
+    <testcase name="GenerateMergePatch" file="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp" line="186" status="run" result="completed" time="0.007" timestamp="2026-11-22T15:19:45.058" classname="MallocOtkaz">
       <failure message="/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:111&#x0A;Value of: curenja.empty()&#x0A;  Actual: false&#x0A;Expected: true&#x0A;Memorija curi kad otkaze alokacija: #3 #6 #9 #10 (od ukupno 11)&#x0A;" type=""><![CDATA[/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:111
 Value of: curenja.empty()
   Actual: false
