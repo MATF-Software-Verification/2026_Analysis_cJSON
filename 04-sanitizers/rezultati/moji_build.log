@@ -1,0 +1,11 @@
+[ 11%] Building C object CMakeFiles/cjson_pod_testom.dir/home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c.o
+[ 22%] Building C object CMakeFiles/cjson_pod_testom.dir/home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c.o
+[ 33%] Linking C static library libcjson_pod_testom.a
+[ 33%] Built target cjson_pod_testom
+[ 44%] Building CXX object CMakeFiles/unit_tests.dir/test_smoke.cpp.o
+[ 55%] Building CXX object CMakeFiles/unit_tests.dir/test_generate_merge_patch_cs.cpp.o
+[ 66%] Building CXX object CMakeFiles/unit_tests.dir/test_json_pointer_escape.cpp.o
+[ 77%] Building CXX object CMakeFiles/unit_tests.dir/test_generate_merge_patch.cpp.o
+[ 88%] Building CXX object CMakeFiles/unit_tests.dir/test_malloc_otkaz.cpp.o
+[100%] Linking CXX executable unit_tests
+[100%] Built target unit_tests

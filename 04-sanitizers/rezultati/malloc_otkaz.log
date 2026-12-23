@@ -1,0 +1,829 @@
+Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = MallocOtkaz.*
+[==========] Running 6 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 6 tests from MallocOtkaz
+[ RUN      ] MallocOtkaz.Parse
+[       OK ] MallocOtkaz.Parse (164 ms)
+[ RUN      ] MallocOtkaz.Print
+[       OK ] MallocOtkaz.Print (23 ms)
+[ RUN      ] MallocOtkaz.FindPointerFromObjectTo
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==7386==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x741afb998923 bp 0x7ffeece62630 sp 0x7ffeece62608 T0)
+==7386==The signal is caused by a WRITE memory access.
+==7386==Hint: address points to the zero page.
+    #0 0x741afb998923 in __memcpy_evex_unaligned_erms string/../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:323
+    #1 0x741afb860d87 in __GI_memcpy stdio-common/../string/bits/string_fortified.h:29:10
+    #2 0x741afb860d87 in __printf_buffer_write stdio-common/Xprintf_buffer_write.c:39:7
+    #3 0x741afb86910b in __printf_buffer stdio-common/vfprintf-internal.c:653:3
+    #4 0x741afb88883d in __vsprintf_internal libio/iovsprintf.c:62:3
+    #5 0x741afb88883d in vsprintf libio/iovsprintf.c:76:10
+    #6 0x5aded9605a05 in vsprintf (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0xa3a05) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #7 0x5aded9606cee in sprintf (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0xa4cee) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #8 0x5aded9705ff4 in cJSONUtils_FindPointerFromObjectTo /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:234:17
+    #9 0x5aded9705ea8 in cJSONUtils_FindPointerFromObjectTo /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:217:57
+    #10 0x5aded96d76a1 in MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:147:25
+    #11 0x5aded96d7645 in void std::__invoke_impl<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #12 0x5aded96d74fa in std::enable_if<is_invocable_r_v<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::$_0&, int>(MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #13 0x5aded96d7183 in std::_Function_handler<void (int), MallocOtkaz_FindPointerFromObjectTo_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #14 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #15 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #16 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #17 0x5aded96d4034 in MallocOtkaz_FindPointerFromObjectTo_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:142:5
+    #18 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #19 0x5aded97308c5 in testing::Test::Run() (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1ce8c5) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #20 0x5aded9730a84 in testing::TestInfo::Run() (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1cea84) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #21 0x5aded9730c6e in testing::TestSuite::Run() (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1cec6e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #22 0x5aded973eadb in testing::internal::UnitTestImpl::RunAllTests() (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1dcadb) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #23 0x5aded974a366 in bool testing::internal::HandleExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e8366) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #24 0x5aded9730e67 in testing::UnitTest::Run() (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1cee67) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #25 0x5aded95df9b3 in main (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x7d9b3) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #26 0x741afb82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #27 0x741afb82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #28 0x5aded95dfdb4 in _start (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x7ddb4) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV string/../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:323 in __memcpy_evex_unaligned_erms
+==7386==ABORTING
+/home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:243:17: runtime error: applying zero offset to null pointer
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:243:17 
+/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:111: Failure
+Value of: curenja.empty()
+  Actual: false
+Expected: true
+Memorija curi kad otkaze alokacija: #1 #2 (od ukupno 3)
+
+[  FAILED  ] MallocOtkaz.FindPointerFromObjectTo (127 ms)
+[ RUN      ] MallocOtkaz.GeneratePatches
+
+=================================================================
+==7397==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e10ae in cJSON_New_Item /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:243:27
+    #3 0x5aded96e93df in cJSON_CreateString /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2533:19
+    #4 0x5aded970947c in compose_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1110:40
+    #5 0x5aded970afc1 in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1261:21
+    #6 0x5aded970b280 in cJSONUtils_GeneratePatchesCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1306:5
+    #7 0x5aded96d8303 in MallocOtkaz_GeneratePatches_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:161:26
+    #8 0x5aded96d82b5 in void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #9 0x5aded96d816a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #10 0x5aded96d7df3 in std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #11 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #12 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #13 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #14 0x5aded96d4494 in MallocOtkaz_GeneratePatches_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:156:5
+    #15 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+Indirect leak of 7 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e020a in cJSON_strdup /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:199:28
+    #3 0x5aded96e94ec in cJSON_CreateString /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2537:36
+    #4 0x5aded970947c in compose_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1110:40
+    #5 0x5aded970afc1 in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1261:21
+    #6 0x5aded970b280 in cJSONUtils_GeneratePatchesCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1306:5
+    #7 0x5aded96d8303 in MallocOtkaz_GeneratePatches_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:161:26
+    #8 0x5aded96d82b5 in void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #9 0x5aded96d816a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #10 0x5aded96d7df3 in std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #11 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #12 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #13 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #14 0x5aded96d4494 in MallocOtkaz_GeneratePatches_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:156:5
+    #15 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+SUMMARY: AddressSanitizer: 71 byte(s) leaked in 2 allocation(s).
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==7400==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x741afb998923 bp 0x7ffeece62460 sp 0x7ffeece62438 T0)
+==7400==The signal is caused by a WRITE memory access.
+==7400==Hint: address points to the zero page.
+    #0 0x741afb998923 in __memcpy_evex_unaligned_erms string/../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:323
+    #1 0x741afb860d87 in __GI_memcpy stdio-common/../string/bits/string_fortified.h:29:10
+    #2 0x741afb860d87 in __printf_buffer_write stdio-common/Xprintf_buffer_write.c:39:7
+    #3 0x741afb869483 in __printf_buffer stdio-common/vfprintf-internal.c:1028:7
+    #4 0x741afb88883d in __vsprintf_internal libio/iovsprintf.c:62:3
+    #5 0x741afb88883d in vsprintf libio/iovsprintf.c:76:10
+    #6 0x5aded9605a05 in vsprintf (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0xa3a05) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #7 0x5aded9606cee in sprintf (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0xa4cee) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #8 0x5aded970958a in compose_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1122:9
+    #9 0x5aded970afc1 in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1261:21
+    #10 0x5aded970b280 in cJSONUtils_GeneratePatchesCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1306:5
+    #11 0x5aded96d8303 in MallocOtkaz_GeneratePatches_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:161:26
+    #12 0x5aded96d82b5 in void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #13 0x5aded96d816a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #14 0x5aded96d7df3 in std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #15 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #16 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #17 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #18 0x5aded96d4494 in MallocOtkaz_GeneratePatches_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:156:5
+    #19 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #20 0x5aded97308c5 in testing::Test::Run() (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1ce8c5) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #21 0x5aded9730a84 in testing::TestInfo::Run() (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1cea84) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #22 0x5aded9730c6e in testing::TestSuite::Run() (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1cec6e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #23 0x5aded973eadb in testing::internal::UnitTestImpl::RunAllTests() (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1dcadb) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #24 0x5aded974a366 in bool testing::internal::HandleExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e8366) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #25 0x5aded9730e67 in testing::UnitTest::Run() (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1cee67) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #26 0x5aded95df9b3 in main (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x7d9b3) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #27 0x741afb82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #28 0x741afb82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #29 0x5aded95dfdb4 in _start (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x7ddb4) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV string/../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:323 in __memcpy_evex_unaligned_erms
+==7400==ABORTING
+
+=================================================================
+==7406==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e10ae in cJSON_New_Item /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:243:27
+    #3 0x5aded96e93df in cJSON_CreateString /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2533:19
+    #4 0x5aded9709689 in compose_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1125:46
+    #5 0x5aded970afc1 in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1261:21
+    #6 0x5aded970b280 in cJSONUtils_GeneratePatchesCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1306:5
+    #7 0x5aded96d8303 in MallocOtkaz_GeneratePatches_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:161:26
+    #8 0x5aded96d82b5 in void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #9 0x5aded96d816a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #10 0x5aded96d7df3 in std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #11 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #12 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #13 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #14 0x5aded96d4494 in MallocOtkaz_GeneratePatches_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:156:5
+    #15 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+Indirect leak of 3 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e020a in cJSON_strdup /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:199:28
+    #3 0x5aded96e94ec in cJSON_CreateString /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2537:36
+    #4 0x5aded9709689 in compose_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1125:46
+    #5 0x5aded970afc1 in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1261:21
+    #6 0x5aded970b280 in cJSONUtils_GeneratePatchesCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1306:5
+    #7 0x5aded96d8303 in MallocOtkaz_GeneratePatches_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:161:26
+    #8 0x5aded96d82b5 in void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #9 0x5aded96d816a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #10 0x5aded96d7df3 in std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #11 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #12 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #13 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #14 0x5aded96d4494 in MallocOtkaz_GeneratePatches_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:156:5
+    #15 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+SUMMARY: AddressSanitizer: 67 byte(s) leaked in 2 allocation(s).
+
+=================================================================
+==7415==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e10ae in cJSON_New_Item /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:243:27
+    #3 0x5aded96e93df in cJSON_CreateString /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2533:19
+    #4 0x5aded970947c in compose_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1110:40
+    #5 0x5aded970b145 in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1268:21
+    #6 0x5aded970b280 in cJSONUtils_GeneratePatchesCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1306:5
+    #7 0x5aded96d8303 in MallocOtkaz_GeneratePatches_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:161:26
+    #8 0x5aded96d82b5 in void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #9 0x5aded96d816a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #10 0x5aded96d7df3 in std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #11 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #12 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #13 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #14 0x5aded96d4494 in MallocOtkaz_GeneratePatches_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:156:5
+    #15 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+Indirect leak of 4 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e020a in cJSON_strdup /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:199:28
+    #3 0x5aded96e94ec in cJSON_CreateString /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2537:36
+    #4 0x5aded970947c in compose_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1110:40
+    #5 0x5aded970b145 in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1268:21
+    #6 0x5aded970b280 in cJSONUtils_GeneratePatchesCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1306:5
+    #7 0x5aded96d8303 in MallocOtkaz_GeneratePatches_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:161:26
+    #8 0x5aded96d82b5 in void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #9 0x5aded96d816a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #10 0x5aded96d7df3 in std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #11 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #12 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #13 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #14 0x5aded96d4494 in MallocOtkaz_GeneratePatches_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:156:5
+    #15 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+SUMMARY: AddressSanitizer: 68 byte(s) leaked in 2 allocation(s).
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==7418==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x741afb998923 bp 0x7ffeece62460 sp 0x7ffeece62438 T0)
+==7418==The signal is caused by a WRITE memory access.
+==7418==Hint: address points to the zero page.
+    #0 0x741afb998923 in __memcpy_evex_unaligned_erms string/../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:323
+    #1 0x741afb860d87 in __GI_memcpy stdio-common/../string/bits/string_fortified.h:29:10
+    #2 0x741afb860d87 in __printf_buffer_write stdio-common/Xprintf_buffer_write.c:39:7
+    #3 0x741afb869483 in __printf_buffer stdio-common/vfprintf-internal.c:1028:7
+    #4 0x741afb88883d in __vsprintf_internal libio/iovsprintf.c:62:3
+    #5 0x741afb88883d in vsprintf libio/iovsprintf.c:76:10
+    #6 0x5aded9605a05 in vsprintf (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0xa3a05) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #7 0x5aded9606cee in sprintf (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0xa4cee) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #8 0x5aded970958a in compose_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1122:9
+    #9 0x5aded970b145 in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1268:21
+    #10 0x5aded970b280 in cJSONUtils_GeneratePatchesCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1306:5
+    #11 0x5aded96d8303 in MallocOtkaz_GeneratePatches_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:161:26
+    #12 0x5aded96d82b5 in void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #13 0x5aded96d816a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #14 0x5aded96d7df3 in std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #15 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #16 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #17 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #18 0x5aded96d4494 in MallocOtkaz_GeneratePatches_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:156:5
+    #19 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #20 0x5aded97308c5 in testing::Test::Run() (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1ce8c5) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #21 0x5aded9730a84 in testing::TestInfo::Run() (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1cea84) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #22 0x5aded9730c6e in testing::TestSuite::Run() (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1cec6e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #23 0x5aded973eadb in testing::internal::UnitTestImpl::RunAllTests() (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1dcadb) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #24 0x5aded974a366 in bool testing::internal::HandleExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e8366) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #25 0x5aded9730e67 in testing::UnitTest::Run() (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1cee67) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #26 0x5aded95df9b3 in main (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x7d9b3) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #27 0x741afb82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #28 0x741afb82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #29 0x5aded95dfdb4 in _start (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x7ddb4) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV string/../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:323 in __memcpy_evex_unaligned_erms
+==7418==ABORTING
+
+=================================================================
+==7424==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e10ae in cJSON_New_Item /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:243:27
+    #3 0x5aded96e93df in cJSON_CreateString /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2533:19
+    #4 0x5aded9709689 in compose_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1125:46
+    #5 0x5aded970b145 in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1268:21
+    #6 0x5aded970b280 in cJSONUtils_GeneratePatchesCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1306:5
+    #7 0x5aded96d8303 in MallocOtkaz_GeneratePatches_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:161:26
+    #8 0x5aded96d82b5 in void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #9 0x5aded96d816a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #10 0x5aded96d7df3 in std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #11 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #12 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #13 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #14 0x5aded96d4494 in MallocOtkaz_GeneratePatches_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:156:5
+    #15 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+Indirect leak of 3 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e020a in cJSON_strdup /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:199:28
+    #3 0x5aded96e94ec in cJSON_CreateString /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2537:36
+    #4 0x5aded9709689 in compose_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1125:46
+    #5 0x5aded970b145 in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1268:21
+    #6 0x5aded970b280 in cJSONUtils_GeneratePatchesCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1306:5
+    #7 0x5aded96d8303 in MallocOtkaz_GeneratePatches_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:161:26
+    #8 0x5aded96d82b5 in void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #9 0x5aded96d816a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #10 0x5aded96d7df3 in std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #11 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #12 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #13 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #14 0x5aded96d4494 in MallocOtkaz_GeneratePatches_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:156:5
+    #15 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+SUMMARY: AddressSanitizer: 67 byte(s) leaked in 2 allocation(s).
+
+=================================================================
+==7431==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e10ae in cJSON_New_Item /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:243:27
+    #3 0x5aded96ee309 in cJSON_Duplicate_rec /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2802:15
+    #4 0x5aded96ee29b in cJSON_Duplicate /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2786:12
+    #5 0x5aded97096cc in compose_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1131:47
+    #6 0x5aded970b145 in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1268:21
+    #7 0x5aded970b280 in cJSONUtils_GeneratePatchesCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1306:5
+    #8 0x5aded96d8303 in MallocOtkaz_GeneratePatches_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:161:26
+    #9 0x5aded96d82b5 in void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #10 0x5aded96d816a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #11 0x5aded96d7df3 in std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #12 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #13 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #14 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #15 0x5aded96d4494 in MallocOtkaz_GeneratePatches_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:156:5
+    #16 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+Indirect leak of 2 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e020a in cJSON_strdup /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:199:28
+    #3 0x5aded96eed50 in cJSON_Duplicate_rec /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2821:84
+    #4 0x5aded96ee29b in cJSON_Duplicate /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2786:12
+    #5 0x5aded97096cc in compose_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1131:47
+    #6 0x5aded970b145 in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1268:21
+    #7 0x5aded970b280 in cJSONUtils_GeneratePatchesCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1306:5
+    #8 0x5aded96d8303 in MallocOtkaz_GeneratePatches_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:161:26
+    #9 0x5aded96d82b5 in void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #10 0x5aded96d816a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #11 0x5aded96d7df3 in std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #12 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #13 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #14 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #15 0x5aded96d4494 in MallocOtkaz_GeneratePatches_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:156:5
+    #16 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+SUMMARY: AddressSanitizer: 66 byte(s) leaked in 2 allocation(s).
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==7434==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x741afb998923 bp 0x7ffeece62540 sp 0x7ffeece62518 T0)
+==7434==The signal is caused by a WRITE memory access.
+==7434==Hint: address points to the zero page.
+    #0 0x741afb998923 in __memcpy_evex_unaligned_erms string/../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:323
+    #1 0x741afb860d87 in __GI_memcpy stdio-common/../string/bits/string_fortified.h:29:10
+    #2 0x741afb860d87 in __printf_buffer_write stdio-common/Xprintf_buffer_write.c:39:7
+    #3 0x741afb869483 in __printf_buffer stdio-common/vfprintf-internal.c:1028:7
+    #4 0x741afb88883d in __vsprintf_internal libio/iovsprintf.c:62:3
+    #5 0x741afb88883d in vsprintf libio/iovsprintf.c:76:10
+    #6 0x5aded9605a05 in vsprintf (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0xa3a05) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #7 0x5aded9606cee in sprintf (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0xa4cee) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #8 0x5aded970abde in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1248:21
+    #9 0x5aded970b280 in cJSONUtils_GeneratePatchesCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1306:5
+    #10 0x5aded96d8303 in MallocOtkaz_GeneratePatches_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:161:26
+    #11 0x5aded96d82b5 in void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #12 0x5aded96d816a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #13 0x5aded96d7df3 in std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #14 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #15 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #16 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #17 0x5aded96d4494 in MallocOtkaz_GeneratePatches_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:156:5
+    #18 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #19 0x5aded97308c5 in testing::Test::Run() (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1ce8c5) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #20 0x5aded9730a84 in testing::TestInfo::Run() (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1cea84) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #21 0x5aded9730c6e in testing::TestSuite::Run() (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1cec6e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #22 0x5aded973eadb in testing::internal::UnitTestImpl::RunAllTests() (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1dcadb) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #23 0x5aded974a366 in bool testing::internal::HandleExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e8366) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #24 0x5aded9730e67 in testing::UnitTest::Run() (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1cee67) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #25 0x5aded95df9b3 in main (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x7d9b3) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #26 0x741afb82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #27 0x741afb82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #28 0x5aded95dfdb4 in _start (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x7ddb4) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV string/../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:323 in __memcpy_evex_unaligned_erms
+==7434==ABORTING
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==7436==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x741afb99891e bp 0x7ffeece62210 sp 0x7ffeece621e8 T0)
+==7436==The signal is caused by a WRITE memory access.
+==7436==Hint: address points to the zero page.
+    #0 0x741afb99891e in __memcpy_evex_unaligned_erms string/../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:321
+    #1 0x741afb860d87 in __GI_memcpy stdio-common/../string/bits/string_fortified.h:29:10
+    #2 0x741afb860d87 in __printf_buffer_write stdio-common/Xprintf_buffer_write.c:39:7
+    #3 0x741afb86951b in __printf_buffer stdio-common/vfprintf-process-arg.c:501:5
+    #4 0x741afb88883d in __vsprintf_internal libio/iovsprintf.c:62:3
+    #5 0x741afb88883d in vsprintf libio/iovsprintf.c:76:10
+    #6 0x5aded9605a05 in vsprintf (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0xa3a05) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #7 0x5aded9606cee in sprintf (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0xa4cee) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #8 0x5aded970a2e2 in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1188:17
+    #9 0x5aded970ad87 in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1252:21
+    #10 0x5aded970b280 in cJSONUtils_GeneratePatchesCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1306:5
+    #11 0x5aded96d8303 in MallocOtkaz_GeneratePatches_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:161:26
+    #12 0x5aded96d82b5 in void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #13 0x5aded96d816a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #14 0x5aded96d7df3 in std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #15 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #16 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #17 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #18 0x5aded96d4494 in MallocOtkaz_GeneratePatches_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:156:5
+    #19 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #20 0x5aded97308c5 in testing::Test::Run() (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1ce8c5) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #21 0x5aded9730a84 in testing::TestInfo::Run() (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1cea84) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #22 0x5aded9730c6e in testing::TestSuite::Run() (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1cec6e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #23 0x5aded973eadb in testing::internal::UnitTestImpl::RunAllTests() (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1dcadb) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #24 0x5aded974a366 in bool testing::internal::HandleExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e8366) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #25 0x5aded9730e67 in testing::UnitTest::Run() (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1cee67) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #26 0x5aded95df9b3 in main (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x7d9b3) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #27 0x741afb82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #28 0x741afb82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #29 0x5aded95dfdb4 in _start (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x7ddb4) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV string/../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:321 in __memcpy_evex_unaligned_erms
+==7436==ABORTING
+
+=================================================================
+==7444==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e10ae in cJSON_New_Item /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:243:27
+    #3 0x5aded96e93df in cJSON_CreateString /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2533:19
+    #4 0x5aded970947c in compose_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1110:40
+    #5 0x5aded9709dfe in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1159:17
+    #6 0x5aded970a2fb in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1189:17
+    #7 0x5aded970ad87 in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1252:21
+    #8 0x5aded970b280 in cJSONUtils_GeneratePatchesCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1306:5
+    #9 0x5aded96d8303 in MallocOtkaz_GeneratePatches_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:161:26
+    #10 0x5aded96d82b5 in void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #11 0x5aded96d816a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #12 0x5aded96d7df3 in std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #13 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #14 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #15 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #16 0x5aded96d4494 in MallocOtkaz_GeneratePatches_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:156:5
+    #17 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+Indirect leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e020a in cJSON_strdup /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:199:28
+    #3 0x5aded96e94ec in cJSON_CreateString /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2537:36
+    #4 0x5aded970947c in compose_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1110:40
+    #5 0x5aded9709dfe in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1159:17
+    #6 0x5aded970a2fb in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1189:17
+    #7 0x5aded970ad87 in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1252:21
+    #8 0x5aded970b280 in cJSONUtils_GeneratePatchesCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1306:5
+    #9 0x5aded96d8303 in MallocOtkaz_GeneratePatches_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:161:26
+    #10 0x5aded96d82b5 in void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #11 0x5aded96d816a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #12 0x5aded96d7df3 in std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #13 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #14 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #15 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #16 0x5aded96d4494 in MallocOtkaz_GeneratePatches_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:156:5
+    #17 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+SUMMARY: AddressSanitizer: 72 byte(s) leaked in 2 allocation(s).
+
+=================================================================
+==7451==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e10ae in cJSON_New_Item /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:243:27
+    #3 0x5aded96e93df in cJSON_CreateString /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2533:19
+    #4 0x5aded97094ab in compose_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1114:46
+    #5 0x5aded9709dfe in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1159:17
+    #6 0x5aded970a2fb in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1189:17
+    #7 0x5aded970ad87 in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1252:21
+    #8 0x5aded970b280 in cJSONUtils_GeneratePatchesCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1306:5
+    #9 0x5aded96d8303 in MallocOtkaz_GeneratePatches_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:161:26
+    #10 0x5aded96d82b5 in void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #11 0x5aded96d816a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #12 0x5aded96d7df3 in std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #13 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #14 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #15 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #16 0x5aded96d4494 in MallocOtkaz_GeneratePatches_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:156:5
+    #17 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+Indirect leak of 5 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e020a in cJSON_strdup /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:199:28
+    #3 0x5aded96e94ec in cJSON_CreateString /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2537:36
+    #4 0x5aded97094ab in compose_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1114:46
+    #5 0x5aded9709dfe in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1159:17
+    #6 0x5aded970a2fb in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1189:17
+    #7 0x5aded970ad87 in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1252:21
+    #8 0x5aded970b280 in cJSONUtils_GeneratePatchesCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1306:5
+    #9 0x5aded96d8303 in MallocOtkaz_GeneratePatches_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:161:26
+    #10 0x5aded96d82b5 in void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #11 0x5aded96d816a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #12 0x5aded96d7df3 in std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #13 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #14 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #15 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #16 0x5aded96d4494 in MallocOtkaz_GeneratePatches_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:156:5
+    #17 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+SUMMARY: AddressSanitizer: 69 byte(s) leaked in 2 allocation(s).
+
+=================================================================
+==7456==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e10ae in cJSON_New_Item /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:243:27
+    #3 0x5aded96ee309 in cJSON_Duplicate_rec /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2802:15
+    #4 0x5aded96ee29b in cJSON_Duplicate /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2786:12
+    #5 0x5aded97096cc in compose_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1131:47
+    #6 0x5aded9709dfe in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1159:17
+    #7 0x5aded970a2fb in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1189:17
+    #8 0x5aded970ad87 in create_patches /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1252:21
+    #9 0x5aded970b280 in cJSONUtils_GeneratePatchesCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1306:5
+    #10 0x5aded96d8303 in MallocOtkaz_GeneratePatches_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:161:26
+    #11 0x5aded96d82b5 in void std::__invoke_impl<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #12 0x5aded96d816a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int>(MallocOtkaz_GeneratePatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #13 0x5aded96d7df3 in std::_Function_handler<void (int), MallocOtkaz_GeneratePatches_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #14 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #15 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #16 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #17 0x5aded96d4494 in MallocOtkaz_GeneratePatches_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:156:5
+    #18 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+SUMMARY: AddressSanitizer: 64 byte(s) leaked in 1 allocation(s).
+/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:111: Failure
+Value of: curenja.empty()
+  Actual: false
+Expected: true
+Memorija curi kad otkaze alokacija: #4 #5 #8 #12 #13 #16 #19 #20 #21 #25 #28 #30 (od ukupno 31)
+
+[  FAILED  ] MallocOtkaz.GeneratePatches (919 ms)
+[ RUN      ] MallocOtkaz.ApplyPatches
+
+=================================================================
+==7465==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e10ae in cJSON_New_Item /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:243:27
+    #3 0x5aded96ee309 in cJSON_Duplicate_rec /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2802:15
+    #4 0x5aded96ee29b in cJSON_Duplicate /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2786:12
+    #5 0x5aded9708c67 in apply_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:950:17
+    #6 0x5aded97092dd in cJSONUtils_ApplyPatchesCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1085:18
+    #7 0x5aded96d8f63 in MallocOtkaz_ApplyPatches_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:178:9
+    #8 0x5aded96d8f15 in void std::__invoke_impl<void, MallocOtkaz_ApplyPatches_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_ApplyPatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #9 0x5aded96d8dca in std::enable_if<is_invocable_r_v<void, MallocOtkaz_ApplyPatches_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_ApplyPatches_Test::TestBody()::$_0&, int>(MallocOtkaz_ApplyPatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #10 0x5aded96d8a53 in std::_Function_handler<void (int), MallocOtkaz_ApplyPatches_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #11 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #12 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #13 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #14 0x5aded96d48f4 in MallocOtkaz_ApplyPatches_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:171:5
+    #15 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+Indirect leak of 6 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e020a in cJSON_strdup /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:199:28
+    #3 0x5aded96eed50 in cJSON_Duplicate_rec /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2821:84
+    #4 0x5aded96ee29b in cJSON_Duplicate /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2786:12
+    #5 0x5aded9708c67 in apply_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:950:17
+    #6 0x5aded97092dd in cJSONUtils_ApplyPatchesCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1085:18
+    #7 0x5aded96d8f63 in MallocOtkaz_ApplyPatches_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:178:9
+    #8 0x5aded96d8f15 in void std::__invoke_impl<void, MallocOtkaz_ApplyPatches_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_ApplyPatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #9 0x5aded96d8dca in std::enable_if<is_invocable_r_v<void, MallocOtkaz_ApplyPatches_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_ApplyPatches_Test::TestBody()::$_0&, int>(MallocOtkaz_ApplyPatches_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #10 0x5aded96d8a53 in std::_Function_handler<void (int), MallocOtkaz_ApplyPatches_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #11 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #12 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #13 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #14 0x5aded96d48f4 in MallocOtkaz_ApplyPatches_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:171:5
+    #15 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+SUMMARY: AddressSanitizer: 70 byte(s) leaked in 2 allocation(s).
+/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:111: Failure
+Value of: curenja.empty()
+  Actual: false
+Expected: true
+Memorija curi kad otkaze alokacija: #3 (od ukupno 5)
+
+[  FAILED  ] MallocOtkaz.ApplyPatches (103 ms)
+[ RUN      ] MallocOtkaz.GenerateMergePatch
+
+=================================================================
+==7476==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e10ae in cJSON_New_Item /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:243:27
+    #3 0x5aded96ee309 in cJSON_Duplicate_rec /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2802:15
+    #4 0x5aded96ee29b in cJSON_Duplicate /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2786:12
+    #5 0x5aded970bba7 in generate_merge_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1407:16
+    #6 0x5aded970bb16 in cJSONUtils_GenerateMergePatch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1479:12
+    #7 0x5aded970c2fb in generate_merge_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1459:64
+    #8 0x5aded970c579 in cJSONUtils_GenerateMergePatchCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1484:12
+    #9 0x5aded96d9bc3 in MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:192:24
+    #10 0x5aded96d9b75 in void std::__invoke_impl<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #11 0x5aded96d9a2a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>(MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #12 0x5aded96d96b3 in std::_Function_handler<void (int), MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #13 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #14 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #15 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #16 0x5aded96d4d54 in MallocOtkaz_GenerateMergePatch_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:187:5
+    #17 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+Indirect leak of 2 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e020a in cJSON_strdup /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:199:28
+    #3 0x5aded96eed50 in cJSON_Duplicate_rec /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2821:84
+    #4 0x5aded96ee29b in cJSON_Duplicate /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2786:12
+    #5 0x5aded970bba7 in generate_merge_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1407:16
+    #6 0x5aded970bb16 in cJSONUtils_GenerateMergePatch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1479:12
+    #7 0x5aded970c2fb in generate_merge_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1459:64
+    #8 0x5aded970c579 in cJSONUtils_GenerateMergePatchCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1484:12
+    #9 0x5aded96d9bc3 in MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:192:24
+    #10 0x5aded96d9b75 in void std::__invoke_impl<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #11 0x5aded96d9a2a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>(MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #12 0x5aded96d96b3 in std::_Function_handler<void (int), MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #13 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #14 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #15 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #16 0x5aded96d4d54 in MallocOtkaz_GenerateMergePatch_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:187:5
+    #17 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+SUMMARY: AddressSanitizer: 66 byte(s) leaked in 2 allocation(s).
+
+=================================================================
+==7483==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e10ae in cJSON_New_Item /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:243:27
+    #3 0x5aded96e876b in cJSON_CreateNull /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2463:19
+    #4 0x5aded970bfcd in generate_merge_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1442:62
+    #5 0x5aded970bb16 in cJSONUtils_GenerateMergePatch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1479:12
+    #6 0x5aded970c2fb in generate_merge_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1459:64
+    #7 0x5aded970c579 in cJSONUtils_GenerateMergePatchCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1484:12
+    #8 0x5aded96d9bc3 in MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:192:24
+    #9 0x5aded96d9b75 in void std::__invoke_impl<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #10 0x5aded96d9a2a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>(MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #11 0x5aded96d96b3 in std::_Function_handler<void (int), MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #12 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #13 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #14 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #15 0x5aded96d4d54 in MallocOtkaz_GenerateMergePatch_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:187:5
+    #16 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+SUMMARY: AddressSanitizer: 64 byte(s) leaked in 1 allocation(s).
+
+=================================================================
+==7490==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e10ae in cJSON_New_Item /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:243:27
+    #3 0x5aded96ee309 in cJSON_Duplicate_rec /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2802:15
+    #4 0x5aded96ee29b in cJSON_Duplicate /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2786:12
+    #5 0x5aded970c15d in generate_merge_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1449:60
+    #6 0x5aded970bb16 in cJSONUtils_GenerateMergePatch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1479:12
+    #7 0x5aded970c2fb in generate_merge_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1459:64
+    #8 0x5aded970c579 in cJSONUtils_GenerateMergePatchCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1484:12
+    #9 0x5aded96d9bc3 in MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:192:24
+    #10 0x5aded96d9b75 in void std::__invoke_impl<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #11 0x5aded96d9a2a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>(MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #12 0x5aded96d96b3 in std::_Function_handler<void (int), MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #13 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #14 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #15 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #16 0x5aded96d4d54 in MallocOtkaz_GenerateMergePatch_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:187:5
+    #17 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+Indirect leak of 2 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e020a in cJSON_strdup /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:199:28
+    #3 0x5aded96eed50 in cJSON_Duplicate_rec /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2821:84
+    #4 0x5aded96ee29b in cJSON_Duplicate /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2786:12
+    #5 0x5aded970c15d in generate_merge_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1449:60
+    #6 0x5aded970bb16 in cJSONUtils_GenerateMergePatch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1479:12
+    #7 0x5aded970c2fb in generate_merge_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1459:64
+    #8 0x5aded970c579 in cJSONUtils_GenerateMergePatchCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1484:12
+    #9 0x5aded96d9bc3 in MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:192:24
+    #10 0x5aded96d9b75 in void std::__invoke_impl<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #11 0x5aded96d9a2a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>(MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #12 0x5aded96d96b3 in std::_Function_handler<void (int), MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #13 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #14 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #15 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #16 0x5aded96d4d54 in MallocOtkaz_GenerateMergePatch_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:187:5
+    #17 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+SUMMARY: AddressSanitizer: 66 byte(s) leaked in 2 allocation(s).
+
+=================================================================
+==7493==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e10ae in cJSON_New_Item /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:243:27
+    #3 0x5aded96e9a2b in cJSON_CreateObject /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2611:19
+    #4 0x5aded970bcfe in generate_merge_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1415:13
+    #5 0x5aded970bb16 in cJSONUtils_GenerateMergePatch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1479:12
+    #6 0x5aded970c2fb in generate_merge_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1459:64
+    #7 0x5aded970c579 in cJSONUtils_GenerateMergePatchCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1484:12
+    #8 0x5aded96d9bc3 in MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:192:24
+    #9 0x5aded96d9b75 in void std::__invoke_impl<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #10 0x5aded96d9a2a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>(MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #11 0x5aded96d96b3 in std::_Function_handler<void (int), MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #12 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #13 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #14 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #15 0x5aded96d4d54 in MallocOtkaz_GenerateMergePatch_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:187:5
+    #16 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e10ae in cJSON_New_Item /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:243:27
+    #3 0x5aded96ee309 in cJSON_Duplicate_rec /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2802:15
+    #4 0x5aded96ee29b in cJSON_Duplicate /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2786:12
+    #5 0x5aded970c15d in generate_merge_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1449:60
+    #6 0x5aded970bb16 in cJSONUtils_GenerateMergePatch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1479:12
+    #7 0x5aded970c2fb in generate_merge_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1459:64
+    #8 0x5aded970c579 in cJSONUtils_GenerateMergePatchCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1484:12
+    #9 0x5aded96d9bc3 in MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:192:24
+    #10 0x5aded96d9b75 in void std::__invoke_impl<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #11 0x5aded96d9a2a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>(MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #12 0x5aded96d96b3 in std::_Function_handler<void (int), MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #13 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #14 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #15 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #16 0x5aded96d4d54 in MallocOtkaz_GenerateMergePatch_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:187:5
+    #17 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e10ae in cJSON_New_Item /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:243:27
+    #3 0x5aded96e876b in cJSON_CreateNull /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2463:19
+    #4 0x5aded970bfcd in generate_merge_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1442:62
+    #5 0x5aded970bb16 in cJSONUtils_GenerateMergePatch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1479:12
+    #6 0x5aded970c2fb in generate_merge_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1459:64
+    #7 0x5aded970c579 in cJSONUtils_GenerateMergePatchCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1484:12
+    #8 0x5aded96d9bc3 in MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:192:24
+    #9 0x5aded96d9b75 in void std::__invoke_impl<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #10 0x5aded96d9a2a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>(MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #11 0x5aded96d96b3 in std::_Function_handler<void (int), MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #12 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #13 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #14 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #15 0x5aded96d4d54 in MallocOtkaz_GenerateMergePatch_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:187:5
+    #16 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+Indirect leak of 2 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e020a in cJSON_strdup /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:199:28
+    #3 0x5aded96e7c73 in add_item_to_object /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2099:26
+    #4 0x5aded96e7b16 in cJSON_AddItemToObject /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2121:12
+    #5 0x5aded970c173 in generate_merge_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1449:13
+    #6 0x5aded970bb16 in cJSONUtils_GenerateMergePatch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1479:12
+    #7 0x5aded970c2fb in generate_merge_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1459:64
+    #8 0x5aded970c579 in cJSONUtils_GenerateMergePatchCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1484:12
+    #9 0x5aded96d9bc3 in MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:192:24
+    #10 0x5aded96d9b75 in void std::__invoke_impl<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #11 0x5aded96d9a2a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>(MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #12 0x5aded96d96b3 in std::_Function_handler<void (int), MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #13 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #14 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #15 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #16 0x5aded96d4d54 in MallocOtkaz_GenerateMergePatch_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:187:5
+    #17 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+Indirect leak of 2 byte(s) in 1 object(s) allocated from:
+    #0 0x5aded967ac03 in malloc (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x118c03) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+    #1 0x5aded96d5668 in LazniMalloc(unsigned long) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:32:15
+    #2 0x5aded96e020a in cJSON_strdup /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:199:28
+    #3 0x5aded96e7c73 in add_item_to_object /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2099:26
+    #4 0x5aded96e7b16 in cJSON_AddItemToObject /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON.c:2121:12
+    #5 0x5aded970bfe3 in generate_merge_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1442:13
+    #6 0x5aded970bb16 in cJSONUtils_GenerateMergePatch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1479:12
+    #7 0x5aded970c2fb in generate_merge_patch /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1459:64
+    #8 0x5aded970c579 in cJSONUtils_GenerateMergePatchCaseSensitive /home/milica/vs-seminarski/cjson-analiza/cJSON/cJSON_Utils.c:1484:12
+    #9 0x5aded96d9bc3 in MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0::operator()(int) const /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:192:24
+    #10 0x5aded96d9b75 in void std::__invoke_impl<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>(std::__invoke_other, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:61:14
+    #11 0x5aded96d9a2a in std::enable_if<is_invocable_r_v<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>, void>::type std::__invoke_r<void, MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int>(MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/invoke.h:111:2
+    #12 0x5aded96d96b3 in std::_Function_handler<void (int), MallocOtkaz_GenerateMergePatch_Test::TestBody()::$_0>::_M_invoke(std::_Any_data const&, int&&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:290:9
+    #13 0x5aded96dbb8b in std::function<void (int)>::operator()(int) const /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/std_function.h:591:9
+    #14 0x5aded96d53e4 in PokreniUZasebnomProcesu(std::function<void (int)> const&, int) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:72:9
+    #15 0x5aded96d2cf0 in ProveriSveTackeOtkaza(std::function<void (int)> const&) /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:102:23
+    #16 0x5aded96d4d54 in MallocOtkaz_GenerateMergePatch_Test::TestBody() /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:187:5
+    #17 0x5aded9749c8e in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/milica/vs-seminarski/cjson-analiza/build-tests-san/unit_tests+0x1e7c8e) (BuildId: d76285d60d75685b600c32f05498f9b3f50f7c77)
+
+SUMMARY: AddressSanitizer: 196 byte(s) leaked in 5 allocation(s).
+/home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_malloc_otkaz.cpp:111: Failure
+Value of: curenja.empty()
+  Actual: false
+Expected: true
+Memorija curi kad otkaze alokacija: #3 #6 #9 #10 (od ukupno 11)
+
+[  FAILED  ] MallocOtkaz.GenerateMergePatch (269 ms)
+[----------] 6 tests from MallocOtkaz (1607 ms total)
+
+[----------] Global test environment tear-down
+[==========] 6 tests from 1 test suite ran. (1607 ms total)
+[  PASSED  ] 2 tests.
+[  FAILED  ] 4 tests, listed below:
+[  FAILED  ] MallocOtkaz.FindPointerFromObjectTo
+[  FAILED  ] MallocOtkaz.GeneratePatches
+[  FAILED  ] MallocOtkaz.ApplyPatches
+[  FAILED  ] MallocOtkaz.GenerateMergePatch
+
+ 4 FAILED TESTS

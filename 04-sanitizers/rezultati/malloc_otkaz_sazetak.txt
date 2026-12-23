@@ -1,0 +1,13 @@
+ASan SEGV (upis na NULL):
+5
+UBSan (nedefinisano ponasanje):
+1
+LeakSanitizer (curenje):
+13
+ASan SEGV - prvo mesto u cJSON-u:
+      2 cJSON_Utils.c:1122:9
+      1 cJSON_Utils.c:1188:17
+      1 cJSON_Utils.c:1248:21
+      1 cJSON_Utils.c:234:17
+UBSan:
+cJSON_Utils.c:243:17: runtime error: applying zero offset to null pointer
