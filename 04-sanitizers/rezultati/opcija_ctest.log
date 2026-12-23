@@ -1,0 +1,50 @@
+Internal ctest changing into directory: /home/milica/vs-seminarski/cjson-analiza/build-san-opcija
+Test project /home/milica/vs-seminarski/cjson-analiza/build-san-opcija
+      Start  1: cJSON_test
+ 1/22 Test  #1: cJSON_test .......................   Passed    0.00 sec
+      Start  2: parse_examples
+ 2/22 Test  #2: parse_examples ...................   Passed    0.00 sec
+      Start  3: parse_number
+ 3/22 Test  #3: parse_number .....................   Passed    0.00 sec
+      Start  4: parse_hex4
+ 4/22 Test  #4: parse_hex4 .......................   Passed    0.04 sec
+      Start  5: parse_string
+ 5/22 Test  #5: parse_string .....................   Passed    0.00 sec
+      Start  6: parse_array
+ 6/22 Test  #6: parse_array ......................   Passed    0.00 sec
+      Start  7: parse_object
+ 7/22 Test  #7: parse_object .....................   Passed    0.00 sec
+      Start  8: parse_value
+ 8/22 Test  #8: parse_value ......................   Passed    0.00 sec
+      Start  9: print_string
+ 9/22 Test  #9: print_string .....................   Passed    0.00 sec
+      Start 10: print_number
+10/22 Test #10: print_number .....................   Passed    0.00 sec
+      Start 11: print_array
+11/22 Test #11: print_array ......................   Passed    0.00 sec
+      Start 12: print_object
+12/22 Test #12: print_object .....................   Passed    0.00 sec
+      Start 13: print_value
+13/22 Test #13: print_value ......................   Passed    0.00 sec
+      Start 14: misc_tests
+14/22 Test #14: misc_tests .......................   Passed    0.01 sec
+      Start 15: parse_with_opts
+15/22 Test #15: parse_with_opts ..................   Passed    0.00 sec
+      Start 16: compare_tests
+16/22 Test #16: compare_tests ....................   Passed    0.00 sec
+      Start 17: cjson_add
+17/22 Test #17: cjson_add ........................   Passed    0.00 sec
+      Start 18: readme_examples
+18/22 Test #18: readme_examples ..................   Passed    0.00 sec
+      Start 19: minify_tests
+19/22 Test #19: minify_tests .....................   Passed    0.00 sec
+      Start 20: json_patch_tests
+20/22 Test #20: json_patch_tests .................   Passed    0.01 sec
+      Start 21: old_utils_tests
+21/22 Test #21: old_utils_tests ..................   Passed    0.00 sec
+      Start 22: misc_utils_tests
+22/22 Test #22: misc_utils_tests .................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 22
+
+Total Test time (real) =   0.12 sec

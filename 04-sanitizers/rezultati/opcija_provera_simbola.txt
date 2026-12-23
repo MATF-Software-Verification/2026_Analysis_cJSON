@@ -1,0 +1,4 @@
+ASan simboli:
+0
+UBSan simboli:
+11
