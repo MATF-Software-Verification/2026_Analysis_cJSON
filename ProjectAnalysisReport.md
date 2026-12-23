@@ -335,3 +335,87 @@ Potrebni su clang i clang++ sa bibliotekama sanitizera (na Ubuntu-u uz paket `cl
 - Sa ispravno uključenim ASan + UBSan, postojeći testovi i moji testovi ne pokazuju memorijske greške ni nedefinisano ponašanje na redovnim putanjama.
 - Na putanjama za obradu greške (otkaz `malloc`-a) sanitizeri potvrđuju nalaze alata 1 i 2: 6 upisa preko NULL pokazivača na istim linijama i 13 curenja. Pri tome jedan slučaj prepoznaju kao nedefinisano ponašanje, pre samog upisa.
 - Sanitizeri su znatno brži od Valgrind-a i vide širi skup grešaka, ali zahtevaju ponovno prevođenje. Kao ni Valgrind, ne otkrivaju logičke greške.
+
+## Alat 5: cppcheck (statička analiza)
+
+### Cilj
+
+Cilj je proveriti izvorni kod cJSON-a (`cJSON.c` i `cJSON_Utils.c`) **bez pokretanja**, alatom za statičku analizu, i uporediti nalaze sa nalazima dinamičkih alata 1, 2 i 4. Posebno me je zanimalo da li statička analiza, koja čita ceo kod, pronalazi neproverene rezultate `malloc`-a koje su dinamički alati pokazali kao stvarne padove.
+
+Ovaj alat nije rađen na vežbama.
+
+### Kako radi statička analiza
+
+Statički analizator čita izvorni kod i traži obrasce koji ukazuju na grešku: korišćenje pokazivača pre provere na NULL, uslove koji su uvek tačni ili netačni, nedozvoljene argumente funkcija, neiskorišćene promenljive i slično. Program se pri tome ne pokreće.
+
+| | Dinamička analiza (alati 1–4) | Statička analiza (cppcheck) |
+|---|---|---|
+| Pokretanje programa | da | ne |
+| Kod koji testovi ne izvršavaju | ne vidi ga | čita ga |
+| Lažne uzbune | retke | česte |
+| Promašaji | sve što testovi ne izvrše | sve što alat ne ume da prepozna iz teksta koda |
+
+cppcheck nalaze deli po nivoima: `error` (verovatna greška), `warning` (sumnjivo), `style` (stil i suvišan kod), `performance`, `portability` i `information`. Svakom nalazu dodeljuje i broj iz kataloga **CWE** (*Common Weakness Enumeration*), na primer 476 za dereferencu NULL pokazivača.
+
+Korišćena je verzija **Cppcheck 2.13.0** (paket u Ubuntu-u 24.04), sa opcijama:
+- `--enable=all`: sve vrste provera;
+- `--inconclusive`: i nalazi u koje alat nije potpuno siguran;
+- `--std=c89`: cJSON je pisan po standardu C89;
+- `--suppress=missingIncludeSystem`: bez upozorenja o sistemskim zaglavljima, koja alatu nisu potrebna.
+
+### Rezultati
+
+cppcheck je prijavio **92 nalaza**: 69 `style`, 19 `warning`, 2 `error` i 2 `information`.
+
+Svaka vrsta nalaza je ručno proverena čitanjem koda na prijavljenim linijama (detaljno u `05-cppcheck/rezultati/razvrstavanje.md`):
+
+| Vrsta | Broj | Ocena | Obrazloženje |
+|---|---|---|---|
+| `unusedFunction` | 58 | lažna uzbuna | javne funkcije biblioteke; pozivaju ih programi korisnika, a ne fajlovi biblioteke |
+| `nullPointerRedundantCheck`, `ctunullpointer` | 18 | lažna uzbuna | odbrambene provere na NULL u internim funkcijama koje uvek dobijaju ispravan pokazivač; u `cJSON_Utils.c:1459, 1463, 1464` pokazivači su unutar petlje sigurno različiti od NULL |
+| `invalidFunctionArg` (error) | 2 | lažna uzbuna | na Windows-u cJSON namerno definiše `NAN` kao `sqrt(-1.0)` |
+| `knownConditionTrueFalse` | 1 | tačno, bezopasno | `cJSON.c:882`: uslov unutar petlje nikad ne može biti tačan (suvišna provera) |
+| `uselessAssignmentPtrArg` | 1 | tačno, bezopasno | `cJSON.c:3205`: `object = NULL;` u `cJSON_free` menja samo lokalnu kopiju pokazivača |
+| `unreadVariable`, `variableScope`, `const…Pointer` | 10 | tačno, stil | bez uticaja na ponašanje |
+| `toomanyconfigs`, `checkersReport` | 2 | obaveštenje | o radu samog alata |
+
+**Ukupno:** 78 lažnih uzbuna, 12 tačnih ali bezopasnih nalaza, 2 obaveštenja i **nijedan stvaran bag**.
+
+#### Neprovereni `malloc`: šta cppcheck ne vidi
+
+Alati 1, 2 i 4 su pokazali 6 mesta u `cJSON_Utils.c` gde se rezultat `cJSON_malloc` koristi bez provere i gde program pada kada alokacija ne uspe (234, 243, 1122 ×2, 1188, 1248). cppcheck **ni na jednoj od tih linija**, kao ni na linijama samih poziva `cJSON_malloc` (224, 242, 1120, 1175, 1246), ne prijavljuje ništa.
+
+Da bih proverila da li je razlog to što cJSON alocira preko sopstvenog `cJSON_malloc` (pokazivač na funkciju u `global_hooks`), napravila sam minimalan primer sa istom greškom i standardnim `malloc`-om (`05-cppcheck/eksperiment_malloc.c`):
+
+```c
+char *p = malloc(10);
+p[0] = '/';
+```
+
+cppcheck ni tu ne prijavljuje mogući NULL pokazivač, nego samo da se funkcija ne poziva (`unusedFunction`), uz napomenu da je aktivno 113 od 592 provere. Verzija 2.13 dakle ne pretpostavlja da `malloc` može da vrati NULL i potpuno je slepa za ovu vrstu greške, bez obzira na `cJSON_malloc`.
+
+### Poređenje sa dinamičkim alatima
+
+| | Lažni `malloc` | Valgrind | ASan + UBSan | cppcheck |
+|---|---|---|---|---|
+| Upis preko NULL posle neuspelog `malloc`-a | 6 | 6 | 6 | **0** |
+| Curenje memorije pri grešci | 13 | 13 | 13 | **0** |
+| Logički bagovi 1 i 2 | da (testovi) | ne | ne | ne |
+| Lažne uzbune | 0 | 0 | 0 | 78 |
+
+Statička analiza je pročitala ceo kod i dala mnogo nalaza, ali skoro sve su lažne uzbune ili stilske napomene, dok je stvarne greške na putanjama za obradu greške promašila. Dinamički alati su te greške pouzdano pokazali, jer su otkaz memorije stvarno izazvali. Alati se zato **dopunjuju**: statička analiza je brza i ne zahteva testove, ali njene nalaze mora da pregleda čovek i ne može se osloniti samo na nju.
+
+### Reprodukcija
+
+```bash
+./05-cppcheck/run_cppcheck.sh
+firefox 05-cppcheck/html/index.html
+```
+
+Skripta (oko 20 s) pokreće cppcheck, pravi sažetak po nivoima i vrstama, proverava linije neproverenih `malloc`-ova, pokreće eksperiment i pravi HTML izveštaj. Rezultati su u `05-cppcheck/rezultati/` (`verzija.txt`, `cppcheck.txt`, `cppcheck.xml`, `sazetak.txt`, `provera_malloc.txt`, `eksperiment_malloc.txt`, `razvrstavanje.md`), a HTML izveštaj u `05-cppcheck/html/`. Potreban je paket `cppcheck`, koji uključuje i alat `cppcheck-htmlreport`.
+
+### Zaključak
+
+- cppcheck 2.13 na cJSON-u daje 92 nalaza, od kojih nijedan nije stvaran bag. Većina su lažne uzbune, a ostalo su bezopasne stilske napomene i suvišne provere.
+- cppcheck ne otkriva neproverene rezultate `malloc`-a, ni u cJSON-u ni u minimalnom primeru, iako su to stvarni padovi potvrđeni sa tri dinamička alata.
+- Statička analiza je koristan dodatak, jer vidi i kod koji testovi ne izvršavaju, ali zahteva ručno razvrstavanje nalaza i ne može zameniti dinamičke alate.

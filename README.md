@@ -14,7 +14,7 @@
 | Kako je uključen | git submodul u folderu `cJSON/` (kod projekta se ne menja) |
 | Šta se analizira | jezgro `cJSON.c` (parsiranje, ispis, pravljenje JSON-a) i `cJSON_Utils.c` (JSON Pointer — RFC 6901, JSON Patch — RFC 6902, JSON Merge Patch — RFC 7396) |
 
-Rad je u toku: do sada su urađena 4 alata, a preostali se dodaju u nastavku.
+Rad je u toku: do sada je urađeno 5 alata, a preostali se dodaju u nastavku.
 
 | # | Alat | Folder |
 |---|---|---|
@@ -22,6 +22,7 @@ Rad je u toku: do sada su urađena 4 alata, a preostali se dodaju u nastavku.
 | 2 | Valgrind memcheck | `02-valgrind-memcheck/` |
 | 3 | libFuzzer (+ AddressSanitizer) | `03-libfuzzer/` |
 | 4 | AddressSanitizer + UndefinedBehaviorSanitizer | `04-sanitizers/` |
+| 5 | cppcheck (statička analiza) | `05-cppcheck/` |
 
 Detaljan opis postupka i rezultata nalazi se u [`ProjectAnalysisReport.md`](ProjectAnalysisReport.md).
 
@@ -43,9 +44,10 @@ Testirano na Linuxu (Ubuntu) sa:
 - GoogleTest (paket `libgtest-dev`)
 - Valgrind
 - clang 18 sa bibliotekama sanitizera (za libFuzzer i za ASan + UBSan)
+- cppcheck 2.13 (uz njega i `cppcheck-htmlreport`)
 
 ```bash
-sudo apt install build-essential cmake lcov libgtest-dev valgrind clang
+sudo apt install build-essential cmake lcov libgtest-dev valgrind clang cppcheck
 ```
 
 ## Struktura repozitorijuma
@@ -77,6 +79,11 @@ cjson-analiza/
 ├── 04-sanitizers/
 │   ├── run_sanitizers.sh
 │   └── rezultati/
+├── 05-cppcheck/
+│   ├── run_cppcheck.sh
+│   ├── eksperiment_malloc.c    minimalan primer: malloc bez provere
+│   ├── html/                   HTML izveštaj cppcheck-a
+│   └── rezultati/              uključujući ručno razvrstavanje nalaza (razvrstavanje.md)
 ├── .github/                    CI kursa i izjava o korišćenju AI alata (llm.md)
 ├── LICENSE
 ├── ProjectAnalysisReport.md
@@ -153,6 +160,16 @@ Skripta prevodi clang-om i redom:
 
 Rezultati: `04-sanitizers/rezultati/` (`opcija_*`, `postojeci_*`, `moji_*`, `malloc_otkaz.log`, `malloc_otkaz_sazetak.txt`).
 
+### Alat 5 — cppcheck (~20 s)
+
+```bash
+./05-cppcheck/run_cppcheck.sh
+firefox 05-cppcheck/html/index.html
+```
+
+Skripta pokreće cppcheck (`--enable=all --inconclusive --std=c89`) na `cJSON.c` i `cJSON_Utils.c`, pravi sažetak po nivoima i vrstama, proverava da li postoji nalaz na linijama neproverenih `malloc`-ova, pokreće minimalan eksperiment (`eksperiment_malloc.c`) i pravi HTML izveštaj.
+Rezultati: `05-cppcheck/rezultati/` (`cppcheck.txt`, `cppcheck.xml`, `sazetak.txt`, `provera_malloc.txt`, `eksperiment_malloc.txt`, `razvrstavanje.md`) i `05-cppcheck/html/`.
+
 ## Rezultati i zaključci
 
 > **Važno:** deo testova u `01-unit-tests/` **namerno pada**. Svaki takav test opisuje ispravno ponašanje po standardu i pada zato što cJSON na analiziranom commit-u nije ispravan — to je dokaz baga, ne greška u testu.
@@ -177,8 +194,9 @@ Ostala zapažanja:
 - `cJSON/valgrind.supp` sadrži samo jedno pravilo (dinamički linker na ARMv7) i ne sakriva ništa iz koda cJSON-a.
 - AddressSanitizer tokom fuzzing-a nije prijavio memorijske greške; oba nalaza fuzzera su logičke greške otkrivene proverom svojstva (round-trip).
 - Opcija `ENABLE_SANITIZERS` iz CMake-a cJSON-a **tiho izostavlja AddressSanitizer**: CMake opciju proverava prevođenjem probnog programa bez nje pri povezivanju, provera ne uspe i ASan se preskače (u biblioteci 0 ASan simbola, ostaje samo UBSan). Sa ispravno uključenim ASan + UBSan postojeći testovi (22/22) i moji testovi nemaju nijednu prijavu sanitizera na redovnim putanjama.
+- cppcheck (statička analiza) daje 92 nalaza, od kojih nijedan nije stvaran bag (78 lažnih uzbuna, 12 tačnih ali bezopasnih stilskih napomena). Neproverene `malloc`-ove ne prijavljuje — ni u cJSON-u ni u minimalnom primeru sa običnim `malloc`-om — pa je za tu vrstu greške slep; statička i dinamička analiza se dopunjuju.
 - Zaključak: visoka pokrivenost (≈90%) ne znači ispravan kod — oba logička baga nalazila su se u delovima koje postojeći testovi nisu izvršavali ili nisu proveravali.
 
 ## Dalji rad
 
-Preostali alati drugog dela (plan): cppcheck (statička analiza), perf (profajliranje), a po potrebi clang-tidy i KLEE.
+Preostali alati drugog dela (plan): perf (profajliranje), a po potrebi clang-tidy i KLEE.
