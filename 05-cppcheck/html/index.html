@@ -1,0 +1,299 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Cppcheck - HTML report - cppcheck: cJSON</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+
+    </style>
+    <script>
+      function getStyle(el, styleProp) {
+        var y;
+
+        if (el.currentStyle) {
+          y = el.currentStyle[styleProp];
+        } else if (window.getComputedStyle) {
+          y = document.defaultView.getComputedStyle(el, null).getPropertyValue(styleProp);
+        }
+
+        return y;
+      }
+
+      function toggle() {
+        var el = this.expandable_content;
+        var mark = this.expandable_marker;
+
+        if (el.style.display === "block") {
+          el.style.display = "none";
+          mark.textContent = "[+]";
+        } else {
+          el.style.display = "block";
+          mark.textContent = "[-]";
+        }
+      }
+
+      function initExpandables() {
+        var elements = document.querySelectorAll(".expandable");
+
+        for (var i = 0, len = elements.length; i < len; i++) {
+          var el = elements[i];
+          var clickable = el.querySelector("span");
+          var marker = clickable.querySelector(".marker");
+          var content = el.querySelector(".content");
+          var width = clickable.clientWidth - parseInt(getStyle(content, "padding-left")) - parseInt(getStyle(content, "padding-right"));
+          content.style.width = width + "px";
+          clickable.expandable_content = content;
+          clickable.expandable_marker = marker;
+          clickable.addEventListener("click", toggle);
+        }
+      }
+
+      function toggleDisplay(cb) {
+        var elements = document.querySelectorAll("." + cb.id);
+
+        for (var i = 0, len = elements.length; i < len; i++) {
+          elements[i].classList.toggle("id-filtered", !cb.checked);
+        }
+
+        updateFileRows();
+      }
+
+      function toggleSeverity(cb) {
+        cb.parentElement.classList.toggle("unchecked", !cb.checked);
+        var elements = document.querySelectorAll(".sev_" + cb.id);
+
+        for (var i = 0, len = elements.length; i < len; i++) {
+          elements[i].classList.toggle("severity-filtered", !cb.checked);
+        }
+
+        updateFileRows();
+      }
+
+      function toggleTool(cb) {
+        cb.parentElement.classList.toggle("unchecked", !cb.checked);
+
+        var elements;
+        if (cb.id == "clang-tidy")
+            elements = document.querySelectorAll("[class^=clang-tidy-]");
+        else
+            elements = document.querySelectorAll(".issue:not([class^=clang-tidy-])");
+
+        for (var i = 0, len = elements.length; i < len; i++) {
+          elements[i].classList.toggle("tool-filtered", !cb.checked);
+        }
+
+        updateFileRows();
+      }
+
+      function toggleAll() {
+        var elements = document.querySelectorAll(".idToggle");
+
+        // starting from 1 since 0 is the "toggle all" input
+        for (var i = 1, len = elements.length; i < len; i++) {
+          var changed = elements[i].checked != elements[0].checked;
+          if (changed) {
+            elements[i].checked = elements[0].checked;
+            toggleDisplay(elements[i]);
+          }
+        }
+      }
+
+      function filterFile(filter) {
+        var elements = document.querySelectorAll(".fileEntry");
+
+        for (var i = 0, len = elements.length; i < len; i++) {
+          var visible = elements[i].querySelector("tr").querySelector("td").textContent.toLowerCase().includes(filter.toLowerCase());
+          elements[i].classList.toggle("text-filtered", !visible);
+        }
+      }
+
+      function filterText(text) {
+        filter = text.toLowerCase();
+        var elements = document.querySelectorAll(".issue");
+
+        for (var i = 0, len = elements.length; i < len; i++) {
+          var visible = false;
+          var fields = elements[i].querySelectorAll("td");
+          for (var n = 0, num = fields.length; n < num; n++) {
+            if (fields[n].textContent.toLowerCase().includes(filter)) {
+              visible = true;
+              break;
+            }
+          }
+          elements[i].classList.toggle("text-filtered", !visible);
+        }
+
+        updateFileRows();
+      }
+
+      function updateFileRows(element) {
+        var elements = document.querySelectorAll(".fileEntry");
+
+        for (var i = 0, len = elements.length; i < len; i++) {
+          var visible = elements[i].querySelector(".issue:not(.id-filtered):not(.severity-filtered):not(.tool-filtered):not(.text-filtered)");
+          elements[i].classList.toggle("file-filtered", !visible);
+        }
+      }
+
+      window.addEventListener("load", initExpandables);
+    </script>
+  </head>
+  <body>
+    <div id="wrapper">
+    <div id="header" class="header">
+      <h1>Cppcheck report - cppcheck: cJSON</h1>
+      <div id="filters">
+
+        <label class="checkBtn"><input type="checkbox" onclick="toggleSeverity(this)" id="error"checked/>error</label>
+        <label class="checkBtn"><input type="checkbox" onclick="toggleSeverity(this)" id="warning"checked/>warning</label>
+        <label class="checkBtn disabled"><input type="checkbox" onclick="toggleSeverity(this)" id="portability"disabled/>portability</label>
+        <label class="checkBtn disabled"><input type="checkbox" onclick="toggleSeverity(this)" id="performance"disabled/>performance</label>
+        <label class="checkBtn"><input type="checkbox" onclick="toggleSeverity(this)" id="style"checked/>style</label>
+        <label class="checkBtn"><input type="checkbox" onclick="toggleSeverity(this)" id="information"checked/>information</label>
+        | 
+        <label class="checkBtn"><input type="checkbox" onclick="toggleTool(this)" id="cppcheck"checked/>cppcheck</label>
+        <label class="checkBtn disabled"><input type="checkbox" onclick="toggleTool(this)" id="clang-tidy"disabled/>clang-tidy</label>
+        | 
+        <label class="severityHeader">File: <input type="text" oninput="filterFile(this.value)"/></label>
+        <label class="severityHeader">Filter: <input type="text" oninput="filterText(this.value)"/></label>
+      </div>
+
+    </div>
+
+    <div id="menu_index">
+     <p><a href="index.html">Defect summary</a> </p>
+
+       <label><input type="checkbox" class="idToggle" onclick="toggleAll()" checked> Toggle all</label>
+       <table>
+           <tr><th>Show</th><th>#</th><th>Defect ID</th></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="unusedFunction" name="unusedFunction" checked></td><td>58</td><td>unusedFunction</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="nullPointerRedundantCheck" name="nullPointerRedundantCheck" checked></td><td>17</td><td>nullPointerRedundantCheck</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="constParameterPointer" name="constParameterPointer" checked></td><td>3</td><td>constParameterPointer</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="unreadVariable" name="unreadVariable" checked></td><td>3</td><td>unreadVariable</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="constVariablePointer" name="constVariablePointer" checked></td><td>2</td><td>constVariablePointer</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="invalidFunctionArg" name="invalidFunctionArg" checked></td><td>2</td><td>invalidFunctionArg</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="variableScope" name="variableScope" checked></td><td>2</td><td>variableScope</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="checkersReport" name="checkersReport" checked></td><td>1</td><td>checkersReport</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="ctunullpointer" name="ctunullpointer" checked></td><td>1</td><td>ctunullpointer</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="knownConditionTrueFalse" name="knownConditionTrueFalse" checked></td><td>1</td><td>knownConditionTrueFalse</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="toomanyconfigs" name="toomanyconfigs" checked></td><td>1</td><td>toomanyconfigs</td></tr>
+            <tr><td><input type="checkbox" class="idToggle" onclick="toggleDisplay(this)" id="uselessAssignmentPtrArg" name="uselessAssignmentPtrArg" checked></td><td>1</td><td>uselessAssignmentPtrArg</td></tr>
+           <tr><td></td><td>92</td><td>total</td></tr>
+       </table>
+       <p><a href="stats.html">Statistics</a></p>
+    </div>
+    <div id="content_index">
+
+       <table class="summaryTable">
+       <tr><th>Line</th><th>Id</th><th>CWE</th><th>Severity</th><th>Message</th></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="2.html"></a></td></tr>
+         <tr class="checkersReport sev_information issue"><td></td><td>checkersReport</td><td></td><td>information</td><td>Active checkers: 113/592 (use --checkers-report=&lt;filename&gt; to see details)</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="0.html">cJSON/cJSON.c</a></td></tr>
+         <tr class="toomanyconfigs sev_information issue"><td><a href="0.html#line-0">0</a></td><td>toomanyconfigs</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>information</td><td>Too many #ifdef configurations - cppcheck only checks 12 of 14 configurations. Use --force to check all configurations.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-94">94</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_GetErrorPtr&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-99">99</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_GetStringValue&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-109">109</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_GetNumberValue&apos; is never used.</td></tr>
+         <tr class="invalidFunctionArg sev_error issue"><td><a href="0.html#line-113">113</a></td><td>invalidFunctionArg</td><td><a href="https://cwe.mitre.org/data/definitions/628.html">628</a></td><td>error</td><td class="error">Invalid sqrt() argument nr 1. The value is -1 but the valid values are &apos;0.0:&apos;.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-124">124</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_Version&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-209">209</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_InitHooks&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-411">411</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_SetNumberHelper&apos; is never used.</td></tr>
+         <tr class="invalidFunctionArg sev_error issue"><td><a href="0.html#line-415">415</a></td><td>invalidFunctionArg</td><td><a href="https://cwe.mitre.org/data/definitions/628.html">628</a></td><td>error</td><td class="error">Invalid sqrt() argument nr 1. The value is -1 but the valid values are &apos;0.0:&apos;.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-435">435</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_SetValuestring&apos; is never used.</td></tr>
+         <tr class="nullPointerRedundantCheck sev_warning issue"><td><a href="0.html#line-826">826</a></td><td>nullPointerRedundantCheck</td><td><a href="https://cwe.mitre.org/data/definitions/476.html">476</a></td><td>warning</td><td class="warning">Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer.</td></tr>
+         <tr class="ctunullpointer sev_warning issue"><td><a href="0.html#line-826">826</a></td><td>ctunullpointer</td><td><a href="https://cwe.mitre.org/data/definitions/476.html">476</a></td><td>warning</td><td class="warning">Null pointer dereference: input_buffer</td></tr>
+         <tr class="nullPointerRedundantCheck sev_warning issue"><td><a href="0.html#line-827">827</a></td><td>nullPointerRedundantCheck</td><td><a href="https://cwe.mitre.org/data/definitions/476.html">476</a></td><td>warning</td><td class="warning">Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer.</td></tr>
+         <tr class="nullPointerRedundantCheck sev_warning issue"><td><a href="0.html#line-832">832</a></td><td>nullPointerRedundantCheck</td><td><a href="https://cwe.mitre.org/data/definitions/476.html">476</a></td><td>warning</td><td class="warning">Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer.</td></tr>
+         <tr class="knownConditionTrueFalse sev_style issue"><td><a href="0.html#line-882">882</a></td><td>knownConditionTrueFalse</td><td><a href="https://cwe.mitre.org/data/definitions/570.html">570</a></td><td>style</td><td>Condition &apos;(input_end-input_pointer)&lt;1&apos; is always false</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-1227">1227</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_Parse&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-1232">1232</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_ParseWithLength&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-1307">1307</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_Print&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-1312">1312</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_PrintUnformatted&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-1317">1317</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_PrintBuffered&apos; is never used.</td></tr>
+         <tr class="constParameterPointer sev_style issue"><td><a href="0.html#line-1348">1348</a></td><td>constParameterPointer</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Parameter &apos;item&apos; can be declared as pointer to const</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-1348">1348</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_PrintPreallocated&apos; is never used.</td></tr>
+         <tr class="nullPointerRedundantCheck sev_warning issue"><td><a href="0.html#line-1502">1502</a></td><td>nullPointerRedundantCheck</td><td><a href="https://cwe.mitre.org/data/definitions/476.html">476</a></td><td>warning</td><td class="warning">Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer.</td></tr>
+         <tr class="nullPointerRedundantCheck sev_warning issue"><td><a href="0.html#line-1506">1506</a></td><td>nullPointerRedundantCheck</td><td><a href="https://cwe.mitre.org/data/definitions/476.html">476</a></td><td>warning</td><td class="warning">Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer.</td></tr>
+         <tr class="nullPointerRedundantCheck sev_warning issue"><td><a href="0.html#line-1508">1508</a></td><td>nullPointerRedundantCheck</td><td><a href="https://cwe.mitre.org/data/definitions/476.html">476</a></td><td>warning</td><td class="warning">Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer.</td></tr>
+         <tr class="nullPointerRedundantCheck sev_warning issue"><td><a href="0.html#line-1514">1514</a></td><td>nullPointerRedundantCheck</td><td><a href="https://cwe.mitre.org/data/definitions/476.html">476</a></td><td>warning</td><td class="warning">Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer.</td></tr>
+         <tr class="nullPointerRedundantCheck sev_warning issue"><td><a href="0.html#line-1525">1525</a></td><td>nullPointerRedundantCheck</td><td><a href="https://cwe.mitre.org/data/definitions/476.html">476</a></td><td>warning</td><td class="warning">Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer.</td></tr>
+         <tr class="unreadVariable sev_style issue"><td><a href="0.html#line-1598">1598</a></td><td>unreadVariable</td><td><a href="https://cwe.mitre.org/data/definitions/563.html">563</a></td><td>style</td><td>Variable &apos;length&apos; is assigned a value that is never used.</td></tr>
+         <tr class="nullPointerRedundantCheck sev_warning issue"><td><a href="0.html#line-1667">1667</a></td><td>nullPointerRedundantCheck</td><td><a href="https://cwe.mitre.org/data/definitions/476.html">476</a></td><td>warning</td><td class="warning">Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer.</td></tr>
+         <tr class="nullPointerRedundantCheck sev_warning issue"><td><a href="0.html#line-1671">1671</a></td><td>nullPointerRedundantCheck</td><td><a href="https://cwe.mitre.org/data/definitions/476.html">476</a></td><td>warning</td><td class="warning">Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer.</td></tr>
+         <tr class="nullPointerRedundantCheck sev_warning issue"><td><a href="0.html#line-1678">1678</a></td><td>nullPointerRedundantCheck</td><td><a href="https://cwe.mitre.org/data/definitions/476.html">476</a></td><td>warning</td><td class="warning">Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer.</td></tr>
+         <tr class="nullPointerRedundantCheck sev_warning issue"><td><a href="0.html#line-1688">1688</a></td><td>nullPointerRedundantCheck</td><td><a href="https://cwe.mitre.org/data/definitions/476.html">476</a></td><td>warning</td><td class="warning">Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer.</td></tr>
+         <tr class="nullPointerRedundantCheck sev_warning issue"><td><a href="0.html#line-1693">1693</a></td><td>nullPointerRedundantCheck</td><td><a href="https://cwe.mitre.org/data/definitions/476.html">476</a></td><td>warning</td><td class="warning">Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer.</td></tr>
+         <tr class="nullPointerRedundantCheck sev_warning issue"><td><a href="0.html#line-1724">1724</a></td><td>nullPointerRedundantCheck</td><td><a href="https://cwe.mitre.org/data/definitions/476.html">476</a></td><td>warning</td><td class="warning">Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-1899">1899</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_GetArraySize&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-1941">1941</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_GetArrayItem&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-1993">1993</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_HasObjectItem&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2125">2125</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_AddItemToObjectCS&apos; is never used.</td></tr>
+         <tr class="constParameterPointer sev_style issue"><td><a href="0.html#line-2130">2130</a></td><td>constParameterPointer</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Parameter &apos;item&apos; can be declared as pointer to const</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2130">2130</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_AddItemReferenceToArray&apos; is never used.</td></tr>
+         <tr class="constParameterPointer sev_style issue"><td><a href="0.html#line-2140">2140</a></td><td>constParameterPointer</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Parameter &apos;item&apos; can be declared as pointer to const</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2140">2140</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_AddItemReferenceToObject&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2150">2150</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_AddNullToObject&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2162">2162</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_AddTrueToObject&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2174">2174</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_AddFalseToObject&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2186">2186</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_AddBoolToObject&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2198">2198</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_AddNumberToObject&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2210">2210</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_AddStringToObject&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2222">2222</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_AddRawToObject&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2234">2234</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_AddObjectToObject&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2246">2246</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_AddArrayToObject&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2304">2304</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_DeleteItemFromArray&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2334">2334</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_InsertItemInArray&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2417">2417</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_ReplaceItemInArray&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2450">2450</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_ReplaceItemInObject&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2455">2455</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_ReplaceItemInObjectCaseSensitive&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2548">2548</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_CreateStringReference&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2560">2560</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_CreateObjectReference&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2571">2571</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_CreateArrayReference&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2621">2621</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_CreateIntArray&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2661">2661</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_CreateFloatArray&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2701">2701</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_CreateDoubleArray&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2741">2741</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_CreateStringArray&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2924">2924</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_Minify&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2972">2972</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_IsInvalid&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2982">2982</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_IsFalse&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-2992">2992</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_IsTrue&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-3003">3003</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_IsBool&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="0.html#line-3062">3062</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSON_IsRaw&apos; is never used.</td></tr>
+         <tr class="uselessAssignmentPtrArg sev_warning issue"><td><a href="0.html#line-3205">3205</a></td><td>uselessAssignmentPtrArg</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>warning</td><td class="warning">Assignment of function parameter has no effect outside the function. Did you forget dereferencing it?</td></tr>
+      <tbody class="fileEntry">
+       <tr><td colspan="5"><a href="1.html">cJSON/cJSON_Utils.c</a></td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="1.html#line-348">348</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSONUtils_GetPointer&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="1.html#line-353">353</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSONUtils_GetPointerCaseSensitive&apos; is never used.</td></tr>
+         <tr class="constVariablePointer sev_style issue"><td><a href="1.html#line-744">744</a></td><td>constVariablePointer</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Variable &apos;operation&apos; can be declared as pointer to const</td></tr>
+         <tr class="constVariablePointer sev_style issue"><td><a href="1.html#line-908">908</a></td><td>constVariablePointer</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>Variable &apos;from&apos; can be declared as pointer to const</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="1.html#line-1038">1038</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSONUtils_ApplyPatches&apos; is never used.</td></tr>
+         <tr class="variableScope sev_style issue"><td><a href="1.html#line-1041">1041</a></td><td>variableScope</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>The scope of the variable &apos;status&apos; can be reduced.</td></tr>
+         <tr class="unreadVariable sev_style issue"><td><a href="1.html#line-1041">1041</a></td><td>unreadVariable</td><td><a href="https://cwe.mitre.org/data/definitions/563.html">563</a></td><td>style</td><td>Variable &apos;status&apos; is assigned a value that is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="1.html#line-1067">1067</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSONUtils_ApplyPatchesCaseSensitive&apos; is never used.</td></tr>
+         <tr class="variableScope sev_style issue"><td><a href="1.html#line-1070">1070</a></td><td>variableScope</td><td><a href="https://cwe.mitre.org/data/definitions/398.html">398</a></td><td>style</td><td>The scope of the variable &apos;status&apos; can be reduced.</td></tr>
+         <tr class="unreadVariable sev_style issue"><td><a href="1.html#line-1070">1070</a></td><td>unreadVariable</td><td><a href="https://cwe.mitre.org/data/definitions/563.html">563</a></td><td>style</td><td>Variable &apos;status&apos; is assigned a value that is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="1.html#line-1136">1136</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSONUtils_AddPatchToArray&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="1.html#line-1281">1281</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSONUtils_GeneratePatches&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="1.html#line-1296">1296</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSONUtils_GeneratePatchesCaseSensitive&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="1.html#line-1311">1311</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSONUtils_SortObject&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="1.html#line-1316">1316</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSONUtils_SortObjectCaseSensitive&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="1.html#line-1385">1385</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSONUtils_MergePatch&apos; is never used.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="1.html#line-1390">1390</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSONUtils_MergePatchCaseSensitive&apos; is never used.</td></tr>
+         <tr class="nullPointerRedundantCheck sev_warning issue"><td><a href="1.html#line-1459">1459</a></td><td>nullPointerRedundantCheck</td><td><a href="https://cwe.mitre.org/data/definitions/476.html">476</a></td><td>warning</td><td class="warning">Either the condition &apos;to_child!=NULL&apos; is redundant or there is possible null pointer dereference: to_child.</td></tr>
+         <tr class="nullPointerRedundantCheck sev_warning issue"><td><a href="1.html#line-1463">1463</a></td><td>nullPointerRedundantCheck</td><td><a href="https://cwe.mitre.org/data/definitions/476.html">476</a></td><td>warning</td><td class="warning">Either the condition &apos;from_child!=NULL&apos; is redundant or there is possible null pointer dereference: from_child.</td></tr>
+         <tr class="nullPointerRedundantCheck sev_warning issue"><td><a href="1.html#line-1464">1464</a></td><td>nullPointerRedundantCheck</td><td><a href="https://cwe.mitre.org/data/definitions/476.html">476</a></td><td>warning</td><td class="warning">Either the condition &apos;to_child!=NULL&apos; is redundant or there is possible null pointer dereference: to_child.</td></tr>
+         <tr class="unusedFunction sev_style issue"><td><a href="1.html#line-1482">1482</a></td><td>unusedFunction</td><td><a href="https://cwe.mitre.org/data/definitions/561.html">561</a></td><td>style</td><td>The function &apos;cJSONUtils_GenerateMergePatchCaseSensitive&apos; is never used.</td></tr>
+      </tbody>
+       </table>
+    </div>
+    <div id="footer" class="footer">
+      <p>
+        Created by Cppcheck 2.13.0 (<a href="https://cppcheck.sourceforge.io">Sourceforge</a>, <a href="irc://irc.freenode.net/cppcheck">IRC</a>)
+      </p>
+    </div>
+    </div>
+  </body>
+</html>

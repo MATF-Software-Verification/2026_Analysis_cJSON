@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<results version="2">
+    <cppcheck version="2.13.0"/>
+    <errors>
+        <error id="toomanyconfigs" severity="information" msg="Too many #ifdef configurations - cppcheck only checks 12 of 14 configurations. Use --force to check all configurations." verbose="The checking of the file will be interrupted because there are too many #ifdef configurations. Checking of all #ifdef configurations can be forced by --force command line option or from GUI preferences. However that may increase the checking time." cwe="398">
+            <location file="cJSON/cJSON.c" line="0" column="0"/>
+        </error>
+        <error id="uselessAssignmentPtrArg" severity="warning" msg="Assignment of function parameter has no effect outside the function. Did you forget dereferencing it?" verbose="Assignment of function parameter has no effect outside the function. Did you forget dereferencing it?" cwe="398" file0="cJSON/cJSON.c">
+            <location file="cJSON/cJSON.c" line="3205" column="5"/>
+        </error>
+        <error id="knownConditionTrueFalse" severity="style" msg="Condition &apos;(input_end-input_pointer)&lt;1&apos; is always false" verbose="Condition &apos;(input_end-input_pointer)&lt;1&apos; is always false" cwe="570" file0="cJSON/cJSON.c">
+            <location file="cJSON/cJSON.c" line="882" column="45" info="Condition &apos;(input_end-input_pointer)&lt;1&apos; is always false"/>
+            <location file="cJSON/cJSON.c" line="872" column="26" info="Assuming that condition &apos;input_pointer&lt;input_end&apos; is not redundant"/>
+        </error>
+        <error id="nullPointerRedundantCheck" severity="warning" msg="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." verbose="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." cwe="476" file0="cJSON/cJSON.c">
+            <location file="cJSON/cJSON.c" line="826" column="42" info="Null pointer dereference"/>
+            <location file="cJSON/cJSON.c" line="1726" column="41" info="Calling function &apos;parse_string&apos;, 2nd argument &apos;input_buffer&apos; value is 0"/>
+            <location file="cJSON/cJSON.c" line="1736" column="13" info="Assuming that condition &apos;input_buffer!=NULL&apos; is not redundant"/>
+            <symbol>input_buffer</symbol>
+        </error>
+        <error id="nullPointerRedundantCheck" severity="warning" msg="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." verbose="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." cwe="476" file0="cJSON/cJSON.c">
+            <location file="cJSON/cJSON.c" line="827" column="38" info="Null pointer dereference"/>
+            <location file="cJSON/cJSON.c" line="1726" column="41" info="Calling function &apos;parse_string&apos;, 2nd argument &apos;input_buffer&apos; value is 0"/>
+            <location file="cJSON/cJSON.c" line="1736" column="13" info="Assuming that condition &apos;input_buffer!=NULL&apos; is not redundant"/>
+            <symbol>input_buffer</symbol>
+        </error>
+        <error id="nullPointerRedundantCheck" severity="warning" msg="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." verbose="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." cwe="476" file0="cJSON/cJSON.c">
+            <location file="cJSON/cJSON.c" line="832" column="9" info="Null pointer dereference"/>
+            <location file="cJSON/cJSON.c" line="1726" column="41" info="Calling function &apos;parse_string&apos;, 2nd argument &apos;input_buffer&apos; value is 0"/>
+            <location file="cJSON/cJSON.c" line="1736" column="13" info="Assuming that condition &apos;input_buffer!=NULL&apos; is not redundant"/>
+            <symbol>input_buffer</symbol>
+        </error>
+        <error id="nullPointerRedundantCheck" severity="warning" msg="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." verbose="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." cwe="476" file0="cJSON/cJSON.c">
+            <location file="cJSON/cJSON.c" line="1502" column="9" info="Null pointer dereference"/>
+            <location file="cJSON/cJSON.c" line="1516" column="9" info="Assuming that condition &apos;input_buffer!=NULL&apos; is not redundant"/>
+            <symbol>input_buffer</symbol>
+        </error>
+        <error id="nullPointerRedundantCheck" severity="warning" msg="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." verbose="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." cwe="476" file0="cJSON/cJSON.c">
+            <location file="cJSON/cJSON.c" line="1506" column="5" info="Null pointer dereference"/>
+            <location file="cJSON/cJSON.c" line="1516" column="9" info="Assuming that condition &apos;input_buffer!=NULL&apos; is not redundant"/>
+            <symbol>input_buffer</symbol>
+        </error>
+        <error id="nullPointerRedundantCheck" severity="warning" msg="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." verbose="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." cwe="476" file0="cJSON/cJSON.c">
+            <location file="cJSON/cJSON.c" line="1508" column="9" info="Null pointer dereference"/>
+            <location file="cJSON/cJSON.c" line="1516" column="9" info="Assuming that condition &apos;input_buffer!=NULL&apos; is not redundant"/>
+            <symbol>input_buffer</symbol>
+        </error>
+        <error id="nullPointerRedundantCheck" severity="warning" msg="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." verbose="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." cwe="476" file0="cJSON/cJSON.c">
+            <location file="cJSON/cJSON.c" line="1514" column="5" info="Null pointer dereference"/>
+            <location file="cJSON/cJSON.c" line="1516" column="9" info="Assuming that condition &apos;input_buffer!=NULL&apos; is not redundant"/>
+            <symbol>input_buffer</symbol>
+        </error>
+        <error id="nullPointerRedundantCheck" severity="warning" msg="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." verbose="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." cwe="476" file0="cJSON/cJSON.c">
+            <location file="cJSON/cJSON.c" line="1525" column="9" info="Null pointer dereference"/>
+            <location file="cJSON/cJSON.c" line="1523" column="9" info="Assuming that condition &apos;input_buffer!=NULL&apos; is not redundant"/>
+            <symbol>input_buffer</symbol>
+        </error>
+        <error id="nullPointerRedundantCheck" severity="warning" msg="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." verbose="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." cwe="476" file0="cJSON/cJSON.c">
+            <location file="cJSON/cJSON.c" line="1667" column="9" info="Null pointer dereference"/>
+            <location file="cJSON/cJSON.c" line="1673" column="9" info="Assuming that condition &apos;input_buffer!=NULL&apos; is not redundant"/>
+            <symbol>input_buffer</symbol>
+        </error>
+        <error id="nullPointerRedundantCheck" severity="warning" msg="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." verbose="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." cwe="476" file0="cJSON/cJSON.c">
+            <location file="cJSON/cJSON.c" line="1671" column="5" info="Null pointer dereference"/>
+            <location file="cJSON/cJSON.c" line="1673" column="9" info="Assuming that condition &apos;input_buffer!=NULL&apos; is not redundant"/>
+            <symbol>input_buffer</symbol>
+        </error>
+        <error id="nullPointerRedundantCheck" severity="warning" msg="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." verbose="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." cwe="476" file0="cJSON/cJSON.c">
+            <location file="cJSON/cJSON.c" line="1678" column="5" info="Null pointer dereference"/>
+            <location file="cJSON/cJSON.c" line="1680" column="9" info="Assuming that condition &apos;input_buffer!=NULL&apos; is not redundant"/>
+            <symbol>input_buffer</symbol>
+        </error>
+        <error id="nullPointerRedundantCheck" severity="warning" msg="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." verbose="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." cwe="476" file0="cJSON/cJSON.c">
+            <location file="cJSON/cJSON.c" line="1688" column="9" info="Null pointer dereference"/>
+            <location file="cJSON/cJSON.c" line="1686" column="9" info="Assuming that condition &apos;input_buffer!=NULL&apos; is not redundant"/>
+            <symbol>input_buffer</symbol>
+        </error>
+        <error id="nullPointerRedundantCheck" severity="warning" msg="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." verbose="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." cwe="476" file0="cJSON/cJSON.c">
+            <location file="cJSON/cJSON.c" line="1693" column="5" info="Null pointer dereference"/>
+            <location file="cJSON/cJSON.c" line="1718" column="13" info="Assuming that condition &apos;input_buffer!=NULL&apos; is not redundant"/>
+            <symbol>input_buffer</symbol>
+        </error>
+        <error id="nullPointerRedundantCheck" severity="warning" msg="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." verbose="Either the condition &apos;input_buffer!=NULL&apos; is redundant or there is possible null pointer dereference: input_buffer." cwe="476" file0="cJSON/cJSON.c">
+            <location file="cJSON/cJSON.c" line="1724" column="9" info="Null pointer dereference"/>
+            <location file="cJSON/cJSON.c" line="1736" column="13" info="Assuming that condition &apos;input_buffer!=NULL&apos; is not redundant"/>
+            <symbol>input_buffer</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;item&apos; can be declared as pointer to const" verbose="Parameter &apos;item&apos; can be declared as pointer to const" cwe="398" file0="cJSON/cJSON.c">
+            <location file="cJSON/cJSON.c" line="1348" column="57" info="Parameter &apos;item&apos; can be declared as pointer to const"/>
+            <symbol>item</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;item&apos; can be declared as pointer to const" verbose="Parameter &apos;item&apos; can be declared as pointer to const" cwe="398" file0="cJSON/cJSON.c">
+            <location file="cJSON/cJSON.c" line="2130" column="77" info="Parameter &apos;item&apos; can be declared as pointer to const"/>
+            <symbol>item</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;item&apos; can be declared as pointer to const" verbose="Parameter &apos;item&apos; can be declared as pointer to const" cwe="398" file0="cJSON/cJSON.c">
+            <location file="cJSON/cJSON.c" line="2140" column="99" info="Parameter &apos;item&apos; can be declared as pointer to const"/>
+            <symbol>item</symbol>
+        </error>
+        <error id="unreadVariable" severity="style" msg="Variable &apos;length&apos; is assigned a value that is never used." verbose="Variable &apos;length&apos; is assigned a value that is never used." cwe="563" file0="cJSON/cJSON.c">
+            <location file="cJSON/cJSON.c" line="1598" column="19"/>
+            <symbol>length</symbol>
+        </error>
+        <error id="invalidFunctionArg" severity="error" msg="Invalid sqrt() argument nr 1. The value is -1 but the valid values are &apos;0.0:&apos;." verbose="Invalid sqrt() argument nr 1. The value is -1 but the valid values are &apos;0.0:&apos;." cwe="628" file0="cJSON/cJSON.c">
+            <location file="cJSON/cJSON.c" line="113" column="25" info="Invalid argument"/>
+            <symbol>sqrt</symbol>
+        </error>
+        <error id="invalidFunctionArg" severity="error" msg="Invalid sqrt() argument nr 1. The value is -1 but the valid values are &apos;0.0:&apos;." verbose="Invalid sqrt() argument nr 1. The value is -1 but the valid values are &apos;0.0:&apos;." cwe="628" file0="cJSON/cJSON.c">
+            <location file="cJSON/cJSON.c" line="415" column="24" info="Invalid argument"/>
+            <symbol>sqrt</symbol>
+        </error>
+        <error id="nullPointerRedundantCheck" severity="warning" msg="Either the condition &apos;to_child!=NULL&apos; is redundant or there is possible null pointer dereference: to_child." verbose="Either the condition &apos;to_child!=NULL&apos; is redundant or there is possible null pointer dereference: to_child." cwe="476" file0="cJSON/cJSON_Utils.c">
+            <location file="cJSON/cJSON_Utils.c" line="1459" column="46" info="Null pointer dereference"/>
+            <location file="cJSON/cJSON_Utils.c" line="1425" column="26" info="Assuming that condition &apos;to_child!=NULL&apos; is not redundant"/>
+            <symbol>to_child</symbol>
+        </error>
+        <error id="nullPointerRedundantCheck" severity="warning" msg="Either the condition &apos;from_child!=NULL&apos; is redundant or there is possible null pointer dereference: from_child." verbose="Either the condition &apos;from_child!=NULL&apos; is redundant or there is possible null pointer dereference: from_child." cwe="476" file0="cJSON/cJSON_Utils.c">
+            <location file="cJSON/cJSON_Utils.c" line="1463" column="26" info="Null pointer dereference"/>
+            <location file="cJSON/cJSON_Utils.c" line="1423" column="24" info="Assuming that condition &apos;from_child!=NULL&apos; is not redundant"/>
+            <symbol>from_child</symbol>
+        </error>
+        <error id="nullPointerRedundantCheck" severity="warning" msg="Either the condition &apos;to_child!=NULL&apos; is redundant or there is possible null pointer dereference: to_child." verbose="Either the condition &apos;to_child!=NULL&apos; is redundant or there is possible null pointer dereference: to_child." cwe="476" file0="cJSON/cJSON_Utils.c">
+            <location file="cJSON/cJSON_Utils.c" line="1464" column="24" info="Null pointer dereference"/>
+            <location file="cJSON/cJSON_Utils.c" line="1425" column="26" info="Assuming that condition &apos;to_child!=NULL&apos; is not redundant"/>
+            <symbol>to_child</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;status&apos; can be reduced." verbose="The scope of the variable &apos;status&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="cJSON/cJSON_Utils.c">
+            <location file="cJSON/cJSON_Utils.c" line="1041" column="9"/>
+            <symbol>status</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;status&apos; can be reduced." verbose="The scope of the variable &apos;status&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="cJSON/cJSON_Utils.c">
+            <location file="cJSON/cJSON_Utils.c" line="1070" column="9"/>
+            <symbol>status</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;operation&apos; can be declared as pointer to const" verbose="Variable &apos;operation&apos; can be declared as pointer to const" cwe="398" file0="cJSON/cJSON_Utils.c">
+            <location file="cJSON/cJSON_Utils.c" line="744" column="12" info="Variable &apos;operation&apos; can be declared as pointer to const"/>
+            <symbol>operation</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;from&apos; can be declared as pointer to const" verbose="Variable &apos;from&apos; can be declared as pointer to const" cwe="398" file0="cJSON/cJSON_Utils.c">
+            <location file="cJSON/cJSON_Utils.c" line="908" column="16" info="Variable &apos;from&apos; can be declared as pointer to const"/>
+            <symbol>from</symbol>
+        </error>
+        <error id="unreadVariable" severity="style" msg="Variable &apos;status&apos; is assigned a value that is never used." verbose="Variable &apos;status&apos; is assigned a value that is never used." cwe="563" file0="cJSON/cJSON_Utils.c">
+            <location file="cJSON/cJSON_Utils.c" line="1041" column="16"/>
+            <symbol>status</symbol>
+        </error>
+        <error id="unreadVariable" severity="style" msg="Variable &apos;status&apos; is assigned a value that is never used." verbose="Variable &apos;status&apos; is assigned a value that is never used." cwe="563" file0="cJSON/cJSON_Utils.c">
+            <location file="cJSON/cJSON_Utils.c" line="1070" column="16"/>
+            <symbol>status</symbol>
+        </error>
+        <error id="ctunullpointer" severity="warning" msg="Null pointer dereference: input_buffer" verbose="Null pointer dereference: input_buffer" cwe="476">
+            <location file="cJSON/cJSON.c" line="826" column="42" info="Dereferencing argument input_buffer that is null"/>
+            <location file="cJSON/cJSON.c" line="1726" column="26" info="Calling function parse_string, 2nd argument is null"/>
+            <location file="cJSON/cJSON.c" line="1736" column="13" info="Assuming that condition &apos;input_buffer!=NULL&apos; is not redundant"/>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_GetErrorPtr&apos; is never used." verbose="The function &apos;cJSON_GetErrorPtr&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="94" column="0"/>
+            <symbol>cJSON_GetErrorPtr</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_GetStringValue&apos; is never used." verbose="The function &apos;cJSON_GetStringValue&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="99" column="0"/>
+            <symbol>cJSON_GetStringValue</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_GetNumberValue&apos; is never used." verbose="The function &apos;cJSON_GetNumberValue&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="109" column="0"/>
+            <symbol>cJSON_GetNumberValue</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_Version&apos; is never used." verbose="The function &apos;cJSON_Version&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="124" column="0"/>
+            <symbol>cJSON_Version</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_InitHooks&apos; is never used." verbose="The function &apos;cJSON_InitHooks&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="209" column="0"/>
+            <symbol>cJSON_InitHooks</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_SetNumberHelper&apos; is never used." verbose="The function &apos;cJSON_SetNumberHelper&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="411" column="0"/>
+            <symbol>cJSON_SetNumberHelper</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_SetValuestring&apos; is never used." verbose="The function &apos;cJSON_SetValuestring&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="435" column="0"/>
+            <symbol>cJSON_SetValuestring</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_Parse&apos; is never used." verbose="The function &apos;cJSON_Parse&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="1227" column="0"/>
+            <symbol>cJSON_Parse</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_ParseWithLength&apos; is never used." verbose="The function &apos;cJSON_ParseWithLength&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="1232" column="0"/>
+            <symbol>cJSON_ParseWithLength</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_Print&apos; is never used." verbose="The function &apos;cJSON_Print&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="1307" column="0"/>
+            <symbol>cJSON_Print</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_PrintUnformatted&apos; is never used." verbose="The function &apos;cJSON_PrintUnformatted&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="1312" column="0"/>
+            <symbol>cJSON_PrintUnformatted</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_PrintBuffered&apos; is never used." verbose="The function &apos;cJSON_PrintBuffered&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="1317" column="0"/>
+            <symbol>cJSON_PrintBuffered</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_PrintPreallocated&apos; is never used." verbose="The function &apos;cJSON_PrintPreallocated&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="1348" column="0"/>
+            <symbol>cJSON_PrintPreallocated</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_GetArraySize&apos; is never used." verbose="The function &apos;cJSON_GetArraySize&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="1899" column="0"/>
+            <symbol>cJSON_GetArraySize</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_GetArrayItem&apos; is never used." verbose="The function &apos;cJSON_GetArrayItem&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="1941" column="0"/>
+            <symbol>cJSON_GetArrayItem</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_HasObjectItem&apos; is never used." verbose="The function &apos;cJSON_HasObjectItem&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="1993" column="0"/>
+            <symbol>cJSON_HasObjectItem</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_AddItemToObjectCS&apos; is never used." verbose="The function &apos;cJSON_AddItemToObjectCS&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2125" column="0"/>
+            <symbol>cJSON_AddItemToObjectCS</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_AddItemReferenceToArray&apos; is never used." verbose="The function &apos;cJSON_AddItemReferenceToArray&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2130" column="0"/>
+            <symbol>cJSON_AddItemReferenceToArray</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_AddItemReferenceToObject&apos; is never used." verbose="The function &apos;cJSON_AddItemReferenceToObject&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2140" column="0"/>
+            <symbol>cJSON_AddItemReferenceToObject</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_AddNullToObject&apos; is never used." verbose="The function &apos;cJSON_AddNullToObject&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2150" column="0"/>
+            <symbol>cJSON_AddNullToObject</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_AddTrueToObject&apos; is never used." verbose="The function &apos;cJSON_AddTrueToObject&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2162" column="0"/>
+            <symbol>cJSON_AddTrueToObject</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_AddFalseToObject&apos; is never used." verbose="The function &apos;cJSON_AddFalseToObject&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2174" column="0"/>
+            <symbol>cJSON_AddFalseToObject</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_AddBoolToObject&apos; is never used." verbose="The function &apos;cJSON_AddBoolToObject&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2186" column="0"/>
+            <symbol>cJSON_AddBoolToObject</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_AddNumberToObject&apos; is never used." verbose="The function &apos;cJSON_AddNumberToObject&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2198" column="0"/>
+            <symbol>cJSON_AddNumberToObject</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_AddStringToObject&apos; is never used." verbose="The function &apos;cJSON_AddStringToObject&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2210" column="0"/>
+            <symbol>cJSON_AddStringToObject</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_AddRawToObject&apos; is never used." verbose="The function &apos;cJSON_AddRawToObject&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2222" column="0"/>
+            <symbol>cJSON_AddRawToObject</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_AddObjectToObject&apos; is never used." verbose="The function &apos;cJSON_AddObjectToObject&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2234" column="0"/>
+            <symbol>cJSON_AddObjectToObject</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_AddArrayToObject&apos; is never used." verbose="The function &apos;cJSON_AddArrayToObject&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2246" column="0"/>
+            <symbol>cJSON_AddArrayToObject</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_DeleteItemFromArray&apos; is never used." verbose="The function &apos;cJSON_DeleteItemFromArray&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2304" column="0"/>
+            <symbol>cJSON_DeleteItemFromArray</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_InsertItemInArray&apos; is never used." verbose="The function &apos;cJSON_InsertItemInArray&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2334" column="0"/>
+            <symbol>cJSON_InsertItemInArray</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_ReplaceItemInArray&apos; is never used." verbose="The function &apos;cJSON_ReplaceItemInArray&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2417" column="0"/>
+            <symbol>cJSON_ReplaceItemInArray</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_ReplaceItemInObject&apos; is never used." verbose="The function &apos;cJSON_ReplaceItemInObject&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2450" column="0"/>
+            <symbol>cJSON_ReplaceItemInObject</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_ReplaceItemInObjectCaseSensitive&apos; is never used." verbose="The function &apos;cJSON_ReplaceItemInObjectCaseSensitive&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2455" column="0"/>
+            <symbol>cJSON_ReplaceItemInObjectCaseSensitive</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_CreateStringReference&apos; is never used." verbose="The function &apos;cJSON_CreateStringReference&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2548" column="0"/>
+            <symbol>cJSON_CreateStringReference</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_CreateObjectReference&apos; is never used." verbose="The function &apos;cJSON_CreateObjectReference&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2560" column="0"/>
+            <symbol>cJSON_CreateObjectReference</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_CreateArrayReference&apos; is never used." verbose="The function &apos;cJSON_CreateArrayReference&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2571" column="0"/>
+            <symbol>cJSON_CreateArrayReference</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_CreateIntArray&apos; is never used." verbose="The function &apos;cJSON_CreateIntArray&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2621" column="0"/>
+            <symbol>cJSON_CreateIntArray</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_CreateFloatArray&apos; is never used." verbose="The function &apos;cJSON_CreateFloatArray&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2661" column="0"/>
+            <symbol>cJSON_CreateFloatArray</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_CreateDoubleArray&apos; is never used." verbose="The function &apos;cJSON_CreateDoubleArray&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2701" column="0"/>
+            <symbol>cJSON_CreateDoubleArray</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_CreateStringArray&apos; is never used." verbose="The function &apos;cJSON_CreateStringArray&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2741" column="0"/>
+            <symbol>cJSON_CreateStringArray</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_Minify&apos; is never used." verbose="The function &apos;cJSON_Minify&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2924" column="0"/>
+            <symbol>cJSON_Minify</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_IsInvalid&apos; is never used." verbose="The function &apos;cJSON_IsInvalid&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2972" column="0"/>
+            <symbol>cJSON_IsInvalid</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_IsFalse&apos; is never used." verbose="The function &apos;cJSON_IsFalse&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2982" column="0"/>
+            <symbol>cJSON_IsFalse</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_IsTrue&apos; is never used." verbose="The function &apos;cJSON_IsTrue&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="2992" column="0"/>
+            <symbol>cJSON_IsTrue</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_IsBool&apos; is never used." verbose="The function &apos;cJSON_IsBool&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="3003" column="0"/>
+            <symbol>cJSON_IsBool</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSON_IsRaw&apos; is never used." verbose="The function &apos;cJSON_IsRaw&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON.c" line="3062" column="0"/>
+            <symbol>cJSON_IsRaw</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSONUtils_GetPointer&apos; is never used." verbose="The function &apos;cJSONUtils_GetPointer&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON_Utils.c" line="348" column="0"/>
+            <symbol>cJSONUtils_GetPointer</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSONUtils_GetPointerCaseSensitive&apos; is never used." verbose="The function &apos;cJSONUtils_GetPointerCaseSensitive&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON_Utils.c" line="353" column="0"/>
+            <symbol>cJSONUtils_GetPointerCaseSensitive</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSONUtils_ApplyPatches&apos; is never used." verbose="The function &apos;cJSONUtils_ApplyPatches&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON_Utils.c" line="1038" column="0"/>
+            <symbol>cJSONUtils_ApplyPatches</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSONUtils_ApplyPatchesCaseSensitive&apos; is never used." verbose="The function &apos;cJSONUtils_ApplyPatchesCaseSensitive&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON_Utils.c" line="1067" column="0"/>
+            <symbol>cJSONUtils_ApplyPatchesCaseSensitive</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSONUtils_AddPatchToArray&apos; is never used." verbose="The function &apos;cJSONUtils_AddPatchToArray&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON_Utils.c" line="1136" column="0"/>
+            <symbol>cJSONUtils_AddPatchToArray</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSONUtils_GeneratePatches&apos; is never used." verbose="The function &apos;cJSONUtils_GeneratePatches&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON_Utils.c" line="1281" column="0"/>
+            <symbol>cJSONUtils_GeneratePatches</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSONUtils_GeneratePatchesCaseSensitive&apos; is never used." verbose="The function &apos;cJSONUtils_GeneratePatchesCaseSensitive&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON_Utils.c" line="1296" column="0"/>
+            <symbol>cJSONUtils_GeneratePatchesCaseSensitive</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSONUtils_SortObject&apos; is never used." verbose="The function &apos;cJSONUtils_SortObject&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON_Utils.c" line="1311" column="0"/>
+            <symbol>cJSONUtils_SortObject</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSONUtils_SortObjectCaseSensitive&apos; is never used." verbose="The function &apos;cJSONUtils_SortObjectCaseSensitive&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON_Utils.c" line="1316" column="0"/>
+            <symbol>cJSONUtils_SortObjectCaseSensitive</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSONUtils_MergePatch&apos; is never used." verbose="The function &apos;cJSONUtils_MergePatch&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON_Utils.c" line="1385" column="0"/>
+            <symbol>cJSONUtils_MergePatch</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSONUtils_MergePatchCaseSensitive&apos; is never used." verbose="The function &apos;cJSONUtils_MergePatchCaseSensitive&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON_Utils.c" line="1390" column="0"/>
+            <symbol>cJSONUtils_MergePatchCaseSensitive</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;cJSONUtils_GenerateMergePatchCaseSensitive&apos; is never used." verbose="The function &apos;cJSONUtils_GenerateMergePatchCaseSensitive&apos; is never used." cwe="561">
+            <location file="cJSON/cJSON_Utils.c" line="1482" column="0"/>
+            <symbol>cJSONUtils_GenerateMergePatchCaseSensitive</symbol>
+        </error>
+        <error id="checkersReport" severity="information" msg="Active checkers: 113/592 (use --checkers-report=&lt;filename&gt; to see details)" verbose="Active checkers: 113/592 (use --checkers-report=&lt;filename&gt; to see details)"/>
+    </errors>
+</results>
