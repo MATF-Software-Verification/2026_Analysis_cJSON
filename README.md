@@ -1,4 +1,4 @@
-# Analiza projekta cJSON — Verifikacija softvera (prvi deo)
+# Analiza projekta cJSON — Verifikacija softvera
 
 **Autor:** Milica Ristić
 **Kurs:** Verifikacija softvera, master studije, Matematički fakultet, Univerzitet u Beogradu
@@ -14,21 +14,22 @@
 | Kako je uključen | git submodul u folderu `cJSON/` (kod projekta se ne menja) |
 | Šta se analizira | jezgro `cJSON.c` (parsiranje, ispis, pravljenje JSON-a) i `cJSON_Utils.c` (JSON Pointer — RFC 6901, JSON Patch — RFC 6902, JSON Merge Patch — RFC 7396) |
 
-Ovo je **prvi deo** seminarskog: 3 od 6 alata. Ostali alati se dodaju u drugom delu.
+Rad je u toku: do sada su urađena 4 alata, a preostali se dodaju u nastavku.
 
 | # | Alat | Folder |
 |---|---|---|
 | 1 | Jedinični testovi (GoogleTest) + pokrivenost koda (lcov) + lažni `malloc` (objekat imitator) | `01-unit-tests/` |
 | 2 | Valgrind memcheck | `02-valgrind-memcheck/` |
 | 3 | libFuzzer (+ AddressSanitizer) | `03-libfuzzer/` |
+| 4 | AddressSanitizer + UndefinedBehaviorSanitizer | `04-sanitizers/` |
 
 Detaljan opis postupka i rezultata nalazi se u [`ProjectAnalysisReport.md`](ProjectAnalysisReport.md).
 
 ## Preuzimanje
 
 ```bash
-git clone --recurse-submodules <adresa-repozitorijuma>
-cd cjson-analiza
+git clone --recurse-submodules https://github.com/MATF-Software-Verification/2026_Analysis_cJSON.git
+cd 2026_Analysis_cJSON
 # ako je repo kloniran bez --recurse-submodules:
 git submodule update --init
 ```
@@ -41,7 +42,7 @@ Testirano na Linuxu (Ubuntu) sa:
 - lcov 2.0 (`lcov`, `genhtml`)
 - GoogleTest (paket `libgtest-dev`)
 - Valgrind
-- clang 18 (za libFuzzer; `-fsanitize=fuzzer`)
+- clang 18 sa bibliotekama sanitizera (za libFuzzer i za ASan + UBSan)
 
 ```bash
 sudo apt install build-essential cmake lcov libgtest-dev valgrind clang
@@ -73,6 +74,11 @@ cjson-analiza/
 │   ├── seed/                   početni primeri za fuzzer
 │   ├── run_fuzz.sh
 │   └── rezultati/
+├── 04-sanitizers/
+│   ├── run_sanitizers.sh
+│   └── rezultati/
+├── .github/                    CI kursa i izjava o korišćenju AI alata (llm.md)
+├── LICENSE
 ├── ProjectAnalysisReport.md
 └── README.md
 ```
@@ -133,6 +139,20 @@ Rezultati: `03-libfuzzer/rezultati/` (logovi pokretanja, nađeni ulazi, minimizo
 | `fuzz_patch_roundtrip.cpp` | `ApplyPatchesCaseSensitive(from, GeneratePatchesCaseSensitive(from, to))` mora dati `to` |
 | `fuzz_merge_patch_roundtrip.cpp` | `MergePatch(from, GenerateMergePatch(from, to))` mora dati `to` (poređenje bez razlike velikih i malih slova) |
 
+### Alat 4 — AddressSanitizer + UndefinedBehaviorSanitizer (~40 s)
+
+```bash
+./04-sanitizers/run_sanitizers.sh
+```
+
+Skripta prevodi clang-om i redom:
+1. prevodi postojeće testove cJSON-a sa opcijom autora `-DENABLE_SANITIZERS=On` i proverava (`nm -D`) koji su sanitizeri zaista ugrađeni;
+2. prevodi postojeće testove sa ispravno uključenim ASan + UBSan (opcije i pri prevođenju i pri povezivanju) i pokreće ih;
+3. pokreće moje testove (bez lažnog `malloc`-a) sa sanitizerima;
+4. pokreće testove sa lažnim `malloc`-om i iz izveštaja sanitizera pravi sažetak po vrstama grešaka i linijama.
+
+Rezultati: `04-sanitizers/rezultati/` (`opcija_*`, `postojeci_*`, `moji_*`, `malloc_otkaz.log`, `malloc_otkaz_sazetak.txt`).
+
 ## Rezultati i zaključci
 
 > **Važno:** deo testova u `01-unit-tests/` **namerno pada**. Svaki takav test opisuje ispravno ponašanje po standardu i pada zato što cJSON na analiziranom commit-u nije ispravan — to je dokaz baga, ne greška u testu.
@@ -150,14 +170,15 @@ Moji testovi: 23 testa, 11 prolazi, 12 pada (4 JSON Pointer escape, 4 `GenerateM
 
 1. **JSON Pointer escape (`~1`, `~0`) pri upisu i brisanju.** `decode_pointer_inplace` pogrešno dekodira putanju, pa `add` na `/a~1b` pravi ključ `"a~/"` umesto `"a/b"`, a `remove` ne uspeva. Patch koji cJSON sam generiše, sam pogrešno primeni. Odgovara poznatoj ranjivosti **CVE-2026-29036**, koja na analiziranom commit-u nije ispravljena. Našli su ga jedinični testovi (posle uvida da pokrivenost tog koda iznosi 0) i, nezavisno, libFuzzer (minimalan ulaz `{"/":{}}` → `{}`).
 2. **`GenerateMergePatch` (verzija bez razlike velikih i malih slova) gubi podatke.** Ključeve sortira bez razlike slova, a poredi ih sa `strcmp`, pa npr. `{"a":1}` → `{"A":1}` daje patch `{"A":1,"a":null}`, čija primena briše ključ (rezultat `{}`). Povezano sa cJSON issue #1007. Našli su ga jedinični testovi i, nezavisno, libFuzzer (minimalan ulaz `{"a":""}` → `{"A":""}`).
-3. **Neprovereni rezultati `malloc`-a i curenje memorije pri grešci.** Kada alokacija ne uspe, `FindPointerFromObjectTo` i `GeneratePatches` upisuju preko NULL pokazivača (pad), a `GeneratePatches`, `ApplyPatches` i `GenerateMergePatch` ne oslobađaju već zauzetu memoriju. Lažni `malloc` je pokazao **kada** (koja alokacija po redu), a Valgrind **gde**: 6 neispravnih upisa koji ruše program (`cJSON_Utils.c`: 234, 243, 1122 ×2, 1188, 1248) i 13 slučajeva „definitely lost“ — isti brojevi kao kod lažnog `malloc`-a.
+3. **Neprovereni rezultati `malloc`-a i curenje memorije pri grešci.** Kada alokacija ne uspe, `FindPointerFromObjectTo` i `GeneratePatches` upisuju preko NULL pokazivača (pad), a `GeneratePatches`, `ApplyPatches` i `GenerateMergePatch` ne oslobađaju već zauzetu memoriju. Lažni `malloc` je pokazao **kada** (koja alokacija po redu), a Valgrind **gde**: 6 neispravnih upisa koji ruše program (`cJSON_Utils.c`: 234, 243, 1122 ×2, 1188, 1248) i 13 slučajeva „definitely lost“ — isti brojevi kao kod lažnog `malloc`-a. Sanitizeri (alat 4) potvrđuju isto: 5 ASan SEGV + 1 UBSan (*applying zero offset to null pointer*, linija 243, uhvaćeno pre samog upisa) na istim linijama i 13 curenja (LeakSanitizer).
 
 Ostala zapažanja:
 - Postojeći testovi cJSON-a i moji testovi pod Valgrind-om nemaju nijednu memorijsku grešku ni curenje.
 - `cJSON/valgrind.supp` sadrži samo jedno pravilo (dinamički linker na ARMv7) i ne sakriva ništa iz koda cJSON-a.
 - AddressSanitizer tokom fuzzing-a nije prijavio memorijske greške; oba nalaza fuzzera su logičke greške otkrivene proverom svojstva (round-trip).
+- Opcija `ENABLE_SANITIZERS` iz CMake-a cJSON-a **tiho izostavlja AddressSanitizer**: CMake opciju proverava prevođenjem probnog programa bez nje pri povezivanju, provera ne uspe i ASan se preskače (u biblioteci 0 ASan simbola, ostaje samo UBSan). Sa ispravno uključenim ASan + UBSan postojeći testovi (22/22) i moji testovi nemaju nijednu prijavu sanitizera na redovnim putanjama.
 - Zaključak: visoka pokrivenost (≈90%) ne znači ispravan kod — oba logička baga nalazila su se u delovima koje postojeći testovi nisu izvršavali ili nisu proveravali.
 
 ## Dalji rad
 
-Posle 1. decembra repozitorijum prelazi u zvaničnu organizaciju kursa, gde se dodaju CI i alati drugog dela (ASan + UBSan, cppcheck, perf, clang-tidy, KLEE).
+Preostali alati drugog dela (plan): cppcheck (statička analiza), perf (profajliranje), a po potrebi clang-tidy i KLEE.
