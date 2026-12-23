@@ -60,6 +60,6 @@
 -- Performing Test FLAG_SUPPORTED_Wswitchenum - Success
 -- Performing Test FLAG_SUPPORTED_fvisibilityhidden
 -- Performing Test FLAG_SUPPORTED_fvisibilityhidden - Success
--- Configuring done (7.4s)
+-- Configuring done (7.2s)
 -- Generating done (0.0s)
 -- Build files have been written to: /home/milica/vs-seminarski/cjson-analiza/build-san

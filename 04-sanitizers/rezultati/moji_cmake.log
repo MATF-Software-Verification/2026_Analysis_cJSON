@@ -11,6 +11,6 @@
 -- Detecting CXX compile features
 -- Detecting CXX compile features - done
 -- Found GTest: /usr/lib/x86_64-linux-gnu/cmake/GTest/GTestConfig.cmake (found version "1.14.0")  
--- Configuring done (1.8s)
+-- Configuring done (1.5s)
 -- Generating done (0.0s)
 -- Build files have been written to: /home/milica/vs-seminarski/cjson-analiza/build-tests-san

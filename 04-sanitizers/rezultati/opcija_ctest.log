@@ -7,7 +7,7 @@ Test project /home/milica/vs-seminarski/cjson-analiza/build-san-opcija
       Start  3: parse_number
  3/22 Test  #3: parse_number .....................   Passed    0.00 sec
       Start  4: parse_hex4
- 4/22 Test  #4: parse_hex4 .......................   Passed    0.04 sec
+ 4/22 Test  #4: parse_hex4 .......................   Passed    0.02 sec
       Start  5: parse_string
  5/22 Test  #5: parse_string .....................   Passed    0.00 sec
       Start  6: parse_array
@@ -39,7 +39,7 @@ Test project /home/milica/vs-seminarski/cjson-analiza/build-san-opcija
       Start 19: minify_tests
 19/22 Test #19: minify_tests .....................   Passed    0.00 sec
       Start 20: json_patch_tests
-20/22 Test #20: json_patch_tests .................   Passed    0.01 sec
+20/22 Test #20: json_patch_tests .................   Passed    0.00 sec
       Start 21: old_utils_tests
 21/22 Test #21: old_utils_tests ..................   Passed    0.00 sec
       Start 22: misc_utils_tests
@@ -47,4 +47,4 @@ Test project /home/milica/vs-seminarski/cjson-analiza/build-san-opcija
 
 100% tests passed, 0 tests failed out of 22
 
-Total Test time (real) =   0.12 sec
+Total Test time (real) =   0.06 sec

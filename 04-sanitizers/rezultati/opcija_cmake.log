@@ -74,6 +74,6 @@
 -- Performing Test FLAG_SUPPORTED_fnosanitizerecover - Success
 -- Performing Test FLAG_SUPPORTED_fvisibilityhidden
 -- Performing Test FLAG_SUPPORTED_fvisibilityhidden - Success
--- Configuring done (7.3s)
+-- Configuring done (6.7s)
 -- Generating done (0.0s)
 -- Build files have been written to: /home/milica/vs-seminarski/cjson-analiza/build-san-opcija

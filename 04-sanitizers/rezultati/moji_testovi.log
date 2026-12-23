@@ -18,7 +18,7 @@ Note: Google Test filter = -MallocOtkaz.*
 [       OK ] GenerateMergePatchCS.RazlikujeVelikaIMalaSlova (0 ms)
 [ RUN      ] GenerateMergePatchCS.PrimenaPatchaDajeCilj
 [       OK ] GenerateMergePatchCS.PrimenaPatchaDajeCilj (0 ms)
-[----------] 5 tests from GenerateMergePatchCS (1 ms total)
+[----------] 5 tests from GenerateMergePatchCS (0 ms total)
 
 [----------] 6 tests from JsonPointerEscape
 [ RUN      ] JsonPointerEscape.AddObicanKljuc
@@ -54,7 +54,7 @@ Value of: IstiJson(dok, ocekivano)
 Expected: true
 Dobijeno: {"a/b":1}
 
-[  FAILED  ] JsonPointerEscape.RemoveKljucSaKosomCrtom (2 ms)
+[  FAILED  ] JsonPointerEscape.RemoveKljucSaKosomCrtom (0 ms)
 [ RUN      ] JsonPointerEscape.GenerisanPatchSePrimenjujeNaCilj
 /home/milica/vs-seminarski/cjson-analiza/01-unit-tests/test_json_pointer_escape.cpp:103: Failure
 Value of: IstiJson(from, to)
@@ -64,7 +64,7 @@ Patch: [{"op":"add","path":"/a~1b","value":1}]
 Dobijeno: {"a~/":1}
 
 [  FAILED  ] JsonPointerEscape.GenerisanPatchSePrimenjujeNaCilj (0 ms)
-[----------] 6 tests from JsonPointerEscape (4 ms total)
+[----------] 6 tests from JsonPointerEscape (1 ms total)
 
 [----------] 5 tests from GenerateMergePatch
 [ RUN      ] GenerateMergePatch.ObicnaIzmenaRadi
@@ -105,10 +105,10 @@ Patch: {"A":1,"a":null}
 Dobijeno: {}
 
 [  FAILED  ] GenerateMergePatch.MaloIVelikoSlovoNeBriseKljuc (0 ms)
-[----------] 5 tests from GenerateMergePatch (1 ms total)
+[----------] 5 tests from GenerateMergePatch (0 ms total)
 
 [----------] Global test environment tear-down
-[==========] 17 tests from 4 test suites ran. (7 ms total)
+[==========] 17 tests from 4 test suites ran. (3 ms total)
 [  PASSED  ] 9 tests.
 [  FAILED  ] 8 tests, listed below:
 [  FAILED  ] JsonPointerEscape.AddKljucSaKosomCrtom
