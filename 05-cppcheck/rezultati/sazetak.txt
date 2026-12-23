@@ -1,0 +1,18 @@
+Po nivou:
+     69 style
+     19 warning
+      2 information
+      2 error
+Po vrsti:
+     58 [unusedFunction]
+     17 [nullPointerRedundantCheck]
+      3 [unreadVariable]
+      3 [constParameterPointer]
+      2 [variableScope]
+      2 [invalidFunctionArg]
+      2 [constVariablePointer]
+      1 [uselessAssignmentPtrArg]
+      1 [toomanyconfigs]
+      1 [knownConditionTrueFalse]
+      1 [ctunullpointer]
+      1 [checkersReport]

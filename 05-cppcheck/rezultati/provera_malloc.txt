@@ -1,0 +1,2 @@
+Nalazi cppcheck-a na linijama neproverenih malloc-ova (224/234, 242/243, 1120/1122, 1175/1188, 1246/1248):
+NIJEDAN
