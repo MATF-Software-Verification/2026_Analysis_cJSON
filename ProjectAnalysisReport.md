@@ -232,3 +232,106 @@ Skripta prevodi biblioteku i oba harness-a, pokreće svaki fuzzer sa svežom kop
 
 ### Zaključak
 libFuzzer je za oko sekundu pronašao dve logičke greške u `cJSON_Utils`: jednu u JSON Patch-u (ključevi sa `/` i `~`) i jednu u Merge Patch-u (ključevi koji se razlikuju samo po veličini slova). To su iste greške koje su pronađene jediničnim testovima. AddressSanitizer nije prijavio memorijske greške u normalnom radu. Ovaj alat pokazuje da fuzzing nije koristan samo za pronalaženje padova: uz dobro izabrano svojstvo (round-trip) otkriva i greške u kojima program ne pada, nego tiho daje pogrešan rezultat.
+
+## Alat 4: AddressSanitizer i UndefinedBehaviorSanitizer
+
+### Cilj
+
+Cilj je proveriti postojeće testove cJSON-a i moje testove iz alata 1 sanitizerima. Sanitizeri su provere koje kompajler ugrađuje u program pri prevođenju. Ovim alatom proveravam:
+- da li se na izvršenim putanjama pojavljuju memorijske greške koje Valgrind ne vidi (prekoračenje niza na steku i u globalnim promenljivim);
+- da li postoji **nedefinisano ponašanje** po C standardu, koje Valgrind uopšte ne prepoznaje;
+- da li sanitizeri potvrđuju nalaze o neproverenom `malloc`-u iz alata 1 i 2.
+
+Ovaj alat nije rađen na vežbama.
+
+### Kako sanitizeri rade
+
+Sanitizer se uključuje opcijom kompajlera (`-fsanitize=...`). Kompajler tada pre svakog pristupa memoriji, odnosno pre svake sumnjive operacije, ugradi proveru. Kada provera ne prođe, program se zaustavlja i ispisuje izveštaj: vrstu greške, tačnu liniju i stek poziva.
+
+| Sanitizer | Šta otkriva |
+|---|---|
+| **AddressSanitizer (ASan)** | čitanje i pisanje van granica (heap, stek, globalne promenljive), korišćenje oslobođene memorije, dvostruko oslobađanje |
+| **LeakSanitizer** (deo ASan-a) | curenje memorije na kraju programa |
+| **UndefinedBehaviorSanitizer (UBSan)** | nedefinisano ponašanje: prekoračenje označenih celih brojeva, nedozvoljena pomeranja bitova, aritmetika nad NULL pokazivačem, nedozvoljene konverzije i slično |
+
+Poređenje sa Valgrind-om (alat 2):
+
+| | Valgrind memcheck | ASan + UBSan |
+|---|---|---|
+| Način rada | izvršava gotov program u svom okruženju (simulacija) | provere ugrađuje kompajler, pa je potrebno ponovno prevođenje |
+| Usporenje | oko 20–50× | oko 2× |
+| Stek i globalne promenljive | ne | da |
+| Nedefinisano ponašanje | ne | da (UBSan) |
+
+Korišćene opcije: `-fsanitize=address,undefined,float-cast-overflow,integer` za C kod (isti spisak koji predviđaju autori cJSON-a), `-fno-sanitize-recover=all` (zaustavljanje na prvoj grešci), `-fno-omit-frame-pointer` (tačan stek u izveštaju) i `-g` (brojevi linija). Za C++ kod testova (GoogleTest) korišćeni su samo `address` i `undefined`. Opcija `integer` prijavljuje i dozvoljena prekoračenja neoznačenih brojeva, a cilj analize je cJSON, ne GoogleTest. Prevodilac je clang 18, jer deo opcija postoji samo u clang-u.
+
+### Postupak i rezultati
+
+#### 1. Opcija autora `ENABLE_SANITIZERS` tiho izostavlja ASan
+
+cJSON ima CMake opciju `ENABLE_SANITIZERS`, koja prema opisu uključuje AddressSanitizer i UndefinedBehaviorSanitizer. CMake pre dodavanja svake opcije proverava podržava li je kompajler (`CHECK_C_COMPILER_FLAG`). Ta provera probni program **prevede** sa `-fsanitize=address`, ali ga **poveže bez** te opcije. ASan zahteva svoju biblioteku pri povezivanju, pa povezivanje ne uspe, CMake zaključi da opcija nije podržana i preskoči je, bez ikakve greške:
+
+```
+-- Performing Test FLAG_SUPPORTED_fsanitizeaddress - Failed
+-- Performing Test FLAG_SUPPORTED_fsanitizeundefined - Success
+```
+
+Provera prevedene biblioteke (`nm -D libcjson.so`) to potvrđuje:
+
+| Build | ASan simboli (`__asan`) | UBSan simboli (`__ubsan`) | Postojeći testovi |
+|---|---|---|---|
+| opcija autora `ENABLE_SANITIZERS` | **0** | 11 | 22/22 |
+| ispravno (opcije i pri prevođenju i pri povezivanju) | **20** | 11 | 22/22 |
+
+Ko uključi `ENABLE_SANITIZERS`, očekuje ASan + UBSan, a dobija samo UBSan. Ovo je greška u build sistemu projekta, ne u C kodu. Ispravan način je da se opcije sanitizera proslede i kompajleru i linkeru (`CMAKE_C_FLAGS`, `CMAKE_EXE_LINKER_FLAGS`, `CMAKE_SHARED_LINKER_FLAGS`).
+
+#### 2. Postojeći testovi cJSON-a sa ASan + UBSan
+
+Svih 22 testa prolazi, a sanitizeri ne prijavljuju nijednu grešku. Na putanjama koje postojeći testovi izvršavaju nema memorijskih grešaka ni nedefinisanog ponašanja.
+
+#### 3. Moji testovi (bez lažnog `malloc`-a)
+
+Rezultat je isti kao bez sanitizera: 9 testova prolazi i 8 pada, uz **0 prijava sanitizera**. Testovi koji padaju dokazuju logičke bagove 1 (JSON Pointer `~1`/`~0`) i 2 (`GenerateMergePatch` i velika/mala slova). Ti bagovi daju pogrešan rezultat, ali ne krše pravila korišćenja memorije niti C standard, pa ih sanitizeri, kao ni Valgrind, ne mogu otkriti. Otkrivaju ih samo testovi i fuzzing sa proverom svojstva.
+
+#### 4. Moji testovi sa lažnim `malloc`-om
+
+Lažni `malloc` iz alata 1 i dalje otkazuje na svakoj od ukupno 66 tačaka alokacije. Sa sanitizerima test sve problematične tačke prijavljuje kao „curenje“. Razlog je to što ASan presretne pad (SIGSEGV), ispiše izveštaj i završi proces izlaznim kodom 1, a ne signalom. Zato se prava vrsta greške čita iz izveštaja sanitizera:
+
+| Vrsta prijave | Broj | Mesto u `cJSON_Utils.c` |
+|---|---|---|
+| ASan: SEGV (upis preko NULL pokazivača, u `memcpy`/`sprintf`) | 5 | 234, 1122 (2×), 1188, 1248 |
+| UBSan: *applying zero offset to null pointer* | 1 | 243 |
+| LeakSanitizer: curenje memorije | 13 | — |
+
+Slučaj na liniji 243 (`full_pointer[0] = '/'` odmah posle neproverenog `cJSON_malloc`) UBSan prijavljuje **pre** samog upisa. Već je računanje adrese elementa NULL pokazivača nedefinisano ponašanje, pa program staje pre nego što do upisa dođe.
+
+Poređenje sa prethodnim alatima:
+
+| Alat | Padovi (upis preko NULL) | Curenja | Linije padova |
+|---|---|---|---|
+| 1. lažni `malloc` | 6 | 13 | — |
+| 2. Valgrind memcheck | 6 (*Invalid write*) | 13 (*definitely lost*) | 234, 243, 1122 (2×), 1188, 1248 |
+| 4. ASan + UBSan | 5 + 1 = 6 | 13 | 234, 243, 1122 (2×), 1188, 1248 |
+
+Tri nezavisne tehnike (objekat imitator, dinamička binarna instrumentacija i instrumentacija pri prevođenju) daju iste brojeve i iste linije.
+
+### Reprodukcija
+
+```bash
+./04-sanitizers/run_sanitizers.sh
+```
+
+Skripta (oko 40 s) redom izvršava sva četiri dela i rezultate upisuje u `04-sanitizers/rezultati/`:
+- `opcija_*.log`, `opcija_provera_simbola.txt`: build sa opcijom autora;
+- `postojeci_*.log`, `postojeci_provera_simbola.txt`: ispravan build i postojeći testovi;
+- `moji_*.log`, `moji_testovi.log`: moji testovi;
+- `malloc_otkaz.log`, `malloc_otkaz_sazetak.txt`: lažni `malloc` i sažetak po vrstama i linijama.
+
+Potrebni su clang i clang++ sa bibliotekama sanitizera (na Ubuntu-u uz paket `clang`), CMake i `libgtest-dev`.
+
+### Zaključak
+
+- Opcija `ENABLE_SANITIZERS` iz cJSON-a zbog načina na koji CMake proverava opcije **ne uključuje AddressSanitizer**, već samo UBSan, i to bez upozorenja.
+- Sa ispravno uključenim ASan + UBSan, postojeći testovi i moji testovi ne pokazuju memorijske greške ni nedefinisano ponašanje na redovnim putanjama.
+- Na putanjama za obradu greške (otkaz `malloc`-a) sanitizeri potvrđuju nalaze alata 1 i 2: 6 upisa preko NULL pokazivača na istim linijama i 13 curenja. Pri tome jedan slučaj prepoznaju kao nedefinisano ponašanje, pre samog upisa.
+- Sanitizeri su znatno brži od Valgrind-a i vide širi skup grešaka, ali zahtevaju ponovno prevođenje. Kao ni Valgrind, ne otkrivaju logičke greške.
