@@ -1,0 +1,10 @@
+parse n=100000 (10106114 bajtova teksta), 20 puta: 3358.7 ms
+print n=100000, 20 puta: 2008.3 ms
+lookup n=2000 (svaki kljuc jednom): 14.7 ms
+lookupcs n=2000 (svaki kljuc jednom): 8.8 ms
+lookup n=4000 (svaki kljuc jednom): 77.9 ms
+lookupcs n=4000 (svaki kljuc jednom): 34.1 ms
+lookup n=8000 (svaki kljuc jednom): 225.8 ms
+lookupcs n=8000 (svaki kljuc jednom): 152.6 ms
+lookup n=16000 (svaki kljuc jednom): 966.8 ms
+lookupcs n=16000 (svaki kljuc jednom): 569.7 ms
