@@ -435,3 +435,131 @@ clang-tidy na četiri linije pada prijavljuje `cert-err33-c`, tj. da se ignoriš
 Nijedan od tri statička analizatora ne prepoznaje neproveren rezultat alokacije. To je svojstvo pristupa, a ne mana jednog alata: statički analizatori pretpostavljaju da alokacija uspeva, da ne bi prijavljivali upozorenje na svakom pozivu `malloc`-a. Za ovu vrstu greške potrebna je dinamička analiza koja otkaz memorije stvarno izazove, kao lažni `malloc` u alatu 1.
 
 Poređenje je deo skripte `05-cppcheck/run_cppcheck.sh` (korak 5), a rezultati su u `05-cppcheck/rezultati/poredjenje_clang_analyzer.txt` i `poredjenje_clang_tidy.txt`. Potrebni su `clang` i `clang-tidy`.
+
+## Alat 6: perf (profilisanje)
+
+### Cilj
+
+Prethodni alati proveravaju ispravnost. Cilj ovog alata je **performanse**: koliko je cJSON brz u tipičnoj upotrebi i, pre svega, **gde** troši vreme. Mere se tri osnovne operacije:
+- parsiranje JSON teksta u stablo (`cJSON_Parse`) i brisanje stabla (`cJSON_Delete`);
+- ispis stabla u tekst (`cJSON_PrintUnformatted`);
+- traženje ključa u objektu (`cJSON_GetObjectItem` i `cJSON_GetObjectItemCaseSensitive`).
+
+Ovaj alat je rađen na vežbama.
+
+### Kako perf radi
+
+perf je alat za profilisanje iz Linux jezgra. Koristi brojače ugrađene u procesor (broj taktova, instrukcija, promašaja keša i slično). Korišćena su dva načina rada:
+- `perf stat` broji događaje tokom celog izvršavanja programa i daje ukupnu sliku;
+- `perf record` radi **uzorkovanje** (*sampling*): oko 4000 puta u sekundi zabeleži koja se funkcija trenutno izvršava, zajedno sa stekom poziva (`-g`). `perf report` zatim prikazuje procenat uzoraka po funkciji, tj. udeo vremena koje je program proveo u njoj.
+
+Uzorkovanje ne usporava program primetno, ali je rezultat statistički. Procenti zato mogu malo da se razlikuju između dva pokretanja.
+
+Korišćena je verzija **perf 7.0.14**. Da bi običan korisnik mogao da meri svoje programe, potrebno je privremeno podešavanje `sudo sysctl kernel.perf_event_paranoid=1` (podrazumevana vrednost na Ubuntu-u je 4).
+
+### Merni program
+
+cJSON je biblioteka, pa je za merenje napisan poseban program `06-perf/bench_cjson.c`. On se prevodi zajedno sa `cJSON.c` uz `-O2` (optimizovano, kao u stvarnoj upotrebi), `-g` (imena funkcija i linije) i `-fno-omit-frame-pointer` (praćenje steka poziva). Scenario se bira argumentom:
+
+| Scenario | Šta radi |
+|---|---|
+| `parse n` | pravi JSON niz od `n` objekata (svaki ima 6 polja, među njima i niz od 4 broja) i 20 puta ga parsira i briše |
+| `print n` | jednom parsira isti niz i 20 puta ga ispisuje |
+| `lookup n` | pravi objekat sa `n` ključeva i svaki ključ traži po jednom (`cJSON_GetObjectItem`) |
+| `lookupcs n` | isto, sa `cJSON_GetObjectItemCaseSensitive` |
+
+Program ispisuje i kontrolni zbir, da kompajler ne bi izbacio posao kao nepotreban.
+
+### Rezultati
+
+#### Osnovna vremena
+
+Za `n = 100 000` JSON tekst ima 10 106 114 bajtova (oko 10 MB).
+
+| Scenario | Ukupno (20 puta) | Jednom |
+|---|---|---|
+| parse | 3501,5 ms | ≈ 175 ms (≈ 58 MB/s) |
+| print | 2054,9 ms | ≈ 103 ms |
+
+Traženje svih ključeva u objektu sa `n` ključeva:
+
+| n | `GetObjectItem` | odnos prema prethodnom | `CaseSensitive` |
+|---|---|---|---|
+| 2 000 | 15,0 ms | — | 8,4 ms |
+| 4 000 | 61,8 ms | ×4,1 | 38,7 ms |
+| 8 000 | 231,3 ms | ×3,7 | 134,5 ms |
+| 16 000 | 952,1 ms | ×4,1 | 584,8 ms |
+
+Kada se broj ključeva udvostruči, vreme se približno **učetvorostruči**. cJSON čuva članove objekta u povezanoj listi i ključ traži redom, pa jedno traženje ima složenost O(n), a traženje svih n ključeva O(n²). Za n = 16 000 to je oko 128 miliona poređenja stringova. Verzija koja ne razlikuje velika i mala slova je oko **1,6×** sporija.
+
+#### `perf stat` za parsiranje
+
+| Događaj | Vrednost |
+|---|---|
+| task-clock | 3586 ms |
+| cycles (taktovi) | 9,56 · 10⁹ |
+| instructions | 24,49 · 10⁹ |
+| IPC (instrukcija po taktu) | ≈ 2,56 |
+| cache-misses | 46,4 miliona |
+| branch-misses | 7,7 miliona |
+| vreme u jezgru (sys) | 0,05 s od 3,6 s |
+
+IPC od oko 2,6 znači da procesor dobro koristi svoje mogućnosti i da program uglavnom ne čeka memoriju. Parsiranje je sporo zbog **količine posla**: oko 121 instrukcija po bajtu ulaznog teksta. Skoro celo vreme program provodi u korisničkom kodu, a ne u operativnom sistemu.
+
+#### Profil parsiranja (`perf record`)
+
+Funkcije iz `perf report` grupisane po poslu:
+
+| Grupa | Funkcije | Udeo |
+|---|---|---|
+| zauzimanje i oslobađanje memorije | `_int_malloc`, `malloc`, `_int_free`, `cfree`, `malloc_consolidate` | **≈ 49%** |
+| parser cJSON-a | `parse_value`, `parse_string`, `buffer_skip_whitespace` | ≈ 19% |
+| pretvaranje teksta u broj | `strtod` i njene pomoćne funkcije | ≈ 13% |
+| brisanje stabla | `cJSON_Delete` | ≈ 7% |
+| prepoznavanje `null`/`true`/`false` | `strncmp` | ≈ 5% |
+
+**Polovina vremena parsiranja odlazi na `malloc` i `free`.** cJSON za svaki čvor stabla i za svaki string (ključ ili vrednost) posebno zauzima memoriju. U mernim podacima to je oko 20 zauzimanja po objektu, odnosno oko 2 miliona po jednom parsiranju. Sam parser je brz. Skupo je pravljenje velikog broja malih objekata u memoriji.
+
+#### Profil ispisa
+
+| Grupa | Funkcije | Udeo |
+|---|---|---|
+| pisanje brojeva (`sprintf`) | `__printf_buffer`, `__printf_fp_buffer_1`, `__printf_buffer_write`, `__mpn_mul_1`, `_itoa_word`… | ≈ 33% |
+| ponovno čitanje broja (`sscanf`) | `__vfscanf_internal`, `strtod` | ≈ 9% |
+| cJSON | `print_value`, `ensure`, `print_string_ptr` | ≈ 27% |
+| merenje dužine i kopiranje | `strlen`, `memmove` | ≈ 14% |
+
+Pri ispisu `malloc` nije među skupim funkcijama, jer cJSON piše u jedan bafer koji po potrebi povećava (`ensure`). Najskuplji su **brojevi, oko 41%**. Funkcija `print_number` (`cJSON.c:623–629`) svaki broj ispisuje sa `sprintf("%1.15g")`, zatim ga sa `sscanf` čita nazad i proverava da li je dobijen isti broj. Ako nije, ispisuje ga ponovo sa `"%1.17g"`. Tako se čuva tačnost, ali se svaki broj obrađuje dva ili tri puta. Oko 10% vremena odlazi na `strlen`: posle svakog upisa `update_offset` (`cJSON.c:585`) ponovo meri dužinu upisanog teksta.
+
+#### Profil traženja ključa (n = 16 000)
+
+| Funkcija | Udeo |
+|---|---|
+| `get_object_item` | ≈ 90% |
+| `__ctype_tolower_loc` (deo `tolower`) | ≈ 9% |
+
+Skoro celo vreme je u funkciji `get_object_item` (`cJSON.c:1951`), koja prolazi kroz listu članova i poredi ključeve. Funkcija za poređenje bez razlike slova (`case_insensitive_strcmp`) ne vidi se posebno, jer ju je kompajler zbog `-O2` ugradio u `get_object_item`. Ona za svako slovo poziva `tolower`, pa otuda i razlika u brzini prema `CaseSensitive` verziji.
+
+### Mogućnosti poboljšanja
+
+Ovo su zaključci iz profila. Nisu implementirani ni izmereni:
+- **parsiranje:** cJSON dozvoljava zamenu alokatora (`cJSON_InitHooks`). Alokator koji memoriju uzima u velikim blokovima (*arena*, *pool*) smanjio bi trošak od oko 49%;
+- **ispis:** brži algoritam za ispis brojeva bez ponovnog čitanja i praćenje dužine bez ponovnog pozivanja `strlen`;
+- **traženje ključa:** za objekte sa mnogo ključeva heš tabela umesto povezane liste. Za male objekte, koji su najčešći, linearna pretraga je sasvim dovoljna.
+
+### Reprodukcija
+
+```bash
+sudo sysctl kernel.perf_event_paranoid=1
+./06-perf/run_perf.sh
+sudo sysctl kernel.perf_event_paranoid=4
+```
+
+Skripta (oko 30 s) proverava dozvolu za perf, prevodi merni program, meri vremena, pokreće `perf stat` i `perf record` za tri scenarija. Rezultati su u `06-perf/rezultati/` (`verzija.txt`, `vremena.txt`, `perf_stat_parse.txt`, `perf_report_parse.txt`, `perf_report_print.txt`, `perf_report_lookup.txt`). Sirovi podaci (`*.data`) ostaju u `build-perf/` i ne čuvaju se u repozitorijumu. Potrebni su `gcc` i perf (paket `linux-tools-generic`). Apsolutna vremena zavise od računara, ali procenti i zaključci treba da ostanu isti.
+
+### Zaključak
+
+- Kod parsiranja polovinu vremena troše `malloc` i `free`, jer cJSON svaki čvor i string zauzima posebno.
+- Kod ispisa najviše košta pretvaranje brojeva u tekst (oko 41%), jer se svaki broj radi provere tačnosti ispisuje i ponovo čita.
+- Traženje ključa je linearno, pa traženje svih ključeva raste kao O(n²). Verzija bez razlike slova je oko 1,6× sporija zbog `tolower`.
+- Nijedan od ovih nalaza nije bag, već posledica namernih izbora (jednostavnost, tačnost, mala potrošnja memorije). perf je pokazao gde bi se optimizacija isplatila.
