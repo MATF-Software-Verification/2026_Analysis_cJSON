@@ -1,0 +1,15 @@
+    90.80%  bench_cjson  bench_cjson       [.] get_object_item
+     4.78%  bench_cjson  bench_cjson       [.] __ctype_tolower_loc@plt
+     3.98%  bench_cjson  libc.so.6         [.] __ctype_tolower_loc
+     0.07%  bench_cjson  libc.so.6         [.] __printf_buffer
+     0.06%  bench_cjson  libc.so.6         [.] __sprintf_chk
+     0.03%  bench_cjson  libc.so.6         [.] _int_malloc
+     0.03%  bench_cjson  libc.so.6         [.] __printf_buffer_done
+     0.03%  bench_cjson  libc.so.6         [.] _itoa_word
+     0.03%  bench_cjson  libc.so.6         [.] cfree@GLIBC_2.2.5
+     0.02%  bench_cjson  [unknown]         [k] 0xffffffff84eb1283
+     0.02%  bench_cjson  libc.so.6         [.] __printf_buffer_write
+     0.01%  bench_cjson  [unknown]         [k] 0xffffffffc0b6a450
+     0.01%  bench_cjson  libc.so.6         [.] memcpy@@GLIBC_2.14@plt
+     0.01%  bench_cjson  [vdso]            [.] 0x000000000000097e
+     0.01%  bench_cjson  [unknown]         [k] 0xffffffff8400fa4a
