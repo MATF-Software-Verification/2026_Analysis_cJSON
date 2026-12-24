@@ -1,17 +1,17 @@
 (kontrola: 20)
-parse n=100000 (10106114 bajtova teksta), 20 puta: 3370.6 ms
+parse n=100000 (10106114 bajtova teksta), 20 puta: 3495.9 ms
 
  Performance counter stats for './build-perf/bench_cjson parse 100000':
 
-          3,496.83 msec task-clock                                                            
-     9,325,121,364      cycles                                                                
-    24,484,723,556      instructions                                                          
-        45,478,785      cache-misses                                                          
-         7,687,268      branch-misses                                                         
+          3,586.13 msec task-clock                                                            
+     9,557,567,187      cycles                                                                
+    24,492,895,460      instructions                                                          
+        46,441,350      cache-misses                                                          
+         7,737,477      branch-misses                                                         
 
-       3.508912401 seconds time elapsed
+       3.618409441 seconds time elapsed
 
-       3.450216000 seconds user
-       0.057986000 seconds sys
+       3.541121000 seconds user
+       0.054939000 seconds sys
 
 
