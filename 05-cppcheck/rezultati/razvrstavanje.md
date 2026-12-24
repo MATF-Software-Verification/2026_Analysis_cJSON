@@ -19,3 +19,17 @@ Ukupno 92 nalaza (69 style, 19 warning, 2 error, 2 information). Svaka vrsta nal
 **Ukupno:** 78 lažnih uzbuna, 12 tačnih ali bezopasnih nalaza (stil i suvišan kod), 2 obaveštenja, **0 stvarnih bagova**.
 
 **Promašaji:** cppcheck ne prijavljuje nijedno od 6 mesta u `cJSON_Utils.c` gde se rezultat `cJSON_malloc` koristi bez provere (234, 243, 1122 ×2, 1188, 1248), koja su lažni `malloc`, Valgrind i sanitizeri pokazali kao stvarne padove. Minimalan primer (`05-cppcheck/eksperiment_malloc.c`, običan `malloc` pa odmah upis) pokazuje da cppcheck 2.13 tu vrstu greške ne prijavljuje ni za standardni `malloc` (uključeno 113 od 592 provere).
+
+## Poređenje sa drugim statičkim analizatorima
+
+Isti fajlovi i isti minimalni primer provereni su sa još dva statička analizatora iz LLVM projekta (verzija 18):
+
+| Analizator | Upozorenja ukupno | Minimalan primer (`malloc` pa upis) | 6 mesta pada u `cJSON_Utils.c` |
+|---|---|---|---|
+| cppcheck 2.13 | 92 | ništa | ništa |
+| Clang Static Analyzer (`clang --analyze`) | 0 | ništa | ništa |
+| clang-tidy (`clang-analyzer-*`, `bugprone-*`, `cert-*`) | 27 | ništa | 4 od 6 linija (234, 1122, 1188, 1248), ali kao `cert-err33-c` |
+
+`cert-err33-c` prijavljuje ignorisanu povratnu vrednost funkcije `sprintf`, a ne neproveren rezultat `cJSON_malloc`. Nalaz se poklapa sa linijama pada samo zato što se pad dešava unutar `sprintf`-a: linija 243 (upis bez `sprintf`-a) nije prijavljena, linija 1203 (`sprintf` bez pada) jeste, a minimalni primer bez `sprintf`-a ne daje nijedno upozorenje. Provera povratne vrednosti `sprintf`-a ne bi sprečila pad, jer program padne pre nego što `sprintf` vrati vrednost.
+
+**Zaključak:** nijedan od tri statička analizatora ne prepoznaje neproveren rezultat alokacije. To je svojstvo pristupa (alati pretpostavljaju da alokacija uspeva, da ne bi prijavljivali upozorenje na svakom `malloc`-u), a ne mana jednog alata.

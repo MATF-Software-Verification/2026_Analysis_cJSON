@@ -8,9 +8,10 @@
 #   3) proveri da li cppcheck prijavljuje bilo sta na linijama neproverenih malloc-ova
 #      koje su nasli lazni malloc, Valgrind i sanitizeri
 #   4) eksperiment: minimalan primer sa obicnim malloc-om bez provere
-#   5) napravi HTML izvestaj (otvara se sa: firefox 05-cppcheck/html/index.html)
+#   5) poredjenje sa druga dva staticka analizatora: Clang Static Analyzer i clang-tidy
+#   6) napravi HTML izvestaj (otvara se sa: firefox 05-cppcheck/html/index.html)
 # Rezultati se upisuju u 05-cppcheck/rezultati/ i 05-cppcheck/html/
-# Potrebno: cppcheck (korisceno 2.13.0)
+# Potrebno: cppcheck (korisceno 2.13.0), clang i clang-tidy (korisceno 18)
 
 set -e   # prekini skriptu ako neka komanda ne uspe
 
@@ -55,7 +56,26 @@ cppcheck --enable=all --inconclusive --suppress=missingIncludeSystem --template=
     05-cppcheck/eksperiment_malloc.c 2> "$REZULTATI/eksperiment_malloc.txt" > /dev/null
 cat "$REZULTATI/eksperiment_malloc.txt"
 
-echo "=== 5) HTML izvestaj ==="
+echo "=== 5) Poredjenje: Clang Static Analyzer i clang-tidy ==="
+FAJLOVI="cJSON/cJSON.c cJSON/cJSON_Utils.c 05-cppcheck/eksperiment_malloc.c"
+# Clang Static Analyzer: --analyze = samo analiza bez prevodjenja, nalazi kao tekst, bez pomocnih fajlova
+for f in $FAJLOVI; do
+    echo "== $f"
+    clang --analyze -Xclang -analyzer-output=text -o /dev/null -I cJSON "$f" 2>&1
+done > "$REZULTATI/poredjenje_clang_analyzer.txt"
+echo "Clang Static Analyzer, upozorenja: $(grep -c 'warning:' "$REZULTATI/poredjenje_clang_analyzer.txt" || true)"
+# clang-tidy: grupe provera clang-analyzer, bugprone i cert (CERT C pravila); posle -- idu opcije kompajlera
+for f in $FAJLOVI; do
+    echo "== $f"
+    clang-tidy "$f" -checks='-*,clang-analyzer-*,bugprone-*,cert-*' -- -I cJSON -std=c89 2>/dev/null \
+      | grep "warning:" | sed "s#$KOREN/##" || true
+done > "$REZULTATI/poredjenje_clang_tidy.txt"
+echo "clang-tidy, upozorenja: $(grep -c 'warning:' "$REZULTATI/poredjenje_clang_tidy.txt" || true)"
+echo "clang-tidy na cJSON_Utils.c:"
+grep "cJSON_Utils.c:" "$REZULTATI/poredjenje_clang_tidy.txt" \
+  | sed -E 's/^.*(cJSON_Utils\.c:[0-9]+):.*\[([^]]+)\]$/  \1  [\2]/' || true
+
+echo "=== 6) HTML izvestaj ==="
 rm -rf 05-cppcheck/html
 cppcheck-htmlreport --file="$REZULTATI/cppcheck.xml" --report-dir=05-cppcheck/html \
     --source-dir=. --title="cppcheck: cJSON" > /dev/null

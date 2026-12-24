@@ -419,3 +419,19 @@ Skripta (oko 20 s) pokreće cppcheck, pravi sažetak po nivoima i vrstama, prove
 - cppcheck 2.13 na cJSON-u daje 92 nalaza, od kojih nijedan nije stvaran bag. Većina su lažne uzbune, a ostalo su bezopasne stilske napomene i suvišne provere.
 - cppcheck ne otkriva neproverene rezultate `malloc`-a, ni u cJSON-u ni u minimalnom primeru, iako su to stvarni padovi potvrđeni sa tri dinamička alata.
 - Statička analiza je koristan dodatak, jer vidi i kod koji testovi ne izvršavaju, ali zahteva ručno razvrstavanje nalaza i ne može zameniti dinamičke alate.
+
+### Dopuna: poređenje sa drugim statičkim analizatorima
+
+Da bih proverila da li je slepilo za neproveren `malloc` svojstvo cppcheck-a ili statičke analize uopšte, iste fajlove i isti minimalni primer pustila sam kroz još dva statička analizatora iz LLVM projekta (verzija 18): **Clang Static Analyzer** (`clang --analyze`) i **clang-tidy** sa grupama provera `clang-analyzer-*`, `bugprone-*` i `cert-*` (pravila CERT C standarda za bezbedno programiranje).
+
+| Analizator | Upozorenja ukupno | Minimalan primer (`malloc` pa upis) | 6 mesta pada u `cJSON_Utils.c` |
+|---|---|---|---|
+| cppcheck 2.13 | 92 | ništa | ništa |
+| Clang Static Analyzer | 0 | ništa | ništa |
+| clang-tidy | 27 | ništa | 4 od 6 linija (234, 1122, 1188, 1248), ali kao `cert-err33-c` |
+
+clang-tidy na četiri linije pada prijavljuje `cert-err33-c`, tj. da se ignoriše povratna vrednost funkcije `sprintf`, a ne da rezultat `cJSON_malloc` može biti NULL. Nalaz se poklapa sa linijama pada samo zato što se pad dešava unutar `sprintf`-a. Linija 243 (upis bez `sprintf`-a) zato nije prijavljena, linija 1203 (`sprintf` bez pada) jeste, a minimalni primer ne daje nijedno upozorenje. Provera povratne vrednosti `sprintf`-a ne bi sprečila pad, jer program padne pre nego što `sprintf` vrati vrednost.
+
+Nijedan od tri statička analizatora ne prepoznaje neproveren rezultat alokacije. To je svojstvo pristupa, a ne mana jednog alata: statički analizatori pretpostavljaju da alokacija uspeva, da ne bi prijavljivali upozorenje na svakom pozivu `malloc`-a. Za ovu vrstu greške potrebna je dinamička analiza koja otkaz memorije stvarno izazove, kao lažni `malloc` u alatu 1.
+
+Poređenje je deo skripte `05-cppcheck/run_cppcheck.sh` (korak 5), a rezultati su u `05-cppcheck/rezultati/poredjenje_clang_analyzer.txt` i `poredjenje_clang_tidy.txt`. Potrebni su `clang` i `clang-tidy`.
