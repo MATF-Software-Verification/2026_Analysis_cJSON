@@ -38,29 +38,29 @@ Unwinding loop main.1 iteration 4 file 07-cbmc/provera_dekodiranja.c line 96 fun
 Unwinding loop main.1 iteration 5 file 07-cbmc/provera_dekodiranja.c line 96 function main thread 0
 Unwinding loop main.1 iteration 6 file 07-cbmc/provera_dekodiranja.c line 96 function main thread 0
 Unwinding loop main.1 iteration 7 file 07-cbmc/provera_dekodiranja.c line 96 function main thread 0
-Runtime Symex: 0.0404386s
+Runtime Symex: 0.0484859s
 size of program expression: 1146 steps
 simple slicing removed 27 assignments
 Generated 697 VCC(s), 218 remaining after simplification
-Runtime Postprocess Equation: 8.8505e-05s
+Runtime Postprocess Equation: 6.5534e-05s
 Passing problem to propositional reduction
 converting SSA
-Runtime Convert SSA: 0.0091765s
+Runtime Convert SSA: 0.0130155s
 Running propositional reduction
 Post-processing
-Runtime Post-process: 0.000143699s
+Runtime Post-process: 0.00021298s
 Solving with MiniSAT 2.2.1 with simplifier
 10191 variables, 27953 clauses
 SAT checker: instance is SATISFIABLE
-Runtime Solver: 0.0233834s
-Runtime decision procedure: 0.0326935s
+Runtime Solver: 0.0359958s
+Runtime decision procedure: 0.0509596s
 Building error trace
 Running propositional reduction
 Solving with MiniSAT 2.2.1 with simplifier
 10191 variables, 10762 clauses
 SAT checker: instance is UNSATISFIABLE
-Runtime Solver: 0.00387179s
-Runtime decision procedure: 0.00394315s
+Runtime Solver: 0.00620101s
+Runtime decision procedure: 0.00628515s
 
 ** Results:
 07-cbmc/provera_dekodiranja.c function main

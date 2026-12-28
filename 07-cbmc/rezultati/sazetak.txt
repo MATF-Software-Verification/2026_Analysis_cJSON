@@ -1,0 +1,5 @@
+CBMC, svi stringovi duzine do N=6
+dekodiranje_cjson:         VERIFICATION FAILED   (1 of 1271 failed (2 iterations))
+dekodiranje_ispravljeno:   VERIFICATION SUCCESSFUL   (0 of 1325 failed (1 iterations))
+kodiranje_cjson:           VERIFICATION SUCCESSFUL   (0 of 1285 failed (1 iterations))
+Kontraprimer za cJSON dekodiranje: "~0~1~0"

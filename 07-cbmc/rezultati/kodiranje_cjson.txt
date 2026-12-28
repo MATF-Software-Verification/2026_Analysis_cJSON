@@ -46,22 +46,22 @@ Unwinding loop main.1 iteration 10 file 07-cbmc/provera_kodiranja.c line 52 func
 Unwinding loop main.1 iteration 11 file 07-cbmc/provera_kodiranja.c line 52 function main thread 0
 Unwinding loop main.1 iteration 12 file 07-cbmc/provera_kodiranja.c line 52 function main thread 0
 Unwinding loop main.1 iteration 13 file 07-cbmc/provera_kodiranja.c line 52 function main thread 0
-Runtime Symex: 0.061506s
+Runtime Symex: 0.0598071s
 size of program expression: 1822 steps
 simple slicing removed 54 assignments
 Generated 849 VCC(s), 213 remaining after simplification
-Runtime Postprocess Equation: 0.000927249s
+Runtime Postprocess Equation: 0.000115053s
 Passing problem to propositional reduction
 converting SSA
-Runtime Convert SSA: 0.016937s
+Runtime Convert SSA: 0.0156724s
 Running propositional reduction
 Post-processing
-Runtime Post-process: 0.30788s
+Runtime Post-process: 0.312708s
 Solving with MiniSAT 2.2.1 with simplifier
 224085 variables, 856039 clauses
 SAT checker: instance is UNSATISFIABLE
-Runtime Solver: 3.95785s
-Runtime decision procedure: 3.97512s
+Runtime Solver: 4.18899s
+Runtime decision procedure: 4.205s
 
 ** Results:
 07-cbmc/provera_kodiranja.c function main
