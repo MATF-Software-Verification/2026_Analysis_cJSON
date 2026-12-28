@@ -563,3 +563,97 @@ Skripta (oko 30 s) proverava dozvolu za perf, prevodi merni program, meri vremen
 - Kod ispisa najviše košta pretvaranje brojeva u tekst (oko 41%), jer se svaki broj radi provere tačnosti ispisuje i ponovo čita.
 - Traženje ključa je linearno, pa traženje svih ključeva raste kao O(n²). Verzija bez razlike slova je oko 1,6× sporija zbog `tolower`.
 - Nijedan od ovih nalaza nije bag, već posledica namernih izbora (jednostavnost, tačnost, mala potrošnja memorije). perf je pokazao gde bi se optimizacija isplatila.
+
+## Alat 7: CBMC (ograničeno proveravanje modela)
+
+### Cilj
+
+Testovi i fuzzing proveravaju program na **konkretnim** ulazima. Cilj ovog alata je drugačiji: za funkcije JSON Pointer-a iz `cJSON_Utils.c` proveriti zadato svojstvo za **sve** moguće ulaze do zadate dužine, i tako:
+- nezavisno, trećom tehnikom (posle jediničnih testova i libFuzzer-a), potvrditi bag 1 u funkciji `decode_pointer_inplace`;
+- pokazati da predložena ispravka taj bag uklanja;
+- dokazati da je obrnuta operacija, kodiranje JSON Pointer-a, ispravna.
+
+Ovaj alat je rađen na vežbama.
+
+### Kako CBMC radi
+
+CBMC (*C Bounded Model Checker*) prevodi C program u logičku formulu i pomoću SAT rešavača proverava da li postoji izvršavanje u kome neki `assert` pada. Program se pri tome ne pokreće.
+- Vrednost koju vrati funkcija bez tela čije ime počinje sa `nondet_` (npr. `nondet_uchar()`) CBMC tretira kao **proizvoljnu**. String čiji su znakovi dobijeni na taj način predstavlja sve moguće stringove odjednom.
+- Petlje se odmotavaju najviše zadati broj puta (`--unwind`), zato je provera **ograničena** (*bounded*). Opcija `--unwinding-assertions` proverava da je granica dovoljna, tj. da nijedno izvršavanje nije odsečeno.
+- Pored korisničkih `assert`-ova, CBMC na zahtev dodaje i provere memorije: `--bounds-check` (pristup van granica niza) i `--pointer-check` (neispravan pokazivač).
+- Ako svojstvo može da bude narušeno, CBMC daje **kontraprimer**: konkretne vrednosti promenljivih (*trace*) koje do toga vode.
+
+| | Testovi (alat 1) | libFuzzer (alat 3) | CBMC |
+|---|---|---|---|
+| Ulazi | nekoliko, ručno izabranih | milioni, nasumično izmenjenih | **svi** do zadate dužine |
+| Rezultat kad nema greške | „nije nađena“ | „nije nađena“ | **dokaz** do granice |
+| Dužina ulaza | proizvoljna | proizvoljna | mala (granica) |
+
+Korišćena je verzija **CBMC 5.95.1** (paket u Ubuntu-u 24.04).
+
+### Postupak
+
+Funkcije JSON Pointer-a su `static`, pa se `cJSON_Utils.c` uključuje u fajl sa proverom (`#include "cJSON_Utils.c"`). Kod cJSON-a se ne menja. U obe provere svojstvo je isto: rezultat cJSON-a mora biti jednak rezultatu **ispravne** funkcije napisane direktno po RFC 6901 (`ocekivano`).
+
+| Fajl | Proverava | Svojstvo |
+|---|---|---|
+| `provera_dekodiranja.c` | `decode_pointer_inplace` (`~1` → `/`, `~0` → `~`) | rezultat jednak ispravnom dekodiranju; stringovi sa neispravnom escape sekvencom (npr. `~2`) se preskaču |
+| `provera_dekodiranja.c` uz `-DISPRAVLJENO` | ispravljena kopija iste funkcije | isto |
+| `provera_kodiranja.c` | `pointer_encoded_length` + `encode_string_as_pointer` (`/` → `~1`, `~` → `~0`) | memorija zauzeta prema izračunatoj dužini je dovoljna, a rezultat je jednak ispravnom kodiranju |
+
+Proveravaju se svi stringovi dužine do **N = 6** znakova, bilo kojih bajtova.
+
+### Rezultati
+
+| Provera | Rezultat | Svojstva |
+|---|---|---|
+| dekodiranje, cJSON | **VERIFICATION FAILED** | 1 od 1271 narušeno |
+| dekodiranje, ispravljena verzija | VERIFICATION SUCCESSFUL | 0 od 1325 |
+| kodiranje, cJSON | VERIFICATION SUCCESSFUL | 0 od 1285 |
+
+#### Dekodiranje: kontraprimer `~0~1~0`
+
+CBMC je, za manje od sekunde, sam pronašao ulaz `~0~1~0`:
+
+| | Rezultat |
+|---|---|
+| ispravno (RFC 6901) | `~/~` |
+| cJSON | `~0~` |
+
+Narušeno je samo korisničko svojstvo (jednakost sa ispravnim rezultatom), a nijedna provera memorije: funkcija ne izlazi van niza, ali daje **pogrešan rezultat**. Kontraprimer pokazuje obe greške u funkciji:
+- za `~1` cJSON upisuje `/` u `decoded_string[1]` umesto u `decoded_string[0]`, pa ga sledeći `~0` pregazi;
+- obični znakovi se uopšte ne prepisuju na novo mesto, pa na poziciji 1 ostaje stari znak `0`.
+
+Ispravljena verzija se razlikuje u te dve linije (`decoded_string[0] = '/'` i dodata grana `else { decoded_string[0] = string[0]; }`). Za nju CBMC dokazuje da je rezultat ispravan za svaki string do 6 znakova.
+
+#### Kodiranje: dokazano ispravno
+
+Za svaki string do 6 znakova `pointer_encoded_length` izračuna dovoljno memorije, `encode_string_as_pointer` ne piše van nje, a rezultat je jednak ispravnom kodiranju. **Kodiranje u cJSON-u je ispravno, a dekodiranje nije.** Zato patch koji cJSON sam napravi ispravno (ključ `a/b` kao `/a~1b`), sam pogrešno primeni, što je pokazao test 6 iz alata 1.
+
+#### Poređenje nalaza za bag 1
+
+| Alat | Kako je bag nađen | Ulaz |
+|---|---|---|
+| 1. jedinični testovi | ručno napisan test, posle uvida da je pokrivenost tog koda 0 | `/a~1b` |
+| 3. libFuzzer | nasumičnom pretragom uz proveru svojstva (round-trip) | `{"/":{}}` → `{}` |
+| 7. CBMC | iscrpnom simboličkom proverom funkcije | `~0~1~0` |
+
+### Ograničenja
+
+- **Granica.** Dokaz važi samo za stringove do 6 znakova. Granica je izabrana tako da obuhvati sve situacije koje funkcije razlikuju: običan znak, `~0`, `~1` i neispravan `~`, zatim escape na početku, u sredini i na kraju, i do tri escape-a zaredom. Sa većim N vreme brzo raste (kodiranje: oko 5 s za N = 6 i oko 45 s za N = 8), jer broj mogućih stringova raste eksponencijalno.
+- **Duži ulazi.** Funkcije obrađuju string znak po znak i gledaju samo trenutni i sledeći znak, pa se dugačak string obrađuje kao niz istih malih koraka. To je neformalan argument, ne dokaz. Hipoteza malog opsega (*small scope hypothesis*) kaže da se većina grešaka pokaže već na malim ulazima, a bag 1 se pokazuje već na 3 znaka (`~0a`). Duže ulaze pokrivaju testovi i fuzzing. Potpun dokaz za sve dužine zahtevao bi invarijantu petlje (formalna verifikacija).
+- **Obim.** Provereno je samo kodiranje i dekodiranje JSON Pointer-a. Funkcije koje grade i obilaze stablo (npr. `GenerateMergePatch`, bag 2) za CBMC su prevelike, jer bi zahtevale i simbolički model strukture `cJSON` i alokacije.
+
+### Reprodukcija
+
+```bash
+./07-cbmc/run_cbmc.sh
+```
+
+Skripta (oko 5 s) pokreće tri provere i pravi sažetak, u kome je kontraprimer pretvoren iz ASCII kodova u string. Rezultati su u `07-cbmc/rezultati/` (`verzija.txt`, `dekodiranje_cjson.txt` sa kompletnim trace-om, `dekodiranje_ispravljeno.txt`, `kodiranje_cjson.txt`, `sazetak.txt`). Potreban je paket `cbmc`.
+
+### Zaključak
+
+- CBMC je samostalno, bez ikakvog nagoveštaja ulaza, pronašao kontraprimer za `decode_pointer_inplace` i tako trećom, nezavisnom tehnikom potvrdio bag 1 (CVE-2026-29036).
+- Za ispravljenu verziju i za kodiranje JSON Pointer-a CBMC je **dokazao** ispravnost za sve stringove do 6 znakova, uz proveru da nema pristupa van memorije.
+- Prednost u odnosu na testove i fuzzing je iscrpnost: rezultat „nema greške“ je dokaz, a ne samo odsustvo nalaza. Cena je ograničenje na male ulaze i male funkcije, pa se CBMC dopunjuje sa testovima i fuzzingom, ne zamenjuje ih.
