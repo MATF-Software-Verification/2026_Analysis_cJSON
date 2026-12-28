@@ -14,7 +14,7 @@
 | Kako je uključen | git submodul u folderu `cJSON/` (kod projekta se ne menja) |
 | Šta se analizira | jezgro `cJSON.c` (parsiranje, ispis, pravljenje JSON-a) i `cJSON_Utils.c` (JSON Pointer — RFC 6901, JSON Patch — RFC 6902, JSON Merge Patch — RFC 7396) |
 
-Urađeno je 6 alata:
+Urađeno je 7 alata:
 
 | # | Alat | Folder |
 |---|---|---|
@@ -24,6 +24,7 @@ Urađeno je 6 alata:
 | 4 | AddressSanitizer + UndefinedBehaviorSanitizer | `04-sanitizers/` |
 | 5 | cppcheck (statička analiza), uz poređenje sa Clang Static Analyzer-om i clang-tidy-jem | `05-cppcheck/` |
 | 6 | perf (profilisanje performansi) | `06-perf/` |
+| 7 | CBMC (ograničeno proveravanje modela) | `07-cbmc/` |
 
 Detaljan opis postupka i rezultata nalazi se u [`ProjectAnalysisReport.md`](ProjectAnalysisReport.md).
 
@@ -47,9 +48,10 @@ Testirano na Linuxu (Ubuntu) sa:
 - clang 18 sa bibliotekama sanitizera (za libFuzzer i za ASan + UBSan)
 - cppcheck 2.13 (uz njega i `cppcheck-htmlreport`) i clang-tidy 18 (za poređenje statičkih analizatora)
 - perf (paket `linux-tools-generic`; testirano sa perf 7.0.14)
+- CBMC 5.95 (paket `cbmc`)
 
 ```bash
-sudo apt install build-essential cmake lcov libgtest-dev valgrind clang clang-tidy cppcheck linux-tools-generic
+sudo apt install build-essential cmake lcov libgtest-dev valgrind clang clang-tidy cppcheck linux-tools-generic cbmc
 ```
 
 ## Struktura repozitorijuma
@@ -89,6 +91,11 @@ cjson-analiza/
 ├── 06-perf/
 │   ├── bench_cjson.c           merni program: parse, print i traženje ključeva
 │   ├── run_perf.sh
+│   └── rezultati/
+├── 07-cbmc/
+│   ├── provera_dekodiranja.c   decode_pointer_inplace prema RFC 6901 (i ispravljena verzija)
+│   ├── provera_kodiranja.c     pointer_encoded_length + encode_string_as_pointer
+│   ├── run_cbmc.sh
 │   └── rezultati/
 ├── .github/                    CI kursa i izjava o korišćenju AI alata (llm.md)
 ├── LICENSE
@@ -189,6 +196,15 @@ sudo sysctl kernel.perf_event_paranoid=4   # vraćanje na podrazumevanu vrednost
 Skripta prevodi merni program `bench_cjson.c` zajedno sa `cJSON.c` (`-O2 -g -fno-omit-frame-pointer`), meri vremena za parsiranje i ispis 10 MB JSON-a i za traženje ključeva u objektima od 2 000 do 16 000 ključeva, pokreće `perf stat` za parsiranje i `perf record` / `perf report` za tri scenarija (parse, print, lookup).
 Rezultati: `06-perf/rezultati/` (`verzija.txt`, `vremena.txt`, `perf_stat_parse.txt`, `perf_report_parse.txt`, `perf_report_print.txt`, `perf_report_lookup.txt`). Sirovi perf podaci (`*.data`) ostaju u `build-perf/`. Apsolutna vremena zavise od računara, a procenti po funkcijama treba da budu približno isti.
 
+### Alat 7 — CBMC (~5 s)
+
+```bash
+./07-cbmc/run_cbmc.sh
+```
+
+Za sve stringove dužine do 6 znakova CBMC proverava da li se funkcije JSON Pointer-a iz `cJSON_Utils.c` slažu sa ispravnom implementacijom po RFC 6901 i da li pristupaju memoriji van granica: (1) `decode_pointer_inplace` iz cJSON-a, (2) ista funkcija sa ispravkom (`-DISPRAVLJENO`), (3) kodiranje (`pointer_encoded_length` + `encode_string_as_pointer`). Sažetak sadrži ishod svake provere i kontraprimer pretvoren u string.
+Rezultati: `07-cbmc/rezultati/` (`verzija.txt`, `dekodiranje_cjson.txt` sa trace-om, `dekodiranje_ispravljeno.txt`, `kodiranje_cjson.txt`, `sazetak.txt`).
+
 ## Rezultati i zaključci
 
 > **Važno:** deo testova u `01-unit-tests/` **namerno pada**. Svaki takav test opisuje ispravno ponašanje po standardu i pada zato što cJSON na analiziranom commit-u nije ispravan — to je dokaz baga, ne greška u testu.
@@ -204,7 +220,7 @@ Moji testovi: 23 testa, 11 prolazi, 12 pada (4 JSON Pointer escape, 4 `GenerateM
 
 **Pronađeni problemi** (svi u `cJSON_Utils.c`; jezgro `cJSON.c` je u svim proverama prošlo bez greške):
 
-1. **JSON Pointer escape (`~1`, `~0`) pri upisu i brisanju.** `decode_pointer_inplace` pogrešno dekodira putanju, pa `add` na `/a~1b` pravi ključ `"a~/"` umesto `"a/b"`, a `remove` ne uspeva. Patch koji cJSON sam generiše, sam pogrešno primeni. Odgovara poznatoj ranjivosti **CVE-2026-29036**, koja na analiziranom commit-u nije ispravljena. Našli su ga jedinični testovi (posle uvida da pokrivenost tog koda iznosi 0) i, nezavisno, libFuzzer (minimalan ulaz `{"/":{}}` → `{}`).
+1. **JSON Pointer escape (`~1`, `~0`) pri upisu i brisanju.** `decode_pointer_inplace` pogrešno dekodira putanju, pa `add` na `/a~1b` pravi ključ `"a~/"` umesto `"a/b"`, a `remove` ne uspeva. Patch koji cJSON sam generiše, sam pogrešno primeni. Odgovara poznatoj ranjivosti **CVE-2026-29036**, koja na analiziranom commit-u nije ispravljena. Našli su ga jedinični testovi (posle uvida da pokrivenost tog koda iznosi 0), nezavisno libFuzzer (minimalan ulaz `{"/":{}}` → `{}`) i CBMC (kontraprimer `~0~1~0`, koji cJSON dekodira u `~0~` umesto u `~/~`); za ispravljenu verziju CBMC dokazuje ispravnost za sve stringove do 6 znakova.
 2. **`GenerateMergePatch` (verzija bez razlike velikih i malih slova) gubi podatke.** Ključeve sortira bez razlike slova, a poredi ih sa `strcmp`, pa npr. `{"a":1}` → `{"A":1}` daje patch `{"A":1,"a":null}`, čija primena briše ključ (rezultat `{}`). Povezano sa cJSON issue #1007. Našli su ga jedinični testovi i, nezavisno, libFuzzer (minimalan ulaz `{"a":""}` → `{"A":""}`).
 3. **Neprovereni rezultati `malloc`-a i curenje memorije pri grešci.** Kada alokacija ne uspe, `FindPointerFromObjectTo` i `GeneratePatches` upisuju preko NULL pokazivača (pad), a `GeneratePatches`, `ApplyPatches` i `GenerateMergePatch` ne oslobađaju već zauzetu memoriju. Lažni `malloc` je pokazao **kada** (koja alokacija po redu), a Valgrind **gde**: 6 neispravnih upisa koji ruše program (`cJSON_Utils.c`: 234, 243, 1122 ×2, 1188, 1248) i 13 slučajeva „definitely lost“ — isti brojevi kao kod lažnog `malloc`-a. Sanitizeri (alat 4) potvrđuju isto: 5 ASan SEGV + 1 UBSan (*applying zero offset to null pointer*, linija 243, uhvaćeno pre samog upisa) na istim linijama i 13 curenja (LeakSanitizer).
 
@@ -215,8 +231,9 @@ Ostala zapažanja:
 - Opcija `ENABLE_SANITIZERS` iz CMake-a cJSON-a **tiho izostavlja AddressSanitizer**: CMake opciju proverava prevođenjem probnog programa bez nje pri povezivanju, provera ne uspe i ASan se preskače (u biblioteci 0 ASan simbola, ostaje samo UBSan). Sa ispravno uključenim ASan + UBSan postojeći testovi (22/22) i moji testovi nemaju nijednu prijavu sanitizera na redovnim putanjama.
 - cppcheck (statička analiza) daje 92 nalaza, od kojih nijedan nije stvaran bag (78 lažnih uzbuna, 12 tačnih ali bezopasnih stilskih napomena). Neproverene `malloc`-ove ne prijavljuje — ni u cJSON-u ni u minimalnom primeru sa običnim `malloc`-om — pa je za tu vrstu greške slep. Isto važi za Clang Static Analyzer (0 upozorenja) i clang-tidy (27 upozorenja; na 4 linije pada prijavljuje ignorisanu povratnu vrednost `sprintf`-a, ne neproveren `malloc`) — to je svojstvo statičke analize, pa se statička i dinamička analiza dopunjuju.
 - perf (performanse): pri parsiranju **oko polovine vremena troše `malloc` i `free`** (cJSON svaki čvor i string zauzima posebno); pri ispisu najviše košta pretvaranje brojeva u tekst (≈41%, svaki broj se radi provere tačnosti ispisuje sa `sprintf` i ponovo čita sa `sscanf`); traženje ključa je linearna pretraga kroz listu, pa traženje svih n ključeva raste kao O(n²), a verzija bez razlike slova je ≈1,6× sporija zbog `tolower`. To nisu bagovi, već posledice izbora u dizajnu.
+- CBMC (proveravanje modela): kodiranje JSON Pointer-a u cJSON-u je dokazano ispravno za sve stringove do 6 znakova (bez pristupa van memorije), a dekodiranje nije — zato cJSON patch koji sam napravi ne ume ispravno da primeni.
 - Zaključak: visoka pokrivenost (≈90%) ne znači ispravan kod — oba logička baga nalazila su se u delovima koje postojeći testovi nisu izvršavali ili nisu proveravali.
 
 ## Dalji rad
 
-Mogući nastavak: simboličko izvršavanje (KLEE) nad funkcijama iz `cJSON_Utils.c` i fuzzing harness-i prevedeni sa UBSan-om.
+Mogući nastavak: simboličko izvršavanje (KLEE) nad funkcijama iz `cJSON_Utils.c`, fuzzing harness-i prevedeni sa UBSan-om i provera ispravke baga 2 (`GenerateMergePatch`).
